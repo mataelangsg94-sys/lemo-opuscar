@@ -218,7 +218,7 @@ function updCursor(c, keys, clicks, t, o) {
     const d = t - ct;
     if (d >= 0 && d < 0.45 && ri < 2) {
       const cp = curPos(keys, ct), k = d / 0.45;
-      tf(c.rip[ri], { x: cp.x, y: cp.y, s: 0.15 + 0.95 * E.o3(k), o: 0.95 * (1 - E.i2(k)) });
+      tf(c.rip[ri], { x: cp.x, y: cp.y, s: 0.15 + 0.95 * E.o3(k), o: 0.95 * (1 - E.i2(k)) * clamp(o * 1.5) });
       ri++;
     }
   }
