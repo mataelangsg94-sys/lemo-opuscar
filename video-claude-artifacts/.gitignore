@@ -1,0 +1,6 @@
+# hasil cek: hanya lembar kontak yang disimpan
+check/*
+!check/sheet.png
+# frame & pratinjau sementara
+frames/
+cek*.mp4

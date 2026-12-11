@@ -1,0 +1,162 @@
+[
+ {
+  "name": "blip",
+  "src_start": 0.0,
+  "src_end": 0.3,
+  "dur": 0.3,
+  "peak_before_norm_db": -10.1,
+  "note": "bunyi \"mata\" muncul di detik awal (musik belum masuk)"
+ },
+ {
+  "name": "tap1",
+  "src_start": 4.094,
+  "src_end": 4.165,
+  "dur": 0.075,
+  "peak_before_norm_db": -17.2,
+  "note": "ketukan keyboard, mengetik \"Labs Studio\""
+ },
+ {
+  "name": "tap2",
+  "src_start": 4.187,
+  "src_end": 4.257,
+  "dur": 0.074,
+  "peak_before_norm_db": -13.4,
+  "note": "ketukan keyboard"
+ },
+ {
+  "name": "tap3",
+  "src_start": 4.269,
+  "src_end": 4.339,
+  "dur": 0.074,
+  "peak_before_norm_db": -27.8,
+  "note": "ketukan keyboard"
+ },
+ {
+  "name": "tap4",
+  "src_start": 4.584,
+  "src_end": 4.654,
+  "dur": 0.074,
+  "peak_before_norm_db": -21.0,
+  "note": "ketukan keyboard"
+ },
+ {
+  "name": "tap5",
+  "src_start": 4.768,
+  "src_end": 4.838,
+  "dur": 0.074,
+  "peak_before_norm_db": -23.2,
+  "note": "ketukan keyboard"
+ },
+ {
+  "name": "click1",
+  "src_start": 18.471,
+  "src_end": 18.576,
+  "dur": 0.109,
+  "peak_before_norm_db": -9.7,
+  "note": "klik mouse di menu ekspor"
+ },
+ {
+  "name": "click2",
+  "src_start": 12.868,
+  "src_end": 12.973,
+  "dur": 0.109,
+  "peak_before_norm_db": -18.4,
+  "note": "klik mouse pada pil \"Konten Kreator\""
+ },
+ {
+  "name": "click3",
+  "src_start": 12.076,
+  "src_end": 12.181,
+  "dur": 0.109,
+  "peak_before_norm_db": -14.8,
+  "note": "klik mouse pada pil \"Motion Designer\""
+ },
+ {
+  "name": "pop_bubble",
+  "src_start": 25.35,
+  "src_end": 25.64,
+  "dur": 0.294,
+  "peak_before_norm_db": -2.0,
+  "note": "balon chat \"Yuk, bikin video bareng!\" muncul"
+ },
+ {
+  "name": "pop_plus",
+  "src_start": 21.985,
+  "src_end": 22.26,
+  "dur": 0.279,
+  "peak_before_norm_db": -7.5,
+  "note": "angka \"+40\" muncul"
+ },
+ {
+  "name": "chime_chip",
+  "src_start": 6.16,
+  "src_end": 6.95,
+  "dur": 0.794,
+  "peak_before_norm_db": -3.6,
+  "note": "chip Motion/Audio/3D/Ekspor muncul + denting"
+ },
+ {
+  "name": "ding_ok",
+  "src_start": 21.1,
+  "src_end": 21.95,
+  "dur": 0.854,
+  "peak_before_norm_db": -3.0,
+  "note": "centang hijau \"Berhasil\""
+ },
+ {
+  "name": "sparkle",
+  "src_start": 26.82,
+  "src_end": 27.6,
+  "dur": 0.784,
+  "peak_before_norm_db": -2.2,
+  "note": "logo muncul berkilau"
+ },
+ {
+  "name": "whoosh_a",
+  "src_start": 2.45,
+  "src_end": 3.05,
+  "dur": 0.604,
+  "peak_before_norm_db": -9.2,
+  "note": "transisi kilat putih"
+ },
+ {
+  "name": "whoosh_b",
+  "src_start": 5.2,
+  "src_end": 5.75,
+  "dur": 0.554,
+  "peak_before_norm_db": -8.7,
+  "note": "zoom menembus search bar"
+ },
+ {
+  "name": "whoosh_c",
+  "src_start": 10.0,
+  "src_end": 10.65,
+  "dur": 0.654,
+  "peak_before_norm_db": -14.6,
+  "note": "sapuan pita ungu"
+ },
+ {
+  "name": "whoosh_d",
+  "src_start": 22.6,
+  "src_end": 23.25,
+  "dur": 0.654,
+  "peak_before_norm_db": -13.5,
+  "note": "awan menyapu \"+40\""
+ },
+ {
+  "name": "whoosh_e",
+  "src_start": 15.1,
+  "src_end": 15.9,
+  "dur": 0.804,
+  "peak_before_norm_db": -11.1,
+  "note": "terowongan kotak berputar"
+ },
+ {
+  "name": "impact_a",
+  "src_start": 17.82,
+  "src_end": 18.3,
+  "dur": 0.484,
+  "peak_before_norm_db": -16.6,
+  "note": "judul \"Ekspor\" menghantam"
+ }
+]

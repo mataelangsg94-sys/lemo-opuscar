@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator jualan dalam 1 menit · Artifacts di Claude · TikTok 9:16 · 30 dtk</title>
+<style>
+/*FONTS*/
+:root{--bg:#FAF9F5;--ink:#141413;--acc:#D97757;--ok:#2E9E5B;--mut:#8A877E;--ink2:#55534D;--line:#E8E5DC;--tint:#FBEDE6}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#1c1c1a;overflow:hidden}
+#wrap{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);
+  font-family:Inter,sans-serif;font-weight:700;color:var(--ink);letter-spacing:-0.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}
+.bgL{position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.card{position:absolute;background:#fff;border-radius:24px;
+  box-shadow:0 1px 2px rgba(20,20,19,.05),0 8px 24px rgba(20,20,19,.07),0 28px 60px -18px rgba(20,20,19,.16)}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.row{display:flex;align-items:center}
+.ctr{display:flex;align-items:center;justify-content:center}
+.x8{font-weight:800}
+.nw{white-space:nowrap}
+.mut{color:var(--mut)}
+.nun{font-family:Nunito,Inter,sans-serif;font-weight:900;letter-spacing:0}
+.t32{font-size:32px}.t34{font-size:34px}.t36{font-size:36px}.t38{font-size:38px}.t40{font-size:40px}
+svg{display:block}
+/* kursor */
+.cur{position:absolute;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+.cur svg{position:absolute;left:-5px;top:-4px;filter:drop-shadow(0 6px 10px rgba(20,20,19,.28))}
+.curlbl{position:absolute;left:44px;top:66px;background:var(--acc);color:#fff;font-size:32px;font-weight:800;
+  padding:3px 16px 6px;border-radius:14px;white-space:nowrap;box-shadow:0 6px 16px rgba(217,119,87,.35)}
+.rip{position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+  border:5px solid var(--acc);background:rgba(217,119,87,.16);opacity:0;z-index:59;pointer-events:none}
+.caret{position:absolute;width:4px;height:42px;background:var(--acc);border-radius:2px}
+/* hook */
+.code{position:absolute;background:#22211F;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.07)}
+.cb{position:absolute;height:16px;border-radius:8px}
+.watch{position:absolute;width:236px;height:236px;border-radius:50%;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 0 8px rgba(255,255,255,.12)}
+.hrow{position:absolute;left:32px;width:576px;height:58px;display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.hrow .l{font-size:34px;color:var(--ink2)}
+.hrow .v{font-size:36px;font-weight:800}
+/* composer */
+.ptx{position:absolute;left:34px;top:30px;width:752px;font-size:34px;line-height:50px;color:var(--ink2)}
+.ptx .pp{margin-bottom:12px}
+.ptx .b{color:var(--ink);font-weight:800}
+.ptx .kw,.ptx .kg{border-radius:10px;padding:0 5px;margin:0 -5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:800}
+.ptx .kw{color:#B9583A}
+.ptx .kg{color:#22784A}
+/* aplikasi kalkulator */
+.aico{position:absolute;left:36px;top:34px;width:80px;height:80px;border-radius:22px;background:var(--acc);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(217,119,87,.3)}
+.fld{position:absolute;left:36px;width:728px;height:92px}
+.fld .lbl{position:absolute;left:0;top:0;height:92px;display:flex;align-items:center;font-size:34px;color:var(--ink2);white-space:nowrap}
+.fin{position:absolute;right:0;top:4px;width:290px;height:84px;border:2px solid var(--line);border-radius:16px;background:#FBFAF7;
+  display:flex;align-items:center;justify-content:flex-end;padding-right:24px;font-size:38px;font-weight:800;white-space:nowrap;color:var(--ink)}
+.fin .ph{color:#C2BEB3}
+.sltr{position:absolute;left:0;top:96px;width:728px;height:14px;border-radius:7px;background:#ECE9E1}
+.slf{position:absolute;left:0;top:0;height:14px;border-radius:7px;background:var(--acc)}
+.knob{position:absolute;left:0;top:-17px;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:#fff;border:6px solid var(--acc);box-shadow:0 4px 12px rgba(20,20,19,.22)}
+.res{position:absolute;left:36px;top:664px;width:728px;height:225px;border-radius:24px;background:#E8F4EC}
+.rval{position:absolute;left:30px;top:60px;font-family:Nunito,Inter,sans-serif;font-weight:900;font-size:96px;line-height:1;white-space:nowrap;color:var(--ink);transform-origin:0 50%}
+.rchip{height:52px;border-radius:26px;background:#fff;padding:0 16px 2px;font-size:32px;white-space:nowrap;display:flex;align-items:center;color:var(--ink2)}
+.rbadge{position:absolute;right:20px;top:18px;height:52px;gap:8px;padding:0 18px 2px 7px;border-radius:26px;background:var(--ok);color:#fff;
+  font-size:32px;font-weight:800;white-space:nowrap;display:flex;align-items:center;opacity:0}
+/* artifacts */
+.hero{position:relative;font-family:Nunito,Inter,sans-serif;font-weight:900;font-size:112px;letter-spacing:-0.01em;color:#fff;
+  background:var(--acc);height:156px;line-height:148px;padding:0 54px;border-radius:78px;overflow:hidden;white-space:nowrap;
+  box-shadow:0 16px 34px rgba(217,119,87,.38),inset 0 -6px 0 rgba(0,0,0,.08)}
+.shine{position:absolute;top:-20px;left:0;width:120px;height:200px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg)}
+.tile{left:110px;width:760px;height:196px}
+.tico{position:absolute;left:28px;top:46px;width:104px;height:104px;border-radius:28px;display:flex;align-items:center;justify-content:center}
+.ttl{position:absolute;left:160px;top:30px;font-size:44px;font-weight:800;white-space:nowrap;letter-spacing:-0.02em}
+.qc{height:56px;border-radius:28px;padding:0 18px 2px;font-size:32px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:8px;background:#F1EFE8;color:var(--ink2)}
+.mini{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+/* penutup */
+.num{position:absolute;width:92px;height:92px;border-radius:50%;background:#fff;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-family:Nunito,Inter,sans-serif;font-weight:900;font-size:46px;color:var(--ink2);box-shadow:0 6px 16px rgba(20,20,19,.08)}
+.prow{position:absolute;left:28px;height:46px;display:flex;align-items:center;gap:16px}
+.pn{width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--acc);font-family:Nunito,Inter,sans-serif;font-weight:900;font-size:32px;display:flex;align-items:center;justify-content:center}
+.pb{height:14px;border-radius:7px;background:#E7E4DB;transform-origin:0 50%}
+.btnA{position:absolute;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  box-shadow:0 10px 22px rgba(217,119,87,.32)}
+/* caption */
+#cap{position:absolute;left:60px;top:1150px;width:860px;height:350px;z-index:80;pointer-events:none}
+.cpage{position:absolute;left:0;top:0;width:860px;height:350px;display:none;flex-wrap:wrap;justify-content:center;align-content:center;
+  column-gap:.24em;row-gap:0;font-weight:800;line-height:1.16;letter-spacing:-0.025em;text-align:center;color:var(--ink)}
+.cpage .w{display:inline-block;white-space:nowrap}
+.cpage .wi{display:inline-block;transform-origin:50% 75%}
+.cpage .k{color:var(--acc)}
+.cpage.dk{color:#FAF9F5}
+.cpage.dk .k{color:#F0936F}
+.cpage .pl{display:inline-block;background:var(--acc);color:#fff;padding:0 .24em .06em;border-radius:.3em;box-shadow:0 10px 24px rgba(217,119,87,.32)}
+.cpage .gi{display:inline-block;width:1em;height:1em;vertical-align:-0.1em}
+/* lapisan atas */
+#flash{position:absolute;inset:0;z-index:70;opacity:0;pointer-events:none}
+#strip{position:absolute;top:-10px;height:1940px;width:700px;z-index:75;display:none;pointer-events:none}
+#guides{position:absolute;inset:0;z-index:99;pointer-events:none;display:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<script>
+(() => {
+'use strict';
+// =====================================================================
+//  Kalkulator jualan dalam 1 menit · Artifacts di Claude · 30 dtk · 1080×1920
+//  Semua gerakan dihitung dari window.render(t). Tidak ada CSS animation,
+//  setTimeout, atau angka acak: setiap t selalu menghasilkan frame yang sama.
+// =====================================================================
+const W = 1080, HGT = 1920, DUR = 30;
+const QS = new URLSearchParams(location.search);
+const RENDER = QS.get('render') === '1';
+const GUIDES = QS.get('guides') === '1';
+const stage = document.getElementById('stage');
+
+// ---------- matematika gerak ----------
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const P = (t, a, d) => clamp((t - a) / d);
+const frac = x => x - Math.floor(x);
+const E = {
+  o2: x => 1 - (1 - x) * (1 - x),
+  o3: x => 1 - Math.pow(1 - x, 3),
+  o4: x => 1 - Math.pow(1 - x, 4),
+  i2: x => x * x,
+  i3: x => x * x * x,
+  io2: x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2,
+  io3: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+};
+// pegas teredam (0 → 1, sedikit overshoot). dt = detik sejak mulai
+function spr(dt, f = 2.2, z = 0.55) {
+  if (dt <= 0) return 0;
+  const w = 2 * Math.PI * f, wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * dt) * (Math.cos(wd * dt) + (z * w / wd) * Math.sin(wd * dt));
+}
+const bump = (x, d) => (x > 0 && x < d) ? Math.sin(Math.PI * x / d) : 0;
+const nz = (t, s = 0) => Math.sin(t * 23.1 + s * 12.7) * .5 + Math.sin(t * 37.7 + s * 5.3) * .3 + Math.sin(t * 61.3 + s * 9.1) * .2;
+const hash = i => frac(Math.sin(i * 127.1 + 311.7) * 43758.5453);
+const mixHex = (a, b, k) => { const pa = [1,3,5].map(i => parseInt(a.substr(i,2),16)), pb = [1,3,5].map(i => parseInt(b.substr(i,2),16));
+  return `rgb(${pa.map((v,i)=>Math.round(lerp(v,pb[i],k))).join(',')})`; };
+
+// ---------- DOM ----------
+function H(parent, html) { const tp = document.createElement('template'); tp.innerHTML = html.trim(); const el = tp.content.firstElementChild; parent.appendChild(el); return el; }
+const Q = (root, sel) => root.querySelector(sel);
+const QA = (root, sel) => [...root.querySelectorAll(sel)];
+function tf(el, o = {}) {
+  const { x = 0, y = 0, s = 1, r = 0, rx = 0, ry = 0, per = 1500 } = o;
+  const sx = o.sx ?? s, sy = o.sy ?? s;
+  let tr = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;
+  if (rx || ry) tr = `perspective(${per}px) ` + tr + ` rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
+  if (r) tr += ` rotate(${r.toFixed(3)}deg)`;
+  tr += ` scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+  el.style.transform = tr;
+  if (o.o !== undefined) el.style.opacity = o.o < 0.002 ? 0 : o.o > 0.998 ? 1 : o.o.toFixed(3);
+  if (o.b !== undefined) el.style.filter = o.b > 0.15 ? `blur(${o.b.toFixed(2)}px)` : 'none';
+}
+// kamera: titik fokus (fx,fy) tetap di tempat saat zoom/rotasi; dx,dy = geser layar
+function cam(el, { fx = 540, fy = 960, s = 1, r = 0, dx = 0, dy = 0 } = {}) {
+  el.style.transform = `translate(${(fx + dx).toFixed(2)}px,${(fy + dy).toFixed(2)}px) rotate(${r.toFixed(3)}deg) scale(${s.toFixed(4)}) translate(${-fx}px,${-fy}px)`;
+}
+const rp = n => 'Rp ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+// ---------- ikon ----------
+const SPARK = (sz, c = '#D97757') => { const L = [40, 33, 42, 35, 39, 32];
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><g stroke="${c}" stroke-width="11" stroke-linecap="round">${
+  [0, 30, 60, 90, 120, 150].map((a, i) => { const q = (a + 8) * Math.PI / 180, x = Math.cos(q) * L[i], y = Math.sin(q) * L[i];
+  return `<line x1="${(50 - x).toFixed(1)}" y1="${(50 - y).toFixed(1)}" x2="${(50 + x).toFixed(1)}" y2="${(50 + y).toFixed(1)}"/>`; }).join('')}</g></svg>`; };
+const CHECK = (sz, c = '#2E9E5B', k = '#fff') => `<svg width="${sz}" height="${sz}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="${c}"/><path d="M11.5 20.5l6 6 11-12" fill="none" stroke="${k}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const IP = {
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  arrowUp: '<path d="M12 19V5.5M6 11l6-6 6 6"/>',
+  calc: '<rect x="5" y="2.8" width="14" height="18.4" rx="2.6"/><rect x="8" y="5.8" width="8" height="3.6" rx="1"/><path d="M8.6 13h.01M12 13h.01M15.4 13h.01M8.6 17h.01M12 17h.01M15.4 17h.01"/>',
+  wallet: '<path d="M5 7.5A2.5 2.5 0 0 1 7.5 5H17v2.8"/><rect x="4" y="7.8" width="16.5" height="11.4" rx="2.6"/><path d="M15.8 13.5h.01"/>',
+  quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.9h.01"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  chart: '<path d="M5 20v-8M10 20V5M15 20v-6M20 20V9"/>',
+  list: '<path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.8 6.6l1.3 1.3 2.2-2.4M3.8 12.1l1.3 1.3 2.2-2.4M3.8 17.6l1.3 1.3 2.2-2.4"/>',
+  timer: '<circle cx="12" cy="13.5" r="7.2"/><path d="M12 10v3.8l2.4 1.8M9.6 3h4.8"/>',
+  game: '<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15.5 11.5h.01M18 13.5h.01"/>',
+  note: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+};
+const ICON = (n, sz, c = '#141413', sw = 2.2) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${IP[n]}</svg>`;
+const ARROW = `<svg width="56" height="74" viewBox="0 0 42 56"><path d="M4 3 L4 45 L14.5 35 L22 52 L30.5 48.2 L23 31.5 L37.5 31.5 Z" fill="#D97757" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg>`;
+// kado (dipakai di adegan penutup dan di caption pengganti emoji 🎁)
+const GIFT = (attr, lid = '') => `<svg ${attr} viewBox="0 0 100 100" style="overflow:visible">
+  <rect x="14" y="46" width="72" height="48" rx="8" fill="#D97757"/><rect x="14" y="46" width="72" height="9" fill="#B9583A" opacity=".45"/><rect x="45" y="46" width="10" height="48" fill="#FFE3D6"/>
+  <g ${lid}><path d="M50 31C42 13 25 15 29 26c3 7 14 6 21 5z" fill="#F0936F" stroke="#B9583A" stroke-width="3"/><path d="M50 31c8-18 25-16 21-5-3 7-14 6-21 5z" fill="#F0936F" stroke="#B9583A" stroke-width="3"/>
+  <rect x="9" y="30" width="82" height="18" rx="6" fill="#E8875F"/><rect x="45" y="30" width="10" height="18" fill="#FFE3D6"/></g></svg>`;
+
+// ---------- kursor (per adegan, ikut kamera) ----------
+// pos label: '' = kanan bawah, 'atas' = kanan atas, 'kiri' = kiri bawah (supaya label tidak menutupi teks / keluar safe-zone)
+function makeCursor(parent, label = true, pos = '') {
+  const rip = [H(parent, '<div class="rip"></div>'), H(parent, '<div class="rip"></div>')];
+  const st = pos === 'atas' ? ' style="top:-58px"' : pos === 'kiri' ? ' style="left:auto;right:24px"' : '';
+  const el = H(parent, `<div class="cur">${ARROW}${label ? `<div class="curlbl"${st}>Kamu</div>` : ''}</div>`);
+  return { el, rip };
+}
+// keys: [t, x, y, lurus?] — lurus = 1 → tanpa lengkung (untuk menyeret slider)
+function curPos(keys, t) {
+  if (t <= keys[0][0]) return { x: keys[0][1], y: keys[0][2] };
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i], b = keys[i + 1];
+    if (t < b[0]) {
+      const k = E.io3((t - a[0]) / (b[0] - a[0]));
+      const dx = b[1] - a[1], dy = b[2] - a[2], len = Math.hypot(dx, dy) || 1;
+      const arc = b[3] ? 0 : Math.sin(Math.PI * k) * Math.min(46, len * 0.12);
+      return { x: lerp(a[1], b[1], k) - dy / len * arc, y: lerp(a[2], b[2], k) + dx / len * arc };
+    }
+  }
+  const z = keys[keys.length - 1]; return { x: z[1], y: z[2] };
+}
+function updCursor(c, keys, clicks, t, o) {
+  const p = curPos(keys, t);
+  let s = 1; for (const ct of clicks) s -= 0.16 * bump(t - ct + 0.04, 0.24);
+  tf(c.el, { x: p.x, y: p.y, s, o });
+  c.el.style.display = o > 0.002 ? 'block' : 'none';
+  c.rip.forEach(r => r.style.opacity = 0);
+  let ri = 0;
+  for (const ct of clicks) {
+    const d = t - ct;
+    if (d >= 0 && d < 0.45 && ri < 2) {
+      const cp = curPos(keys, ct), k = d / 0.45;
+      tf(c.rip[ri], { x: cp.x, y: cp.y, s: 0.15 + 0.95 * E.o3(k), o: 0.95 * (1 - E.i2(k)) * clamp(o * 1.5) });
+      ri++;
+    }
+  }
+  return p;
+}
+
+// ---------- adegan ----------
+function mkScene(id, kind) {
+  const root = H(stage, `<div class="scene" id="${id}"><div class="bgL"></div><div class="cam"></div></div>`);
+  const bg = root.children[0], cm = root.children[1];
+  let blobs;
+  if (kind === 'dark') {
+    bg.style.background = '#141413';
+    H(bg, '<div class="abs" style="inset:0;background-image:radial-gradient(circle,rgba(250,249,245,.075) 2px,transparent 2.6px);background-size:40px 40px"></div>');
+    blobs = [H(bg, '<div class="blob" style="left:-60px;top:-240px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(217,119,87,.34),rgba(217,119,87,0) 62%)"></div>'),
+             H(bg, '<div class="blob" style="left:200px;top:620px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(46,158,91,.26),rgba(46,158,91,0) 62%);opacity:0"></div>')];
+  } else {
+    bg.style.background = '#FAF9F5';
+    blobs = [H(bg, '<div class="blob" style="left:-320px;top:-200px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(217,119,87,.16),rgba(217,119,87,0) 64%)"></div>'),
+             H(bg, '<div class="blob" style="left:420px;top:520px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(226,205,178,.42),rgba(226,205,178,0) 64%)"></div>')];
+  }
+  return { root, bg, cam: cm, blobs };
+}
+function driftBg(sc, t) {
+  tf(sc.blobs[0], { x: 70 * Math.sin(t * 0.31), y: 60 * Math.cos(t * 0.27) });
+  if (sc.blobs[1].style.opacity !== '0') tf(sc.blobs[1], { x: -60 * Math.sin(t * 0.23 + 1), y: 50 * Math.sin(t * 0.29) });
+}
+
+// ---------- hitungan kalkulator (angka bulat, dibulatkan ke atas per Rp 100) ----------
+// harga jual H: H − potongan% × H − modal − ongkos kemas = target untung
+function calc(m, k, p, u) {
+  const cost = m + k + u; if (cost <= 0) return 0;
+  return Math.ceil(cost / (100 - p) - 1e-9) * 100;
+}
+const UMAX = 30000;
+
+// =====================================================================
+// ADEGAN A (0–4): hook — aplikasi kalkulator jadi + stopwatch 1 menit + "tanpa coding"
+// =====================================================================
+const sA = mkScene('sA', 'dark');
+const A = {};
+A.glow = H(sA.cam, '<div class="blob" style="left:60px;top:260px;width:860px;height:860px;background:radial-gradient(circle,rgba(217,119,87,.55),rgba(217,119,87,.12) 45%,rgba(217,119,87,0) 66%)"></div>');
+A.card = H(sA.cam, `<div class="card" style="left:170px;top:410px;width:640px;height:560px">
+  <div class="aico" style="left:32px;top:32px;width:84px;height:84px">${ICON('calc', 50, '#fff', 2.1)}</div>
+  <div class="abs x8 nw" style="left:136px;top:36px;font-size:40px;letter-spacing:-0.02em">Kalkulator Harga Jual</div>
+  <div class="abs t32 mut nw" style="left:136px;top:86px">Artifact</div>
+  <div class="abs" style="left:32px;top:146px;width:576px;height:2px;background:var(--line)"></div>
+  <div class="hrow" style="top:164px"><span class="l">Modal</span><span class="v">Rp 30.000</span></div>
+  <div class="hrow" style="top:226px"><span class="l">Ongkos kemas</span><span class="v">Rp 2.000</span></div>
+  <div class="hrow" style="top:288px"><span class="l">Potongan</span><span class="v">10 %</span></div>
+  <div class="hrow" style="top:350px"><span class="l">Target untung</span><span class="v">Rp 13.000</span></div>
+  <div class="abs" style="left:24px;top:432px;width:592px;height:104px;border-radius:20px;background:#E8F4EC">
+    <div class="abs x8 nw" style="left:26px;top:0;height:104px;display:flex;align-items:center;font-size:32px;color:#22784A">Harga jual</div>
+    <div class="abs nun nw" id="ares" style="right:26px;top:0;height:104px;display:flex;align-items:center;font-size:66px">Rp 0</div></div></div>`);
+A.parts = [...A.card.children];
+A.res = Q(A.card, '#ares');
+A.watch = H(sA.cam, `<div class="watch" style="left:672px;top:190px">
+  <div class="abs" style="left:96px;top:-24px;width:44px;height:30px;border-radius:8px;background:#fff"></div>
+  <svg class="abs" style="left:0;top:0" width="236" height="236" viewBox="0 0 236 236"><circle cx="118" cy="118" r="96" fill="none" stroke="#EFECE4" stroke-width="16"/>
+  <circle id="wr" cx="118" cy="118" r="96" fill="none" stroke="#D97757" stroke-width="16" stroke-linecap="round" transform="rotate(-90 118 118)" stroke-dasharray="603.2 603.2" stroke-dashoffset="603.2"/></svg>
+  <div class="abs ctr nun nw" id="wt" style="left:0;top:0;width:236px;height:236px;font-size:66px;color:var(--ink)">0:00</div>
+  <div class="abs" id="wck" style="left:168px;top:166px;opacity:0">${CHECK(66)}</div></div>`);
+A.wr = Q(A.watch, '#wr'); A.wt = Q(A.watch, '#wt'); A.wck = Q(A.watch, '#wck');
+const CODE = [[0, [90, 150, 60]], [1, [70, 210]], [2, [110, 90, 140]], [2, [60, 180]], [1, [40]], [1, [120, 80, 100]], [2, [200]], [0, [50]]];
+const CCOL = ['#E8875F', '#8FB8FF', '#B5E0B0', '#9C998F', '#F2B544'];
+A.code = H(sA.cam, `<div class="code" style="left:150px;top:680px;width:620px;height:380px">
+  <div class="abs row" style="left:28px;top:28px;gap:12px"><div style="width:18px;height:18px;border-radius:50%;background:#E5534B"></div><div style="width:18px;height:18px;border-radius:50%;background:#F2B544"></div><div style="width:18px;height:18px;border-radius:50%;background:#2E9E5B"></div></div>
+  <div class="abs x8 nw" style="right:30px;top:10px;font-size:40px;color:#8A877E">&lt;/&gt;</div>
+  ${CODE.map(([ind, ws], j) => { let x = 40 + ind * 44; return ws.map((w, q) => { const el = `<div class="cb" style="left:${x}px;top:${88 + j * 34}px;width:${w}px;background:${CCOL[(j + q * 2) % 5]};opacity:.85"></div>`; x += w + 14; return el; }).join(''); }).join('')}</div>`);
+A.stamp = H(sA.cam, `<div class="abs" style="left:300px;top:710px;width:320px;height:320px;opacity:0"><svg width="320" height="320" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="41" fill="rgba(217,119,87,.18)" stroke="#EE7A52" stroke-width="10"/><path d="M21 21L79 79" stroke="#EE7A52" stroke-width="10" stroke-linecap="round"/></svg></div>`);
+
+function uA(t) {
+  driftBg(sA, t);
+  const kc = spr(t + 0.15, 2.0, 0.6);
+  tf(A.card, { y: (1 - kc) * 260, rx: (1 - kc) * 26, s: 0.92 + 0.08 * kc, o: clamp((t + 0.15) / 0.12) * (1 - 0.45 * E.o2(P(t, 3.0, 0.3))), b: 3 * E.o2(P(t, 3.0, 0.3)) });
+  A.parts.forEach((el, i) => { const a = -0.12 + i * 0.06; tf(el, { y: (1 - E.o3(P(t, a, 0.35))) * 24, o: P(t, a, 0.14), b: 10 * (1 - E.o3(P(t, a, 0.3))) }); });
+  A.res.textContent = rp(Math.round(50000 * E.o3(P(t, 1.1, 0.65)) / 100) * 100);
+  tf(A.res, { s: 1 + 0.08 * bump(t - 1.72, 0.3) });
+  tf(A.glow, { s: 0.85 + 0.15 * E.o3(P(t, 0, 1.2)) + 0.03 * Math.sin(t * 5), o: 0.9 });
+  // stopwatch: 0:00 → 1:00
+  const kw = spr(t - 1.85, 2.6, 0.5), q = E.io2(P(t, 1.95, 0.8)), sec = Math.min(60, Math.floor(q * 60 + 1e-6));
+  tf(A.watch, { s: kw * (1 + 0.1 * bump(t - 2.76, 0.3)), r: (1 - kw) * -24, o: P(t, 1.85, 0.06) });
+  A.wr.setAttribute('stroke-dashoffset', (603.2 * (1 - q)).toFixed(1));
+  A.wr.setAttribute('stroke', q >= 1 ? '#2E9E5B' : '#D97757');
+  A.wt.textContent = sec >= 60 ? '1:00' : '0:' + String(sec).padStart(2, '0');
+  tf(A.wck, { s: spr(t - 2.78, 3, 0.45), o: P(t, 2.78, 0.05) });
+  // "tanpa coding": jendela kode masuk, dicap tanda larangan, lalu jatuh
+  const kk = spr(t - 2.95, 2.4, 0.58), sh = bump(t - 3.3, 0.35), fall = E.i2(P(t, 3.62, 0.4));
+  tf(A.code, { x: (1 - kk) * 760 + nz(t * 2, 1) * 14 * sh, y: nz(t * 2 + 4, 2) * 10 * sh + 220 * fall, r: (1 - kk) * 8 - 2 * kk + 6 * fall, o: P(t, 2.95, 0.06) * (1 - P(t, 3.75, 0.25)) });
+  const ks = E.o4(P(t, 3.28, 0.18));
+  tf(A.stamp, { s: lerp(2.4, 1, ks) * (1 + 0.06 * bump(t - 3.46, 0.25)), r: -8 * ks, o: P(t, 3.28, 0.06) * (1 - P(t, 3.8, 0.2)), b: 16 * (1 - ks), y: 200 * fall });
+  const s = 1 + 0.05 * E.io2(P(t, 0, 2.9)) + 0.025 * bump(t - 3.3, 0.3);
+  cam(sA.cam, { fx: 490, fy: 700, s, dx: nz(t * 3, 1) * 10 * sh, dy: nz(t * 3 + 5, 2) * 8 * sh, r: lerp(-0.8, 0.6, E.io2(P(t, 0, 4))) });
+}
+
+// =====================================================================
+// ADEGAN B (4–12.5): minta ke Claude — prompt diketik di kotak chat
+// =====================================================================
+const sB = mkScene('sB', 'cream');
+const B = {};
+B.top = H(sB.cam, `<div class="abs row" style="left:80px;top:172px;gap:18px">${SPARK(58)}<span class="x8 nw" style="font-size:52px">Claude</span></div>`);
+B.hi = H(sB.cam, '<div class="abs ctr x8 nw" style="left:60px;top:330px;width:860px;font-size:54px;letter-spacing:-0.02em">Mau bikin apa hari ini?</div>');
+B.cmp = H(sB.cam, `<div class="card" style="left:80px;top:470px;width:820px;height:440px;border:2px solid var(--line)">
+  <div class="abs t34 nw" style="left:34px;top:34px;color:#B5B2A9">Tanya apa saja…</div>
+  <div class="ptx"></div>
+  <div class="abs ctr" style="left:26px;bottom:24px;width:72px;height:72px;border-radius:50%;border:2px solid var(--line)">${ICON('plus', 36, '#55534D', 2.4)}</div>
+  <div class="abs ctr" style="right:26px;bottom:24px;width:80px;height:80px;border-radius:24px;background:var(--acc);box-shadow:0 8px 18px rgba(217,119,87,.35)">${ICON('arrowUp', 42, '#fff', 3)}</div></div>`);
+B.ph = B.cmp.children[0]; B.ptx = B.cmp.children[1]; B.send = B.cmp.children[3];
+B.car = H(B.ptx, '<div class="caret"></div>');
+const PR = [
+  [['Buatkan aplikasi kalkulator harga jual.', '']],
+  [['Input:', 'b'], [' ', ''], ['modal', 'kw'], [', ', ''], ['ongkos kemas', 'kw'], [', ', ''], ['potongan marketplace', 'kw'], [', ', ''], ['target untung', 'kw'], ['.', '']],
+  [['Output:', 'b'], [' ', ''], ['harga jual yang disarankan', 'kg'], ['.', '']],
+];
+const PT = [[6.05, 7.55], [7.8, 10.3], [10.5, 11.45]];      // [mulai, selesai] mengetik tiap paragraf
+B.paras = []; B.kws = [];
+PR.forEach((para, pi) => {
+  const pd = H(B.ptx, '<div class="pp"></div>'), list = [];
+  para.forEach(([txt, cls]) => {
+    const host = cls ? H(pd, `<span class="${cls}"></span>`) : pd;
+    for (const ch of txt) { const sp = document.createElement('span'); sp.textContent = ch; sp.style.opacity = 0; host.appendChild(sp); list.push({ el: sp, pi }); }
+    if (cls === 'kw' || cls === 'kg') B.kws.push({ el: host, end: list[list.length - 1], g: cls === 'kg' });
+  });
+  const w = list.map((o, i) => 0.75 + 0.5 * hash(i * 3 + pi * 101) + (/[.,:]/.test(o.el.textContent) ? 1.6 : 0));
+  const tot = w.reduce((a, b) => a + b, 0); let acc = 0;
+  list.forEach((o, i) => { o.t = PT[pi][0] + (PT[pi][1] - PT[pi][0]) * acc / tot; acc += w[i]; });
+  B.paras.push(list);
+});
+B.chars = B.paras.flat();
+B.cur = makeCursor(sB.cam, true, 'kiri');
+const KB = [[4.5, 900, 1200], [5.02, 470, 600], [5.55, 470, 600], [6.2, 300, 940], [11.45, 300, 940], [11.98, 836, 848]];
+const CB = [5.08, 12.06];
+const SEND = { x: 832, y: 844 };
+const stripX = t => lerp(1080, -760, E.io3(P(t, 3.82, 0.5)));
+
+function uB(t) {
+  driftBg(sB, t);
+  const xr = stripX(t) + 700;
+  sB.root.style.clipPath = t < 4.35 ? `inset(0 0 0 ${Math.max(0, xr).toFixed(1)}px)` : 'none';
+  tf(B.top, { x: (1 - E.o4(P(t, 4.0, 0.5))) * -40, o: P(t, 4.0, 0.2) * (1 - P(t, 5.5, 0.4)) });
+  tf(B.hi, { y: (1 - spr(t - 4.2, 3, 0.6)) * 28, o: P(t, 4.2, 0.15), b: 12 * (1 - E.o3(P(t, 4.2, 0.3))) });
+  const kc = spr(t - 4.3, 2.2, 0.6);
+  tf(B.cmp, { y: (1 - kc) * 140, s: 0.96 + 0.04 * kc, o: P(t, 4.3, 0.12) });
+  const fk = E.o3(P(t, 5.08, 0.2));
+  B.cmp.style.borderColor = fk > 0.5 ? '#D97757' : '#E8E5DC';
+  B.cmp.style.boxShadow = `0 0 0 ${(7 * fk).toFixed(1)}px rgba(217,119,87,${(0.14 * fk).toFixed(3)}),0 8px 24px rgba(20,20,19,.07),0 28px 60px -18px rgba(20,20,19,.16)`;
+  // ketikan
+  let last = null, next = null;
+  for (const o of B.chars) { const on = t >= o.t; o.el.style.opacity = on ? 1 : 0; if (on) last = o; else if (!next) next = o; }
+  B.ph.style.opacity = t < B.chars[0].t ? 1 : 0;
+  B.kws.forEach(k => { const a = P(t, k.end.t + 0.02, 0.16); k.el.style.background = `rgba(${k.g ? '46,158,91' : '217,119,87'},${(0.16 * a).toFixed(3)})`; });
+  let cx, cy;
+  if (next && (!last || next.pi !== last.pi) && t >= PT[next.pi][0] - 0.15) { cx = next.el.offsetLeft; cy = next.el.offsetTop; }
+  else if (last) { cx = last.el.offsetLeft + last.el.offsetWidth; cy = last.el.offsetTop; }
+  else { cx = B.chars[0].el.offsetLeft; cy = B.chars[0].el.offsetTop; }
+  B.car.style.left = (cx + 1).toFixed(1) + 'px'; B.car.style.top = (cy + 2).toFixed(1) + 'px';
+  const typing = last && next && t - last.t < 0.3;
+  B.car.style.opacity = t > 5.1 && t < 12.2 && (typing || Math.floor(t * 2.4) % 2 === 0) ? 1 : 0;
+  // tombol kirim: siap (berdenyut) lalu diklik
+  const ready = P(t, 11.5, 0.2);
+  tf(B.send, { s: (1 + 0.05 * ready * Math.sin((t - 11.5) * 9)) * (1 - 0.12 * bump(t - 12.06, 0.22)) });
+  const cp = updCursor(B.cur, KB, CB, t, P(t, 4.5, 0.12) * (1 - P(t, 12.25, 0.1)));
+  // kamera: dorong pelan, ikut baris yang diketik, lalu menembus tombol kirim
+  const caretY = 470 + 30 + cy;
+  const zin = E.io2(P(t, 5.3, 1.4));
+  let s = lerp(1.1, 1, E.o4(P(t, 3.85, 0.7))) * (1 + 0.1 * zin + 0.025 * E.io2(P(t, 6.8, 5)));
+  const zk = E.io2(P(t, 12.06, 0.3));
+  s *= 1 + 5 * E.i3(P(t, 12.1, 0.42));
+  const fy = lerp(690, 700 + 0.3 * (clamp(caretY, 560, 800) - 700), zin);
+  cam(sB.cam, { fx: lerp(490, SEND.x, zk), fy: lerp(fy, SEND.y, zk), s, r: -0.5 * E.io2(P(t, 4, 8)) });
+  sB.cam.style.filter = t > 12.22 ? `blur(${(16 * E.i3(P(t, 12.22, 0.3))).toFixed(2)}px)` : 'none';
+}
+
+// =====================================================================
+// ADEGAN C (12.4–18.9): aplikasinya muncul, angka diisi, hasil keluar
+// =====================================================================
+const sC = mkScene('sC', 'cream');
+const C = {};
+C.g = H(sC.cam, '<div class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>');
+C.ub = H(C.g, '<div class="abs" style="left:250px;top:180px;width:650px;padding:22px 30px 24px;border-radius:30px 30px 8px 30px;background:#EFECE3;font-size:34px;line-height:46px;white-space:nowrap">Buatkan aplikasi kalkulator<br>harga jual. Input: modal, …</div>');
+C.rp = H(C.g, `<div class="abs row" style="left:90px;top:350px;gap:16px">${SPARK(50)}<span class="x8 nw" style="font-size:38px"></span></div>`);
+C.rpt = C.rp.children[1];
+const REPLY = 'Siap! Ini aplikasinya:';
+C.wr = H(C.g, '<div class="abs" style="left:100px;top:450px;width:800px;height:925px"></div>');
+function buildApp(parent) {
+  const card = H(parent, `<div class="card" style="left:0;top:0;width:800px;height:925px">
+    <div class="aico">${ICON('calc', 48, '#fff', 2.1)}</div>
+    <div class="abs x8 nw" style="left:136px;top:30px;font-size:42px;letter-spacing:-0.02em">Kalkulator Harga Jual</div>
+    <div class="abs t32 mut nw" style="left:136px;top:84px">Artifact · bisa langsung dipakai</div>
+    <div class="abs" style="left:36px;top:140px;width:728px;height:2px;background:var(--line)"></div></div>`);
+  const F = [['Modal', 160], ['Ongkos kemas', 268], ['Potongan marketplace', 376]].map(([lb, top]) => {
+    const el = H(card, `<div class="fld" style="top:${top}px"><div class="lbl">${lb}</div><div class="fin"><span></span></div></div>`);
+    return { el, box: Q(el, '.fin'), v: Q(el, '.fin span') }; });
+  const sl = H(card, `<div class="fld" style="top:484px;height:130px"><div class="lbl" style="height:80px">Target untung</div>
+    <div class="abs x8 nw" style="right:0;top:0;height:80px;display:flex;align-items:center;font-size:38px;color:var(--acc)"></div>
+    <div class="sltr"><div class="slf"></div><div class="knob"></div></div></div>`);
+  const res = H(card, `<div class="res"><div class="abs x8 nw" style="left:32px;top:24px;font-size:34px;color:#22784A">Harga jual disarankan</div>
+    <div class="rbadge">${CHECK(38, '#fff', '#2E9E5B')}Siap jual</div><div class="rval">Rp 0</div>
+    <div class="abs row" style="left:32px;top:158px;gap:12px"><div class="rchip"></div><div class="rchip"></div></div></div>`);
+  return { card, F, slv: sl.children[1], slf: Q(sl, '.slf'), knob: Q(sl, '.knob'), res, badge: Q(res, '.rbadge'), rv: Q(res, '.rval'), chips: QA(res, '.rchip') };
+}
+C.app = buildApp(C.wr);
+C.cur = makeCursor(sC.cam, true, 'atas');
+// angka yang diketik: [teks, mulai, jeda per digit]
+const TY = [['30000', 13.7, 0.07], ['2000', 14.35, 0.065], ['10', 14.98, 0.08]];
+const typed = (i, t) => { const [s, t0, dt] = TY[i]; return s.slice(0, clamp(Math.floor((t - t0) / dt) + 1, 0, s.length)); };
+// slider: rel x 136 → 864 (Rp 0 → Rp 30.000) di koordinat kamera, y 762
+const SLX0 = 136, SLW = 728, SLY = 762;
+const KC = [[13.3, 930, 1250], [13.55, 719, 395], [14.15, 722, 503], [14.78, 722, 611], [15.25, SLX0, SLY], [15.38, SLX0, SLY],
+  [15.95, SLX0 + SLW * 13 / 30, SLY, 1], [16.52, SLX0 + SLW * 13 / 30, SLY], [17.3, SLX0 + SLW * 22 / 30, SLY, 1], [17.95, 800, 900]];
+const CC = [13.6, 14.25, 14.88, 15.34, 16.52];
+const DRAG = [[15.38, 15.95], [16.52, 17.3]];
+const snap = v => Math.round(v / 500) * 500;
+function uAt(t) {
+  if (t < DRAG[0][0]) return 0;
+  for (const [a, b] of DRAG) if (t >= a && t < b) return snap(clamp((curPos(KC, t).x - SLX0) / SLW) * UMAX);
+  return t < DRAG[1][0] ? 13000 : 22000;
+}
+const stateC = t => ({ m: +typed(0, t) || 0, k: +typed(1, t) || 0, p: +typed(2, t) || 0, u: uAt(t) });
+const priceC = t => { const s = stateC(t); return calc(s.m, s.k, s.p, s.u); };
+
+function uC(t) {
+  driftBg(sC, t);
+  // balon pesan + balasan, lalu daftar menggulir ke atas
+  const gy = -275 * E.io3(P(t, 13.02, 0.5));
+  tf(C.g, { y: gy });
+  tf(C.ub, { y: (1 - spr(t - 12.38, 2.6, 0.6)) * 60, o: P(t, 12.38, 0.08) * (1 - P(t, 13.02, 0.22)) });
+  tf(C.rp, { o: P(t, 12.55, 0.08) * (1 - P(t, 13.1, 0.22)) });
+  C.rpt.textContent = REPLY.slice(0, clamp(Math.floor((t - 12.62) / 0.014) + 1, 0, REPLY.length));
+  const kc = spr(t - 12.82, 2.1, 0.62);
+  tf(C.wr, { y: (1 - kc) * 320, s: 0.9 + 0.1 * kc, rx: (1 - kc) * 18, o: P(t, 12.82, 0.1) });
+  const born = bump(t - 12.95, 0.7);
+  // isi aplikasi
+  const a = C.app, st = stateC(t);
+  const focus = t >= CC[0] && t < CC[1] ? 0 : t >= CC[1] && t < CC[2] ? 1 : t >= CC[2] && t < CC[3] ? 2 : -1;
+  a.F.forEach((f, i) => {
+    const s = typed(i, t);
+    const html = s === '' ? `<span class="ph">${i === 2 ? '0 %' : 'Rp 0'}</span>` : (i === 2 ? s + ' %' : rp(+s));
+    if (f.v.innerHTML !== html) f.v.innerHTML = html;
+    const on = focus === i;
+    f.box.style.borderColor = on ? '#D97757' : '#E8E5DC';
+    f.box.style.background = on ? '#fff' : '#FBFAF7';
+    f.box.style.boxShadow = on ? '0 0 0 6px rgba(217,119,87,.14)' : 'none';
+  });
+  let drag = false; for (const [d0, d1] of DRAG) if (t >= d0 - 0.04 && t < d1 + 0.05) drag = true;
+  const kx = drag ? clamp((curPos(KC, t).x - SLX0) / SLW) : st.u / UMAX;
+  a.slf.style.width = (SLW * kx).toFixed(1) + 'px'; a.knob.style.left = (SLW * kx).toFixed(1) + 'px';
+  tf(a.knob, { s: drag ? 1.15 : 1 });
+  a.knob.style.boxShadow = drag ? '0 0 0 12px rgba(217,119,87,.18),0 4px 12px rgba(20,20,19,.22)' : '0 4px 12px rgba(20,20,19,.22)';
+  a.slv.textContent = rp(st.u);
+  // hasil: angka bergulir (rata-rata harga 0,28 dtk terakhir)
+  let d = 0; for (let j = 0; j < 12; j++) d += priceC(t - j * 0.025); d /= 12;
+  a.rv.textContent = rp(d);
+  const pot = Math.round(d * st.p / 100 / 100) * 100;
+  a.chips[0].textContent = 'Potongan ' + rp(pot);
+  a.chips[1].textContent = 'Untung ' + rp(Math.max(0, Math.round((d - pot - st.m - st.k) / 100) * 100));
+  tf(a.rv, { s: 1 + 0.07 * bump(t - 15.98, 0.32) + 0.07 * bump(t - 17.3, 0.32) });
+  tf(a.badge, { s: spr(t - 16.02, 3, 0.5) * (1 + 0.1 * bump(t - 17.32, 0.3)), o: P(t, 16.02, 0.06) });
+  const g = Math.max(bump(t - 15.98, 0.7), bump(t - 17.3, 0.7));
+  a.res.style.boxShadow = `0 0 0 ${(6 * g).toFixed(1)}px rgba(46,158,91,${(0.35 * g).toFixed(3)}),0 0 ${(50 * g).toFixed(0)}px rgba(46,158,91,${(0.3 * g).toFixed(3)})`;
+  a.card.style.boxShadow = `0 0 0 ${(5 * born).toFixed(1)}px rgba(217,119,87,${(0.45 * born).toFixed(3)}),0 1px 2px rgba(20,20,19,.05),0 8px 24px rgba(20,20,19,.07),0 28px 60px -18px rgba(20,20,19,.16)`;
+  updCursor(C.cur, KC, CC, t, P(t, 13.3, 0.1) * (1 - P(t, 17.9, 0.2)));
+  // kamera: diam melayang, lalu dorong ke kotak hasil; masuk ke iris adegan D
+  const push = E.io3(P(t, 16.25, 0.9));
+  const s = (1 + 0.025 * E.io2(P(t, 12.6, 3.6))) * (1 + 0.035 * push) * (1 + 0.6 * E.i3(P(t, 18.45, 0.5)));
+  cam(sC.cam, { fx: 500, fy: lerp(640, 951, push), s, r: 0.4 * Math.sin((t - 12.4) * 0.7) });
+}
+
+// =====================================================================
+// ADEGAN D (18.5–23.9): "Artifacts" — bisa buat apa saja
+// =====================================================================
+const sD = mkScene('sD', 'dark');
+const D = {};
+D.glow = H(sD.cam, '<div class="blob" style="left:90px;top:-140px;width:800px;height:800px;background:radial-gradient(circle,rgba(217,119,87,.5),rgba(217,119,87,0) 62%)"></div>');
+D.hero = H(sD.cam, '<div class="abs ctr" style="left:0;top:180px;width:980px"><div class="hero">Artifacts<div class="shine"></div></div></div>');
+D.hp = Q(D.hero, '.hero'); D.sh = Q(D.hero, '.shine');
+const MINI = [['chart', '#3E7BFA'], ['list', '#2E9E5B'], ['timer', '#E0A12E'], ['game', '#8A63E8'], ['note', '#E5534B']];
+const TILES = [
+  ['Pencatat tabungan', '#2E9E5B', 'wallet', `<div class="abs" style="left:160px;top:122px;width:330px;height:20px;border-radius:10px;background:#ECE9E1;overflow:hidden"><div class="abs" style="left:0;top:0;height:20px;width:0;border-radius:10px;background:#2E9E5B"></div></div>
+    <div class="abs x8 nw" style="left:512px;top:106px;font-size:34px;color:#22784A">Rp 0</div>`],
+  ['Kuis hafalan', '#3E7BFA', 'quiz', '<div class="abs row" style="left:160px;top:104px;gap:10px"><span class="t32 nw mut" style="margin-right:4px">Ibu kota Jepang?</span><div class="qc">Tokyo</div><div class="qc">Osaka</div></div>'],
+  ['Apa aja', '#D97757', 'plus', `<div class="abs row" style="left:160px;top:102px;gap:14px">${MINI.map(([ic, c]) => `<div class="mini" style="background:${c}">${ICON(ic, 36, '#fff', 2.4)}</div>`).join('')}<span class="t32 nw mut" style="margin-left:4px">&amp; lainnya</span></div>`],
+];
+const TT = [20.1, 21.85, 22.7], TTOP = [400, 620, 840];
+D.tiles = TILES.map(([nm, c, ic, body], i) => H(sD.cam, `<div class="card tile" style="top:${TTOP[i]}px">
+  <div class="tico" style="background:${c}">${ICON(ic, 60, '#fff', 2.2)}</div><div class="ttl">${nm}</div>${body}</div>`));
+D.bar = Q(D.tiles[0], '.abs .abs'); D.sv = D.tiles[0].children[3];
+D.qc = QA(D.tiles[1], '.qc'); D.mini = QA(D.tiles[2], '.mini'); D.more = Q(D.tiles[2], 'span');
+const TCOL = ['46,158,91', '62,123,250', '217,119,87'];
+const HB = H(stage, '<svg width="0" height="0" style="position:absolute"><filter id="hbD" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation="0 0"/></filter><filter id="hbE" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation="0 0"/></filter></svg>');
+const HBD = Q(HB, '#hbD feGaussianBlur'), HBE = Q(HB, '#hbE feGaussianBlur');
+
+function uD(t) {
+  driftBg(sD, t);
+  const R = 2400 * E.io3(P(t, 18.45, 0.52));
+  sD.root.style.clipPath = t < 18.98 ? `circle(${R.toFixed(1)}px at 500px 951px)` : 'none';
+  const kh = spr(t - 18.65, 2.4, 0.45);
+  tf(D.hp, { s: (0.45 + 0.55 * kh) * (1 + 0.05 * bump(t - 19.3, 0.4)), r: -2.5 - (1 - kh) * 9, o: P(t, 18.65, 0.08) });
+  D.sh.style.transform = `translateX(${lerp(-180, 760, E.io2(P(t, 19.3, 0.55)))}px) skewX(-20deg)`;
+  tf(D.glow, { s: 0.8 + 0.25 * E.o3(P(t, 18.6, 0.8)) + 0.04 * Math.sin(t * 4), o: P(t, 18.6, 0.3) });
+  D.tiles.forEach((el, i) => {
+    const tc = TT[i], k = spr(t - tc, 2.3, 0.62), g = E.o2(P(t, tc + 0.25, 0.3));
+    tf(el, { x: (1 - k) * 600, ry: (1 - k) * -26, o: P(t, tc, 0.1), b: 8 * (1 - E.o3(P(t, tc, 0.3))) });
+    el.style.boxShadow = `0 0 0 ${(3 * g).toFixed(2)}px rgba(${TCOL[i]},${(0.9 * g).toFixed(3)}),0 0 60px rgba(${TCOL[i]},${(0.4 * g).toFixed(3)}),0 20px 50px rgba(0,0,0,.35)`;
+  });
+  // tabungan terisi 72%
+  const f = E.io2(P(t, 20.4, 0.85));
+  D.bar.style.width = (330 * 0.72 * f).toFixed(1) + 'px';
+  D.sv.textContent = rp(Math.round(720 * f) * 1000);
+  // kuis: jawaban benar jadi hijau
+  D.qc.forEach((el, i) => { const a = 21.98 + i * 0.07; tf(el, { s: spr(t - a, 3, 0.5) * (i === 0 ? 1 + 0.12 * bump(t - 22.32, 0.3) : 1), o: P(t, a, 0.05) }); });
+  const ok = t >= 22.32;
+  D.qc[0].style.background = ok ? '#2E9E5B' : '#F1EFE8'; D.qc[0].style.color = ok ? '#fff' : '#55534D';
+  // apa aja: ikon kecil bermunculan
+  D.mini.forEach((el, i) => { const a = 22.82 + i * 0.06, k = spr(t - a, 3, 0.45); tf(el, { s: k, r: (1 - k) * 30, o: P(t, a, 0.05) }); });
+  tf(D.more, { o: P(t, 23.15, 0.12) });
+  sD.blobs[1].style.opacity = (0.8 * E.o2(P(t, 20.4, 0.6))).toFixed(3);
+  // kamera + whip-pan keluar
+  const wp = E.i3(P(t, 23.62, 0.28));
+  cam(sD.cam, { fx: 490, fy: lerp(560, 690, E.io2(P(t, 19.8, 3))), s: 1 + 0.045 * E.io2(P(t, 18.6, 5)), r: lerp(-0.6, 0.5, E.io2(P(t, 18.6, 5))), dx: -1150 * wp });
+  const hb = 60 * Math.sin(Math.PI * P(t, 23.62, 0.3));
+  HBD.setAttribute('stdDeviation', `${hb.toFixed(1)} 0`); sD.cam.style.filter = hb > 0.5 ? 'url(#hbD)' : 'none';
+}
+
+// =====================================================================
+// ADEGAN E (23.6–30): trik 5 dari 7 → 6 lainnya di PDF gratis → link di bio
+// =====================================================================
+const sE = mkScene('sE', 'cream');
+const X = {};
+const NX = i => 490 + (i - 3) * 112, NY = 250;
+X.nums = Array.from({ length: 7 }, (_, i) => H(sE.cam, `<div class="num" style="left:${NX(i) - 46}px;top:${NY - 46}px">${i + 1}</div>`));
+X.lbl = H(sE.cam, `<div class="abs ctr x8 nw" style="left:${NX(4) - 105}px;top:${NY + 62}px;width:210px;height:56px;border-radius:28px;background:var(--tint);color:var(--acc);font-size:34px">Artifacts</div>`);
+const FLY = [0, 1, 2, 3, 5, 6], PBW = [230, 190, 250, 170, 220, 200];
+const PX = 280, PY = 430, prowY = j => 228 + j * 48;
+X.pdf = H(sE.cam, `<div class="card" style="left:${PX}px;top:${PY}px;width:420px;height:540px">
+  <div class="abs ctr x8" style="left:28px;top:26px;height:46px;padding:0 16px 2px;border-radius:12px;background:#E5534B;color:#fff;font-size:32px">PDF</div>
+  <div class="abs nun" style="left:28px;top:88px;font-size:60px;line-height:1.02">7 Trik<br>Claude</div>
+  ${FLY.map((n, j) => `<div class="prow" style="top:${prowY(j)}px"><div class="pn">${n + 1}</div><div class="pb" style="width:${PBW[j]}px"></div></div>`).join('')}</div>`);
+X.rows = QA(X.pdf, '.prow'); X.pbs = QA(X.pdf, '.pb');
+X.free = H(sE.cam, '<div class="abs nun nw" style="left:540px;top:398px;height:72px;padding:0 26px 4px;border-radius:20px;background:var(--ok);color:#fff;font-size:46px;display:flex;align-items:center;box-shadow:0 10px 24px rgba(46,158,91,.35)">GRATIS</div>');
+X.gift = H(sE.cam, `<div class="abs" style="left:600px;top:790px;width:180px;height:180px">${GIFT('width="180" height="180"', 'class="lid" style="transform-box:fill-box;transform-origin:0% 100%"')}</div>`);
+X.lid = Q(X.gift, '.lid');
+X.btn = H(sE.cam, `<div class="btnA" style="left:255px;top:1006px;width:470px;height:104px;border-radius:52px;gap:16px;overflow:hidden;font-family:Nunito,Inter,sans-serif;font-weight:900;font-size:54px">${ICON('link', 50, '#fff', 2.6)}<span>Link di bio</span><div class="shine" style="height:160px"></div></div>`);
+X.bsh = Q(X.btn, '.shine');
+const CONF = ['#D97757', '#2E9E5B', '#F2B544', '#4C7BF4', '#D97757', '#EBA07F'];
+X.conf = Array.from({ length: 18 }, (_, j) => H(sE.cam, `<div class="abs" style="left:690px;top:850px;width:${14 + 8 * hash(j)}px;height:${10 + 6 * hash(j + 9)}px;margin:-6px 0 0 -6px;border-radius:3px;background:${CONF[j % 6]};opacity:0"></div>`));
+X.cur = makeCursor(sE.cam, false);
+const KE = [[27.85, 920, 1270], [28.32, 560, 1066], [29.05, 650, 1170]], CE = [28.4];
+const flyT = j => 25.55 + j * 0.12;
+
+function uE(t) {
+  driftBg(sE, t);
+  const enter = E.o3(P(t, 23.66, 0.32));
+  sE.root.style.clipPath = t < 24.0 ? `inset(0 0 0 ${(1080 * (1 - enter)).toFixed(1)}px)` : 'none';
+  const hb = 50 * Math.sin(Math.PI * P(t, 23.64, 0.34));
+  HBE.setAttribute('stdDeviation', `${hb.toFixed(1)} 0`); sE.cam.style.filter = hb > 0.5 ? 'url(#hbE)' : 'none';
+  // deretan trik 1–7, nomor 5 menyala
+  const lit = E.o3(P(t, 24.55, 0.15));
+  X.nums.forEach((el, i) => {
+    const a = 23.85 + i * 0.065, k = spr(t - a, 3, 0.5);
+    let s = k, x = 0, y = (1 - k) * 30, o = P(t, a, 0.05);
+    if (i === 4) {
+      s *= 1 + 0.3 * lit + 0.12 * bump(t - 24.55, 0.3);
+      el.style.background = mixHex('#FFFFFF', '#D97757', lit); el.style.color = lit > 0.5 ? '#fff' : '#55534D';
+      el.style.borderColor = lit > 0.5 ? '#D97757' : '#E8E5DC';
+      el.style.boxShadow = `0 0 0 ${(10 * lit).toFixed(1)}px rgba(217,119,87,${(0.18 * lit).toFixed(3)}),0 10px 24px rgba(217,119,87,${(0.35 * lit).toFixed(3)})`;
+    } else {
+      if (i === 6) s *= 1 + 0.18 * bump(t - 25.05, 0.3);
+      // terbang ke baris di PDF
+      const j = FLY.indexOf(i), q = P(t, flyT(j), 0.42), e = E.io3(q);
+      const tx = PX + 28 + 23 - NX(i), ty = PY + prowY(j) + 23 - NY;
+      x = tx * e + (j - 2.5) * 30 * Math.sin(Math.PI * e); y += ty * e - 160 * Math.sin(Math.PI * e);
+      s *= lerp(1, 0.5, e);
+      if (q >= 1) o = 0;
+    }
+    tf(el, { x, y, s, o });
+  });
+  tf(X.lbl, { y: (1 - spr(t - 24.72, 3, 0.5)) * -16, s: 0.6 + 0.4 * spr(t - 24.72, 3, 0.5), o: P(t, 24.72, 0.06) });
+  // PDF
+  const kp = spr(t - 25.32, 2.2, 0.55);
+  tf(X.pdf, { y: (1 - kp) * 420, r: (1 - kp) * -8 + 1.2 * Math.sin((t - 25) * 1.1) * kp, s: (0.9 + 0.1 * kp) * (1 + 0.025 * bump(t - 26.72, 0.3)), o: P(t, 25.32, 0.1) });
+  X.rows.forEach((el, j) => { const a = flyT(j) + 0.42, k = spr(t - a, 3, 0.5); tf(el, { s: 0.6 + 0.4 * k, o: P(t, a, 0.04) }); tf(X.pbs[j], { sx: E.o3(P(t, a + 0.04, 0.3)), sy: 1 }); });
+  const kf = E.o4(P(t, 26.72, 0.18));
+  tf(X.free, { s: lerp(2.3, 1, kf) * (1 + 0.07 * bump(t - 26.9, 0.25)), r: 8 * kf, o: P(t, 26.72, 0.05), b: 14 * (1 - kf) });
+  // kado + tombol link
+  const kg = spr(t - 27.45, 2.6, 0.45), kl = spr(t - 28.45, 2.4, 0.4);
+  tf(X.gift, { s: kg * (1 + 0.1 * bump(t - 28.45, 0.3)), y: (1 - kg) * 60 + (t > 27.9 && t < 28.45 ? -6 * Math.abs(Math.sin((t - 27.9) * 9)) : 0), r: (1 - kg) * 20 + 4 * Math.sin(t * 2.4) * kg, o: P(t, 27.45, 0.06) });
+  tf(X.lid, { x: 6 * kl, y: -30 * kl, r: -20 * kl });
+  const kb = spr(t - 27.6, 2.4, 0.5);
+  tf(X.btn, { s: (0.5 + 0.5 * kb) * (1 - 0.08 * bump(t - 28.38, 0.22)), o: P(t, 27.6, 0.06) });
+  X.bsh.style.transform = `translateX(${lerp(-200, 640, E.io2(P(t, 28.95, 0.5)))}px) skewX(-20deg)`;
+  X.conf.forEach((el, j) => { const d = t - 28.45;
+    if (d < 0) { el.style.opacity = 0; return; }
+    const a = -Math.PI / 2 + (j / 17 - 0.5) * 2.6 + hash(j) * 0.3, v = 520 + 260 * hash(j + 4);
+    tf(el, { x: Math.cos(a) * v * d, y: Math.sin(a) * v * d + 1100 * d * d, r: (hash(j + 2) - 0.5) * 900 * d, o: 1 - P(d, 0.45, 0.35) }); });
+  updCursor(X.cur, KE, CE, t, P(t, 27.85, 0.1) * (1 - P(t, 29.1, 0.2)));
+  const sh = bump(t - 26.72, 0.3);
+  cam(sE.cam, { fx: 490, fy: 640, s: 1 + 0.035 * E.io2(P(t, 23.9, 6.1)), dx: 1080 * (1 - enter) + nz(t * 3, 4) * 8 * sh, dy: nz(t * 3 + 2, 5) * 6 * sh });
+}
+
+// =====================================================================
+// LAPISAN ATAS: pita sapu, kilat, caption
+// =====================================================================
+const flash = H(stage, '<div id="flash" style="background:#fff"></div>');
+const strip = H(stage, '<div id="strip" style="background:linear-gradient(90deg,#C9643F 0 50%,#D97757 50% 100%)"></div>');
+function uFx(t) {
+  let o = 0;
+  if (t > 12.18 && t < 12.85) o = t < 12.45 ? E.i3(P(t, 12.2, 0.25)) : 1 - E.o3(P(t, 12.45, 0.36));
+  flash.style.opacity = o.toFixed(3);
+  const on = t >= 3.82 && t <= 4.35;
+  strip.style.display = on ? 'block' : 'none';
+  if (on) strip.style.transform = `translateX(${stripX(t).toFixed(1)}px)`;
+}
+
+const capL = H(stage, '<div id="cap"></div>');
+// [teks] = kata kunci warna aksen · {teks} = kata kunci dalam pil · ~ = spasi yang tidak boleh dipisah · @gift = ikon kado
+// angka ke-4 = 1 → caption terang untuk adegan gelap
+const CAPS = [
+  [-0.06, 1.9, 'Aku bikin [aplikasi] kalkulator jualan', 1],
+  [1.9, 2.95, 'dalam {1~menit}.', 1],
+  [2.95, 4.05, 'Tanpa {coding}.', 1],
+  [4.12, 6.0, 'Caranya, minta ini ke [Claude]:'],
+  [6.0, 7.75, '“Buatkan [aplikasi] kalkulator harga jual.'],
+  [7.75, 9.0, 'Input: [modal], [ongkos~kemas],'],
+  [9.0, 10.45, 'potongan [marketplace], target [untung].'],
+  [10.45, 12.3, 'Output: harga jual yang [disarankan].”'],
+  [12.55, 14.2, '{Jadi.}'],
+  [14.2, 16.35, 'Langsung bisa [dipakai],'],
+  [16.35, 18.42, 'bukan cuma [teks].'],
+  [18.62, 20.1, 'Ini namanya {Artifacts}.', 1],
+  [20.1, 21.85, 'Bisa juga buat [pencatat~tabungan],', 1],
+  [21.85, 22.7, '[kuis~hafalan],', 1],
+  [22.7, 23.62, '[apa~aja].', 1],
+  [23.75, 25.4, 'Ini trik nomor {5} dari 7.'],
+  [25.4, 27.45, 'Enam lainnya ada di [PDF] [gratis].'],
+  [27.45, 30.5, 'Link di {bio} @gift'],
+];
+const PAGES = CAPS.map(([t0, t1, txt, dark]) => {
+  const el = H(capL, `<div class="cpage${dark ? ' dk' : ''}"></div>`);
+  const words = txt.split(' ').map(tok => {
+    const html = tok === '@gift' ? GIFT('class="gi"') : tok.replace(/\[([^\]]+)\]/g, '<span class="k">$1</span>').replace(/\{([^}]+)\}/g, '<span class="pl">$1</span>').replace(/~/g, '&nbsp;');
+    const w = H(el, `<span class="w"><span class="wi">${html}</span></span>`);
+    return { el: w.firstChild, pill: tok.includes('{') || tok === '@gift' };
+  });
+  return { el, t0, t1, words, last: t1 >= 30 };
+});
+function layoutCaps() {
+  for (const pg of PAGES) {
+    pg.el.style.display = 'flex';
+    let fs = 82;
+    const lines = () => new Set([...pg.el.children].map(c => Math.round(c.offsetTop))).size;
+    pg.el.style.fontSize = fs + 'px';
+    while (lines() > 2 && fs > 64) { fs -= 2; pg.el.style.fontSize = fs + 'px'; }
+    pg.fs = fs; pg.lines = lines();
+    pg.el.style.display = 'none';
+  }
+}
+function uCaps(t) {
+  for (const pg of PAGES) {
+    const on = t >= pg.t0 && t < pg.t1;
+    pg.el.style.display = on ? 'flex' : 'none';
+    if (!on) continue;
+    const n = pg.words.length, st = clamp((pg.t1 - pg.t0) * 0.42 / n, 0.08, 0.17);
+    const ex = pg.last ? 0 : E.i3(P(t, pg.t1 - 0.13, 0.13));
+    pg.words.forEach((w, i) => {
+      const d = t - (pg.t0 + 0.03 + i * st), k = spr(d, 3.4, 0.5);
+      tf(w.el, { y: (1 - k) * 44 - 22 * ex, s: (0.7 + 0.3 * k) * (w.pill ? 1 + 0.08 * bump(d - 0.05, 0.3) : 1), r: w.pill ? -2 * k : 0,
+        o: E.o2(P(d, 0, 0.1)) * (1 - ex), b: 9 * (1 - E.o3(P(d, 0, 0.2))) + 7 * ex });
+    });
+  }
+}
+
+// ---------- panduan safe-zone (?guides=1) ----------
+const guides = H(stage, `<div id="guides">
+  <div class="abs" style="left:0;top:140px;width:920px;height:980px;outline:4px dashed #19A15F;outline-offset:-4px"></div>
+  <div class="abs" style="left:0;top:1150px;width:920px;height:350px;outline:4px dashed #2E6BF0;outline-offset:-4px"></div>
+  <div class="abs" style="left:920px;top:0;width:160px;height:1920px;background:rgba(229,62,62,.22)"></div>
+  <div class="abs" style="left:0;top:1500px;width:920px;height:420px;background:rgba(229,62,62,.22)"></div></div>`);
+if (GUIDES) guides.style.display = 'block';
+
+// ---------- render(t) ----------
+const SCN = [[sA, 0, 4.35, uA], [sB, 3.82, 12.62, uB], [sC, 12.4, 18.98, uC], [sD, 18.45, 23.95, uD], [sE, 23.62, 99, uE]];
+window.render = function (t) {
+  t = clamp(+t || 0, 0, DUR);
+  for (const [sc, a, b, u] of SCN) { const on = t >= a && t < b; sc.root.style.display = on ? 'block' : 'none'; if (on) u(t); }
+  uFx(t); uCaps(t);
+  window.__t = t;
+};
+
+// ---------- cue SFX (dibaca sfx.mjs) ----------
+// Waktu diambil dari konstanta animasi yang sama, jadi bunyi ikut bergeser kalau timing diubah.
+// { t: detik, s: file di sfx/, g: dB, r: laju putar (>1 = nada naik), p: pan -1..1, pk: true = puncak bunyi jatuh tepat di t }
+window.__cues = function () {
+  const L = [], c = (t, s, g = 0, o = {}) => L.push({ t: +t.toFixed(3), s, g, r: 1, p: 0, pk: false, ...o });
+  const TAPS = ['tap1', 'tap2', 'tap3', 'tap4', 'tap5'];
+  const tap = (t, i, g, r = 1) => c(t, TAPS[Math.floor(i) % 5], g, { r: +(r * (0.94 + 0.12 * hash(i + 11))).toFixed(3), p: +((hash(i + 7) - 0.5) * 0.3).toFixed(2) });
+  // A · hook
+  c(0, 'blip', -5);
+  A.parts.forEach((_, i) => { if (i >= 4) c(-0.12 + i * 0.06, 'pop_plus', -14, { r: 1 + (i - 4) * 0.06 }); });
+  for (let n = 0; 1.1 + n * 0.06 < 1.72; n++) tap(1.1 + n * 0.06, n, -15, 1 + n * 0.03);
+  c(1.85, 'pop_bubble', -5);
+  for (let n = 0; 1.95 + n * 0.08 < 2.75; n++) tap(1.95 + n * 0.08, 30 + n, -11, 1 + n * 0.03);
+  c(2.78, 'ding_ok', -6);
+  c(3.08, 'whoosh_d', -9, { pk: true, p: 0.3 });
+  c(3.28, 'impact_a', -2); c(3.29, 'click2', -6, { r: 0.8 });
+  c(4.07, 'whoosh_c', -4, { pk: true, p: -0.2 });
+  // B · prompt
+  c(4.22, 'sparkle', -16);
+  CB.forEach(t => c(t, 'click1', -3));
+  B.chars.forEach((o, i) => { if (i % 2 === 0 && o.el.textContent.trim()) tap(o.t, 60 + i, -10); });
+  B.kws.forEach((k, i) => c(k.end.t + 0.03, 'pop_plus', -12, { r: 1 + i * 0.07 }));
+  c(12.45, 'whoosh_e', -3, { pk: true });
+  // C · aplikasi
+  c(12.42, 'pop_bubble', -10, { r: 0.95 });
+  for (let i = 0; i < REPLY.length; i += 2) tap(12.62 + i * 0.014, 150 + i, -14);
+  c(12.84, 'pop_bubble', -5); c(12.9, 'sparkle', -9);
+  c(13.28, 'whoosh_d', -13, { pk: true });
+  CC.forEach((t, i) => c(t, i >= 3 ? 'click2' : (i % 2 ? 'click3' : 'click1'), i >= 3 ? -6 : -4));
+  TY.forEach(([s, t0, dt], j) => { for (let i = 0; i < s.length; i++) tap(t0 + i * dt, 170 + j * 8 + i, -8); });
+  let lu = 0; for (let t = 15.38; t < 17.35; t += 1 / 60) { const u = uAt(t); if (Math.floor(u / 1000) !== Math.floor(lu / 1000)) tap(t, 200 + u / 1000, -15, 0.9 + u / 60000); lu = u; }
+  c(15.99, 'ding_ok', -6); c(16.03, 'pop_plus', -9);
+  c(17.31, 'chime_chip', -7, { r: 1.12 });
+  c(18.8, 'whoosh_b', -4, { pk: true });
+  // D · Artifacts
+  c(18.66, 'impact_a', -6); c(18.68, 'pop_bubble', -3);
+  c(19.32, 'sparkle', -10);
+  TT.forEach(tc => c(tc + 0.1, 'whoosh_d', -12, { pk: true, p: 0.35 }));
+  c(21.25, 'pop_plus', -10, { r: 1.1 });
+  D.qc.forEach((_, i) => c(21.98 + i * 0.07, 'pop_plus', -12, { r: 1 + i * 0.08 }));
+  c(22.32, 'ding_ok', -8, { r: 1.1 });
+  D.mini.forEach((_, i) => c(22.82 + i * 0.06, 'pop_plus', -12, { r: 1 + i * 0.06 }));
+  c(23.78, 'whoosh_a', -3, { pk: true });
+  // E · ajakan
+  X.nums.forEach((_, i) => tap(23.85 + i * 0.065, 300 + i, -10, 1 + i * 0.05));
+  c(24.55, 'chime_chip', -6); c(24.56, 'pop_bubble', -7);
+  c(24.72, 'pop_plus', -10);
+  tap(25.05, 320, -9, 1.2);
+  c(25.4, 'whoosh_d', -10, { pk: true }); c(25.34, 'pop_bubble', -9, { r: 0.9 });
+  FLY.forEach((_, j) => c(flyT(j) + 0.42, 'pop_plus', -10, { r: 1 + j * 0.06 }));
+  c(26.72, 'impact_a', -3);
+  c(27.47, 'pop_bubble', -6, { r: 1.05 }); c(27.62, 'pop_plus', -8);
+  c(28.4, 'click1', -2);
+  c(28.45, 'ding_ok', -6, { r: 1.12 }); c(28.47, 'sparkle', -9);
+  c(28.95, 'sparkle', -11, { r: 1.06 });
+  return L.sort((a, b) => a.t - b.t);
+};
+
+// ---------- audit safe-zone (dipakai check.mjs) ----------
+window.__audit = function () {
+  const bad = [], seen = [];
+  const vis = el => { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
+  const tw = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    if (!n.textContent.trim()) continue;
+    const el = n.parentElement; if (el.closest('svg') || el.closest('#guides')) continue;
+    const o = vis(el); if (o < 0.5) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    const rc = [...rg.getClientRects()].filter(r => r.width > 1);
+    if (!rc.length) continue;
+    const r = { l: Math.min(...rc.map(q => q.left)), t: Math.min(...rc.map(q => q.top)), r: Math.max(...rc.map(q => q.right)), b: Math.max(...rc.map(q => q.bottom)) };
+    const txt = n.textContent.trim(), fs = parseFloat(getComputedStyle(el).fontSize), cap = !!el.closest('#cap');
+    seen.push({ txt, fs, cap, r });
+    const why = [];
+    if (r.r > 921 || r.l < -1) why.push('keluar kiri/kanan safe-zone');
+    if (r.b > 1501 || r.t < -1) why.push('masuk area bawah TikTok');
+    if (cap && (r.t < 1149 || r.b > 1501 || r.l < 59)) why.push('caption di luar y 1150–1500');
+    if (!cap && (r.t < 139 || r.b > 1121)) why.push('visual di luar y 140–1120');
+    if (cap && fs < 64) why.push('caption < 64px');
+    if (!cap && fs < 32) why.push('teks UI < 32px');
+    // terpotong oleh kotak induk yang overflow:hidden?
+    for (let e = el.parentElement; e && e !== stage; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.overflow === 'hidden' && !e.classList.contains('scene') && !e.classList.contains('hero')) { const b = e.getBoundingClientRect();
+        if (r.l < b.left - 1 || r.r > b.right + 1 || r.t < b.top - 1 || r.b > b.bottom + 1) why.push('terpotong oleh kotak induk'); break; }
+    }
+    if (why.length) bad.push({ txt, why: why.join(', '), r: Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v)])) });
+  }
+  const pages = PAGES.filter(p => p.el.style.display !== 'none').map(p => ({ lines: p.lines, fs: p.fs }));
+  pages.forEach(p => { if (p.lines > 2) bad.push({ txt: 'caption', why: `caption ${p.lines} baris` }); });
+  return { t: window.__t, bad, pages, count: seen.length };
+};
+
+// ---------- siap & putar ----------
+const wrap = document.getElementById('wrap');
+function fit() { const k = Math.min(innerWidth / W, innerHeight / HGT); wrap.style.transform = `translate(${(innerWidth - W * k) / 2}px,${(innerHeight - HGT * k) / 2}px) scale(${k})`; }
+window.__ready = (async () => {
+  await Promise.all(['700 40px Inter', '800 40px Inter', '900 40px Nunito'].map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  layoutCaps();
+  window.render(0);
+  return true;
+})();
+if (!RENDER) {
+  fit(); addEventListener('resize', fit);
+  window.__ready.then(() => {
+    if (QS.has('t')) { window.render(parseFloat(QS.get('t'))); return; }
+    let t0 = performance.now(), paused = false, at = 0;
+    addEventListener('keydown', e => { if (e.code === 'Space') { paused = !paused; if (!paused) t0 = performance.now() - at * 1000; } });
+    const loop = now => { if (!paused) { at = ((now - t0) / 1000) % DUR; window.render(at); } requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+}
+})();
+</script>
+</body>
+</html>
