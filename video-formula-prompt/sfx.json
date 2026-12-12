@@ -1,0 +1,373 @@
+[
+ {
+  "name": "whoosh",
+  "t": 0,
+  "gain": 0.55
+ },
+ {
+  "name": "pop",
+  "t": 0.38,
+  "gain": 0.8
+ },
+ {
+  "name": "pop",
+  "t": 0.78,
+  "gain": 0.7
+ },
+ {
+  "name": "stamp",
+  "t": 1.84,
+  "gain": 0.45
+ },
+ {
+  "name": "pop",
+  "t": 1.86,
+  "gain": 0.6
+ },
+ {
+  "name": "whoosh",
+  "t": 2.727,
+  "gain": 0.6
+ },
+ {
+  "name": "pop",
+  "t": 2.927,
+  "gain": 0.6
+ },
+ {
+  "name": "keyboard",
+  "t": 3.097,
+  "gain": 0.5,
+  "dur": 1.293
+ },
+ {
+  "name": "pop",
+  "t": 4.69,
+  "gain": 0.8
+ },
+ {
+  "name": "pop",
+  "t": 5.28,
+  "gain": 0.6
+ },
+ {
+  "name": "pop",
+  "t": 5.63,
+  "gain": 0.6
+ },
+ {
+  "name": "stamp",
+  "t": 6,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "t": 6.66,
+  "gain": 0.6
+ },
+ {
+  "name": "pop",
+  "t": 7.08,
+  "gain": 0.5
+ },
+ {
+  "name": "pop",
+  "t": 8.08,
+  "gain": 0.8
+ },
+ {
+  "name": "pop",
+  "t": 9.04,
+  "gain": 0.8
+ },
+ {
+  "name": "pop",
+  "t": 9.92,
+  "gain": 0.8
+ },
+ {
+  "name": "pop",
+  "t": 10.96,
+  "gain": 0.8
+ },
+ {
+  "name": "whoosh",
+  "t": 12.327,
+  "gain": 0.6
+ },
+ {
+  "name": "whoosh",
+  "t": 13.33,
+  "gain": 0.35
+ },
+ {
+  "name": "pop",
+  "t": 14.32,
+  "gain": 0.9
+ },
+ {
+  "name": "ding",
+  "t": 14.34,
+  "gain": 0.22
+ },
+ {
+  "name": "pop",
+  "t": 14.72,
+  "gain": 0.9
+ },
+ {
+  "name": "ding",
+  "t": 14.74,
+  "gain": 0.22
+ },
+ {
+  "name": "pop",
+  "t": 15.28,
+  "gain": 0.9
+ },
+ {
+  "name": "ding",
+  "t": 15.3,
+  "gain": 0.22
+ },
+ {
+  "name": "pop",
+  "t": 15.92,
+  "gain": 0.9
+ },
+ {
+  "name": "ding",
+  "t": 15.94,
+  "gain": 0.22
+ },
+ {
+  "name": "whoosh",
+  "t": 16.487,
+  "gain": 0.6
+ },
+ {
+  "name": "keyboard",
+  "t": 16.667,
+  "gain": 0.45,
+  "dur": 1.57
+ },
+ {
+  "name": "pop",
+  "t": 16.687,
+  "gain": 0.5
+ },
+ {
+  "name": "pop",
+  "t": 16.827,
+  "gain": 0.5
+ },
+ {
+  "name": "pop",
+  "t": 18.287,
+  "gain": 0.7
+ },
+ {
+  "name": "ding",
+  "t": 18.437,
+  "gain": 0.55
+ },
+ {
+  "name": "keyboard",
+  "t": 18.493,
+  "gain": 0.45,
+  "dur": 2.659
+ },
+ {
+  "name": "pop",
+  "t": 21.202,
+  "gain": 0.7
+ },
+ {
+  "name": "keyboard",
+  "t": 21.32,
+  "gain": 0.45,
+  "dur": 2.331
+ },
+ {
+  "name": "ding",
+  "t": 21.352,
+  "gain": 0.55
+ },
+ {
+  "name": "pop",
+  "t": 23.701,
+  "gain": 0.7
+ },
+ {
+  "name": "ding",
+  "t": 23.851,
+  "gain": 0.55
+ },
+ {
+  "name": "keyboard",
+  "t": 23.853,
+  "gain": 0.45,
+  "dur": 3.074
+ },
+ {
+  "name": "pop",
+  "t": 26.977,
+  "gain": 0.7
+ },
+ {
+  "name": "ding",
+  "t": 27.067,
+  "gain": 0.35
+ },
+ {
+  "name": "ding",
+  "t": 27.127,
+  "gain": 0.55
+ },
+ {
+  "name": "whoosh",
+  "t": 27.39,
+  "gain": 0.6
+ },
+ {
+  "name": "pop",
+  "t": 27.61,
+  "gain": 0.6
+ },
+ {
+  "name": "pop",
+  "t": 27.71,
+  "gain": 0.6
+ },
+ {
+  "name": "pop",
+  "t": 27.81,
+  "gain": 0.35
+ },
+ {
+  "name": "pop",
+  "t": 27.93,
+  "gain": 0.35
+ },
+ {
+  "name": "pop",
+  "t": 27.96,
+  "gain": 0.32
+ },
+ {
+  "name": "pop",
+  "t": 28.05,
+  "gain": 0.35
+ },
+ {
+  "name": "pop",
+  "t": 28.13,
+  "gain": 0.32
+ },
+ {
+  "name": "pop",
+  "t": 28.3,
+  "gain": 0.32
+ },
+ {
+  "name": "pop",
+  "t": 28.47,
+  "gain": 0.32
+ },
+ {
+  "name": "pop",
+  "t": 28.6,
+  "gain": 0.9
+ },
+ {
+  "name": "pop",
+  "t": 28.64,
+  "gain": 0.32
+ },
+ {
+  "name": "ding",
+  "t": 28.72,
+  "gain": 0.7
+ },
+ {
+  "name": "pop",
+  "t": 28.81,
+  "gain": 0.32
+ },
+ {
+  "name": "pop",
+  "t": 28.98,
+  "gain": 0.32
+ },
+ {
+  "name": "pop",
+  "t": 29.15,
+  "gain": 0.32
+ },
+ {
+  "name": "pop",
+  "t": 29.32,
+  "gain": 0.32
+ },
+ {
+  "name": "pop",
+  "t": 29.49,
+  "gain": 0.32
+ },
+ {
+  "name": "whoosh",
+  "t": 29.69,
+  "gain": 0.6
+ },
+ {
+  "name": "pop",
+  "t": 29.89,
+  "gain": 0.6
+ },
+ {
+  "name": "whoosh",
+  "t": 30.833,
+  "gain": 0.4
+ },
+ {
+  "name": "pop",
+  "t": 30.893,
+  "gain": 0.45
+ },
+ {
+  "name": "pop",
+  "t": 30.983,
+  "gain": 0.45
+ },
+ {
+  "name": "pop",
+  "t": 31.073,
+  "gain": 0.45
+ },
+ {
+  "name": "pop",
+  "t": 31.82,
+  "gain": 0.8
+ },
+ {
+  "name": "keyboard",
+  "t": 32.32,
+  "gain": 0.45,
+  "dur": 0.4
+ },
+ {
+  "name": "pop",
+  "t": 32.84,
+  "gain": 0.8
+ },
+ {
+  "name": "ding",
+  "t": 32.94,
+  "gain": 0.55
+ },
+ {
+  "name": "pop",
+  "t": 33,
+  "gain": 0.7
+ }
+]
