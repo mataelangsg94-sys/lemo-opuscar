@@ -1,13 +1,13 @@
 # PROGRESS
-Status: Tahap 1 (setup) selesai · Tahap 2 (VO) TERTUNDA, menunggu akun ElevenLabs baru.
-- BRIEF.md + ref.mp4 tersimpan. 6 frame referensi sudah dicek: cocok dengan spesifikasi gaya di BRIEF, jangan analisis ulang.
-- VO gagal di akun ElevenLabs lama: kuota habis (sisa 8 kredit, VO butuh ±604). Pengguna memilih menyambungkan ulang konektor ElevenLabs dengan akun baru, BUKAN TTS cadangan.
-- Flow lama ada di akun lama: buat flow baru. Node VO: creative_add_flow_node (tts, eleven_v4, voice_id HMNyu7lRACFo8FL3ukjz, model_parameters {"language_code":"id"}; output_format default sudah mp3_44100_128), lalu creative_run_flow_nodes generations_count 1. (creative_generate_speech tidak punya language_code.)
-- Font: Poppins lewat `npm pack @fontsource/poppins` (registry npm bisa diakses); simpan woff2 di `fonts/`.
-- Folder ini ada di repo lemo-opuscar, branch claude/fervent-johnson-01egyc.
+Status: Tahap 1 (setup) ✓ · Tahap 2 (audio) ✓ · Tahap 3 (visual index.html) BERIKUTNYA.
+- BRIEF.md + ref.mp4 tersimpan. 6 frame referensi sudah dicek, jangan analisis ulang.
+- Konektor ElevenLabs kini akun baru (akun lama kehabisan kredit). Flow: ICFOUQhLKqVPqI7oc1HY.
+- audio/vo.mp3: Ezan, eleven_v4, id, 1 take, 33,07 dtk (−17,8 LUFS). words.json: 75 kata (tag mood dibuang) dari creative_transcribe_audio.
+- audio/: whoosh, pop, keyboard (4 dtk), ding, stamp (SFX v3) + music.mp3 (Music v2.5, instrumental, 35 dtk).
+- fonts/: Poppins 400–900 woff2 (@fontsource/poppins, OFL). caption.txt ditulis.
+- Durasi video = 33,07 + 0,8 = 33,87 dtk (1016 frame @30fps).
 
 Langkah berikut:
-1. VO → `vo.mp3`; creative_transcribe_audio dari node VO → `words.json`.
-2. SFX (whoosh, pop, klik keyboard, ding) + musik elektronik upbeat via ElevenLabs.
-3. `index.html` (window.render(t), timeline dari words.json) + `render.mjs` (Playwright 30fps + ffmpeg).
-4. Mix (musik 18–22 dB di bawah VO, −14 LUFS) → `out.mp4`; cek 1 frame per adegan; `caption.txt`.
+3. index.html (window.render(t); timeline dari words.js, dibuat dari words.json) — 7 adegan sesuai BRIEF.
+4. render.mjs (Playwright 30fps → ffmpeg) + mix (musik 18–22 dB di bawah VO, −14 LUFS) → out.mp4.
+5. Cek 1 frame per adegan; kirim out.mp4.
