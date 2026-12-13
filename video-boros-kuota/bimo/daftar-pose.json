@@ -1,0 +1,153 @@
+{
+  "karakter": "Bimo",
+  "kanvas": "1000x1000 (SVG) / 1024x1024 (PNG), latar transparan",
+  "pose": [
+    {
+      "file": "bimo-01-senyum",
+      "jenis": "pose",
+      "nama": "Senyum",
+      "english": "Smile / idle",
+      "kapan_dipakai": "Pose diam utama, membuka atau menutup video."
+    },
+    {
+      "file": "bimo-02-melambai",
+      "jenis": "pose",
+      "nama": "Melambai",
+      "english": "Waving hello",
+      "kapan_dipakai": "Menyapa penonton: 'Halo!' atau 'Sampai jumpa!'."
+    },
+    {
+      "file": "bimo-03-berpikir",
+      "jenis": "pose",
+      "nama": "Berpikir",
+      "english": "Thinking",
+      "kapan_dipakai": "Mengajukan pertanyaan, jeda sebelum penjelasan."
+    },
+    {
+      "file": "bimo-04-terkejut",
+      "jenis": "pose",
+      "nama": "Terkejut",
+      "english": "Surprised",
+      "kapan_dipakai": "Fakta mengejutkan, angka besar, plot twist."
+    },
+    {
+      "file": "bimo-05-marah",
+      "jenis": "pose",
+      "nama": "Marah",
+      "english": "Angry",
+      "kapan_dipakai": "Kesalahan umum, hal yang harus dihindari."
+    },
+    {
+      "file": "bimo-06-sedih",
+      "jenis": "pose",
+      "nama": "Sedih",
+      "english": "Sad",
+      "kapan_dipakai": "Masalah, kegagalan, kabar buruk."
+    },
+    {
+      "file": "bimo-07-menunjuk-kanan",
+      "jenis": "pose",
+      "nama": "Menunjuk ke kanan",
+      "english": "Pointing right",
+      "kapan_dipakai": "Mengarahkan mata penonton ke teks/gambar di kanan."
+    },
+    {
+      "file": "bimo-08-menunjuk-kiri",
+      "jenis": "pose",
+      "nama": "Menunjuk ke kiri",
+      "english": "Pointing left",
+      "kapan_dipakai": "Mengarahkan mata penonton ke teks/gambar di kiri."
+    },
+    {
+      "file": "bimo-09-menunjuk-atas",
+      "jenis": "pose",
+      "nama": "Menunjuk ke atas",
+      "english": "Pointing up",
+      "kapan_dipakai": "Menunjuk judul, angka, atau teks di atas kepala."
+    },
+    {
+      "file": "bimo-10-jempol",
+      "jenis": "pose",
+      "nama": "Jempol",
+      "english": "Thumbs up",
+      "kapan_dipakai": "Setuju, tips bagus, langkah berhasil."
+    },
+    {
+      "file": "bimo-11-presentasi",
+      "jenis": "pose",
+      "nama": "Mempersilakan",
+      "english": "Presenting (open palm)",
+      "kapan_dipakai": "'Ini dia!' Memperkenalkan produk, grafik, atau topik."
+    },
+    {
+      "file": "bimo-12-pinggang",
+      "jenis": "pose",
+      "nama": "Tangan di pinggang",
+      "english": "Hands on hips (confident)",
+      "kapan_dipakai": "Percaya diri, kesimpulan, 'Gampang, kan?'."
+    },
+    {
+      "file": "bimo-13-bingung",
+      "jenis": "pose",
+      "nama": "Bingung",
+      "english": "Confused / shrug",
+      "kapan_dipakai": "Mitos, pertanyaan umum, 'Lho, kok bisa?'."
+    },
+    {
+      "file": "bimo-14-ide",
+      "jenis": "pose",
+      "nama": "Dapat ide",
+      "english": "Idea! (aha)",
+      "kapan_dipakai": "Solusi, tips, 'Nah, ini caranya!'."
+    },
+    {
+      "file": "bimo-15-gembira",
+      "jenis": "pose",
+      "nama": "Gembira",
+      "english": "Celebrating / laughing",
+      "kapan_dipakai": "Berhasil, kabar baik, akhir video yang meriah."
+    },
+    {
+      "file": "bimo-16-menjelaskan",
+      "jenis": "pose",
+      "nama": "Menjelaskan",
+      "english": "Explaining (talking)",
+      "kapan_dipakai": "Narasi panjang: Bimo berbicara sambil memberi isyarat."
+    },
+    {
+      "file": "bimo-bicara-1-tutup",
+      "jenis": "bingkai-animasi",
+      "nama": "Mulut tutup",
+      "english": "Mouth closed",
+      "kapan_dipakai": "Bingkai animasi bicara/kedip (dasar: 01-senyum)."
+    },
+    {
+      "file": "bimo-bicara-2-a",
+      "jenis": "bingkai-animasi",
+      "nama": "Mulut A",
+      "english": "Mouth A",
+      "kapan_dipakai": "Bingkai animasi bicara/kedip (dasar: 01-senyum)."
+    },
+    {
+      "file": "bimo-bicara-3-e",
+      "jenis": "bingkai-animasi",
+      "nama": "Mulut E / I",
+      "english": "Mouth E / I",
+      "kapan_dipakai": "Bingkai animasi bicara/kedip (dasar: 01-senyum)."
+    },
+    {
+      "file": "bimo-bicara-4-o",
+      "jenis": "bingkai-animasi",
+      "nama": "Mulut O / U",
+      "english": "Mouth O / U",
+      "kapan_dipakai": "Bingkai animasi bicara/kedip (dasar: 01-senyum)."
+    },
+    {
+      "file": "bimo-kedip",
+      "jenis": "bingkai-animasi",
+      "nama": "Kedip",
+      "english": "Blink",
+      "kapan_dipakai": "Bingkai animasi bicara/kedip (dasar: 01-senyum)."
+    }
+  ]
+}
