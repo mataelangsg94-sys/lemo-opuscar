@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 Kebiasaan Boros Kuota Claude</title>
+<style>
+@font-face{font-family:'Poppins';font-weight:400;src:url('fonts/poppins-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;src:url('fonts/poppins-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;src:url('fonts/poppins-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;src:url('fonts/poppins-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;src:url('fonts/poppins-latin-800-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:900;src:url('fonts/poppins-latin-900-normal.woff2') format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#01040f;overflow:hidden}
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;font-family:'Poppins',sans-serif;color:#fff;transform-origin:0 0;background:#030B21}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;transform-origin:540px 760px}
+.a{position:absolute}
+.card{position:absolute;border-radius:28px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(21,46,120,.95) 0%,rgba(15,33,92,.96) 52%,rgba(7,17,52,.97) 100%);
+  border:2px solid rgba(255,255,255,.15);
+  box-shadow:0 34px 70px rgba(0,2,14,.55),0 8px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.16)}
+.card.flat{overflow:visible}
+.pillwrap{position:absolute;left:0;top:156px;width:1080px;text-align:center}
+.pill{display:inline-block;border:3px solid #FC670E;color:#FC670E;font-weight:700;font-size:27px;letter-spacing:.34em;
+  padding:9px 22px 9px 32px;border-radius:999px;background:rgba(252,103,14,.07);box-shadow:0 0 26px rgba(252,103,14,.22)}
+.bignum{position:absolute;left:0;width:1080px;text-align:center;top:250px;font-weight:900;font-size:660px;line-height:1;
+  color:transparent;-webkit-text-stroke:3px rgba(150,175,255,.13);letter-spacing:-.03em}
+.title{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;line-height:1}
+.title .ln{display:block;white-space:nowrap}
+.ch{display:inline-block;transform-origin:50% 90%;-webkit-text-stroke:2.5px #08122e;paint-order:stroke fill;
+  text-shadow:0 6px 0 #071030,0 14px 30px rgba(0,0,0,.5)}
+.row{display:flex;align-items:center}
+.hdr{height:80px;padding:0 30px;display:flex;align-items:center;gap:14px;border-bottom:1.5px solid rgba(255,255,255,.1);font-weight:700;font-size:28px}
+.muted{color:#9fb3e8}
+.ic{display:inline-block;width:1em;height:1em;vertical-align:middle}
+.ic svg{width:100%;height:100%;display:block}
+.spark{color:#FC670E}
+.ubub{background:#3B6BFF;border-radius:28px 28px 8px 28px;padding:16px 28px;font-weight:600;font-size:34px;box-shadow:0 10px 24px rgba(20,50,180,.45)}
+.cbub{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.1);border-radius:8px 28px 28px 28px;padding:20px 26px;font-weight:500;font-size:31px;line-height:1.45}
+.field{border-radius:46px;background:rgba(0,6,30,.45);border:1.5px solid rgba(255,255,255,.14)}
+.send{width:70px;height:70px;border-radius:50%;background:#FC670E;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 6px 18px rgba(252,103,14,.5)}
+.caret{display:inline-block;width:4px;height:1.05em;background:#FC670E;vertical-align:-0.15em;margin-left:3px;border-radius:2px}
+.stamp{font-weight:900;color:#aab2c4;border:8px solid #aab2c4;border-radius:18px;padding:4px 26px;letter-spacing:.06em;background:rgba(40,46,60,.35)}
+.num{width:56px;height:56px;border-radius:50%;border:3px solid #FC670E;color:#FC670E;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none}
+.num.on{background:#FC670E;color:#fff}
+.tog{width:76px;height:42px;border-radius:21px;background:rgba(255,255,255,.16)}
+.tog i{position:absolute;top:5px;left:5px;width:32px;height:32px;border-radius:50%;background:#dfe6ff}
+.ring{width:90px;height:90px;border-radius:50%;border:5px solid #FC670E;margin:-45px 0 0 -45px;opacity:0}
+.hand{width:120px;height:156px;transform-origin:56px 10px}
+.chk{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.32);display:flex;align-items:center;justify-content:center;flex:none;font-size:24px;color:transparent}
+.chk.on{background:#FC670E;border-color:#FC670E;color:#fff}
+.badge{display:inline-block;background:#FC670E;color:#fff;font-weight:800;font-size:22px;letter-spacing:.1em;border-radius:999px;padding:4px 14px 4px 16px;margin-left:10px;vertical-align:.18em;line-height:1.35;box-shadow:0 4px 14px rgba(252,103,14,.45)}
+.badge b{display:inline-block;background:#fff;color:#FC670E;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;margin-right:8px;letter-spacing:0;font-size:18px;vertical-align:1px}
+.typed{background-image:linear-gradient(#FC670E,#FC670E);background-repeat:no-repeat;background-position:0 94%;background-size:0% 6px}
+.bar{height:20px;border-radius:10px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:10px}
+.tag{display:inline-block;font-weight:800;font-size:24px;letter-spacing:.14em;border-radius:999px;padding:6px 18px 6px 22px}
+.cmt{background:#fff;color:#0b1a45;font-weight:700;font-size:25px;border-radius:24px;padding:9px 20px 9px 12px;display:flex;align-items:center;gap:10px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.cmt i{width:30px;height:30px;border-radius:50%;flex:none}
+.paper{position:absolute;border-radius:16px;background:linear-gradient(180deg,#f7f8ff,#e7ebfb);color:#0c1d52;box-shadow:0 22px 46px rgba(0,0,0,.5);padding:22px 22px}
+#cap{position:absolute;left:0;top:1440px;width:1080px;height:0;pointer-events:none}
+#capw{position:absolute;left:540px;top:0;white-space:nowrap;font-weight:800;font-size:110px;line-height:1;letter-spacing:-.01em}
+#capw .b{position:absolute;left:0;top:0;color:#071233;-webkit-text-stroke:18px #071233;text-shadow:0 10px 0 rgba(0,0,0,.35),0 16px 36px rgba(0,0,0,.55)}
+#capw .f{position:relative}
+#flash{position:absolute;inset:0;background:#cfe0ff;opacity:0;pointer-events:none}
+#hint{position:fixed;left:12px;bottom:10px;font:13px/1.3 sans-serif;color:#8aa0d8;opacity:.7}
+.giant{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;font-size:380px;line-height:1;color:#FC670E;
+  -webkit-text-stroke:7px #08122e;paint-order:stroke fill;text-shadow:0 16px 0 #8a3200,0 34px 60px rgba(0,0,0,.55)}
+#hud,#bimo{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#bimo svg{display:block}
+</style>
+</head>
+<body>
+<div id="root">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="stage"></div>
+  <div id="hud"></div>
+  <div id="bimo"></div>
+  <div id="flash"></div>
+  <div id="cap"><div id="capw"><span class="b"></span><span class="f"></span></div></div>
+</div>
+<script src="words.js"></script>
+<script src="bimo.js"></script>
+<script>
+'use strict';
+/* =========================================================
+   3 Kebiasaan Boros Kuota Claude · 1080×1920 · semua gerak dari window.render(t)
+   Timeline mengikuti words.js (dibuat dari words.json oleh render.mjs); maskot Bimo dari bimo.js (build-bimo.mjs)
+   ========================================================= */
+const W = window.WORDS;
+const VO_DUR = window.VO_DURATION || (W[W.length - 1].end + 0.05);
+const DUR = VO_DUR + 0.8;
+const OR = '#FC670E', BLUE = '#3B6BFF', RED = '#FF4D5E';
+
+/* ---------- math ---------- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const pr = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIn = p => p * p * p;
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const bounce = p => { const n = 7.5625, d = 2.75;
+  if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + .75;
+  if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + .9375; return n * (p -= 2.625 / d) * p + .984375; };
+const spring = (dt, k = 10, w = 15) => dt <= 0 ? 0 : 1 - Math.exp(-k * dt) * Math.cos(w * dt);
+const rnd = (i, s = 1) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+const mixHex = (a, b, p) => { const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(lerp(v, pb[i], p))).join(',')})`; };
+
+/* ---------- words ---------- */
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+function wi(text, nth = 0) { let n = 0; const k = norm(text);
+  for (let i = 0; i < W.length; i++) if (norm(W[i].text) === k) { if (n === nth) return i; n++; }
+  throw new Error('kata tidak ditemukan: ' + text); }
+const S = i => W[i].start, E = i => W[i].end;
+const w = {
+  tiga0: wi('tiga', 0), kebiasaan: wi('kebiasaan'), diamdiam: wi('diam-diam'), ngabisin: wi('ngabisin'), kuota: wi('kuota'),
+  nomor0: wi('nomor', 0), tiga1: wi('tiga', 1), sering0: wi('sering', 0), disadari: wi('disadari'),
+  nanya: wi('nanya'), lima0: wi('lima', 0), tiap: wi('tiap'), baca: wi('baca'), obrolan: wi('obrolan'),
+  padahal0: wi('padahal', 0), digabung: wi('digabung'), satu0: wi('satu', 0), pesan2: wi('pesan', 2),
+  upload: wi('upload'), utuh: wi('utuh'), padahal1: wi('padahal', 1), satu1: wi('satu', 1), bagian0: wi('bagian', 0),
+  tempel: wi('tempel'), bagian1: wi('bagian', 1), perlu: wi('perlu'),
+  fitur: wi('fitur'), extended: wi('extended'), web: wi('web'), connector: wi('connector'), semuanya: wi('semuanya'),
+  nyalain: wi('nyalain'), pas: wi('pas'), butuh1: wi('butuh', 1),
+  benerin: wi('benerin'), tiga2: wi('tiga', 2), ini: wi('ini'), kuotamu: wi('kuotamu'), awet: wi('awet'),
+  kamu: wi('kamu'), sering1: wi('sering', 1), tulis: wi('tulis'), komentar: wi('komentar'), follow: wi('follow'), besok: wi('besok'), checklist: wi('checklistnya')
+};
+// batas adegan (detik) dari timestamp VO
+const BND = [0, S(w.nanya) - .1, S(w.upload) - .12, S(w.fitur) - .1, S(w.benerin) - .1, S(w.kamu) - .06, DUR];
+const TW = .15; // setengah durasi whip (±4,5 frame → 9 frame)
+
+// momen kunci yang dipakai beberapa lapisan (meteran, Bimo, SFX)
+const BUB = [6.45, 7.0, 7.55, 8.1, 8.7].map((x, i) => i < 2 ? x : Math.max(x, S(w.lima0) + (i - 2) * .58));  // 5 pesan masuk
+const UP0 = S(w.utuh) - .28, UP1 = S(w.utuh) + .57;                                                              // dokumen utuh: meteran anjlok
+const TG = [S(w.extended), S(w.web), S(w.connector)], OFF = S(w.nyalain) + .05;                                 // toggle nyala / mati
+const PAS0 = S(w.pas), PAS1 = Math.min(S(w.butuh1) + .2, BND[4] - .2);
+const RF0 = S(w.kuotamu) - .1, RF1 = S(w.awet) - .05;                                                             // isi ulang
+
+/* ---------- SFX timeline (dibaca render.mjs) ---------- */
+const SFX = [];
+const sfx = (name, t, gain = 1, dur) => SFX.push(dur ? { name, t: +t.toFixed(3), gain, dur: +dur.toFixed(3) } : { name, t: +t.toFixed(3), gain });
+
+/* ---------- DOM helpers ---------- */
+const $ = s => document.querySelector(s);
+function el(tag, cls, html, style) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (style) e.style.cssText = style; return e; }
+function box(parent, x, y, wd, ht, cls = 'a', html = '', style = '') {
+  const e = el('div', cls, html, `left:${x}px;top:${y}px;${wd != null ? `width:${wd}px;` : ''}${ht != null ? `height:${ht}px;` : ''}${style}`);
+  parent.appendChild(e); return e; }
+function pose(e, o = {}) {
+  const s = o.s ?? 1, sx = o.sx ?? s, sy = o.sy ?? s, op = o.o ?? 1;
+  e.style.transform = `translate(${(o.x || 0).toFixed(2)}px,${(o.y || 0).toFixed(2)}px) rotate(${(o.r || 0).toFixed(2)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+  e.style.opacity = op.toFixed(3);
+  e.style.visibility = op <= .002 ? 'hidden' : 'visible';
+  e.style.filter = o.b > .05 ? `blur(${o.b.toFixed(2)}px)` : (o.f || '');
+}
+function enter(e, dt, dy = 70, extra = {}) {
+  if (dt <= 0) return pose(e, { o: 0 });
+  const s = spring(dt); pose(e, Object.assign({ y: dy * (1 - s), s: .9 + .1 * s, o: clamp(dt / .12) }, extra));
+}
+function popIn(e, dt, extra = {}) {
+  if (dt <= 0) return pose(e, { o: 0 });
+  const s = spring(dt, 9, 18); pose(e, Object.assign({ s: .4 + .6 * s, o: clamp(dt / .08) }, extra));
+}
+function setText(e, s) { if (e._t !== s) { e.textContent = s; e._t = s; } }
+function setHTML(e, s) { if (e._h !== s) { e.innerHTML = s; e._h = s; } }
+function localPos(e, anc) { let x = 0, y = 0, n = e; while (n && n !== anc) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y }; }
+
+/* ---------- icons ---------- */
+const sv = (d, extra = '') => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg></span>`;
+const I = {
+  spark: `<span class="ic spark"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5c.9 6.2 4.3 9.6 10.5 10.5-6.2.9-9.6 4.3-10.5 10.5C11.1 16.3 7.7 12.9 1.5 12 7.7 11.1 11.1 7.7 12 1.5z"/></svg></span>`,
+  user: sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>'),
+  task: sv('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V2.8h6V4"/><path d="M8.5 13l2.5 2.5 4.6-5"/>'),
+  ctx: sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>'),
+  fmt: sv('<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/>'),
+  send: sv('<path d="M5 12h12M12 6l6 6-6 6"/>', 'stroke-width="2.8"'),
+  bm: sv('<path d="M7 3.5h10v17l-5-4-5 4z"/>'),
+  bmf: `<span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M7 3.5h10v17l-5-4-5 4z"/></svg></span>`,
+  heart: sv('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>'),
+  heartf: `<span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></span>`,
+  cmt: sv('<path d="M4.5 5h15v11H10l-5.5 4z"/>'),
+  chev: sv('<path d="M9 6l6 6-6 6"/>'),
+  check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'stroke-width="3.2"'),
+  dots: sv('<circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/>'),
+  bowl: sv('<path d="M3 11.5h18a9 9 0 0 1-18 0z"/><path d="M8 11c0-3 2-5 4-5M12 11c0-2.5 1.6-4.4 4-4.6M6 8.5l2 2.5"/>'),
+  bolt: `<span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2L4.5 13.5h6.5L9.5 22l9-11.5h-6.5z"/></svg></span>`,
+  brain: sv('<path d="M9.5 4.5a3 3 0 0 0-3 2.6A3 3 0 0 0 4.6 12a3 3 0 0 0 1.9 4.9 3 3 0 0 0 3 2.6c.8 0 1.5-.3 2-.8V5.3a3 3 0 0 0-2-.8z"/><path d="M14.5 4.5a3 3 0 0 1 3 2.6 3 3 0 0 1 1.9 4.9 3 3 0 0 1-1.9 4.9 3 3 0 0 1-3 2.6c-.8 0-1.5-.3-2-.8V5.3a3 3 0 0 1 2-.8z"/>'),
+  globe: sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>'),
+  plug: sv('<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>'),
+  drive: `<span class="ic"><svg viewBox="0 0 24 24"><path d="M8.2 3h7.6l7 12h-7.6z" fill="#FFC107"/><path d="M8.2 3L1.2 15l3.8 6.5 7-12z" fill="#1E88E5"/><path d="M5 21.5h14l3.8-6.5H8.8z" fill="#43A047"/></svg></span>`,
+  gmail: `<span class="ic"><svg viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="2.5" fill="#fff"/><path d="M2.5 6.5L12 13.5l9.5-7" fill="none" stroke="#EA4335" stroke-width="2.8" stroke-linejoin="round"/></svg></span>`,
+  cal: `<span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="18" rx="3" fill="#fff"/><path d="M2.5 6.5a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v2.5h-19z" fill="#4285F4"/><text x="12" y="18.6" font-size="8.6" font-weight="800" text-anchor="middle" fill="#4285F4" font-family="Poppins">31</text></svg></span>`,
+  upload: sv('<path d="M12 16V5M7 10l5-5 5 5M5 19.5h14"/>', 'stroke-width="2.8"'),
+  scissors: sv('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.3 7.9L20 18M8.3 16.1L20 6"/>'),
+  refresh: sv('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>', 'stroke-width="2.6"'),
+  lock: sv('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+  plus: sv('<path d="M12 5v14M5 12h14"/>', 'stroke-width="3"'),
+  sparkw: `<span class="ic" style="color:#fff"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5c.9 6.2 4.3 9.6 10.5 10.5-6.2.9-9.6 4.3-10.5 10.5C11.1 16.3 7.7 12.9 1.5 12 7.7 11.1 11.1 7.7 12 1.5z"/></svg></span>`,
+};
+const HAND = `<svg viewBox="0 0 100 130" width="120" height="156">
+ <g fill="#0b1533" stroke="#0b1533" stroke-width="9" stroke-linejoin="round">
+  <rect x="36" y="6" width="22" height="72" rx="11"/><rect x="55" y="46" width="19" height="42" rx="9.5"/>
+  <rect x="71" y="53" width="18" height="40" rx="9"/><rect x="12" y="64" width="22" height="34" rx="11" transform="rotate(-32 23 81)"/>
+  <rect x="24" y="56" width="65" height="64" rx="25"/></g>
+ <g fill="#fff">
+  <rect x="36" y="6" width="22" height="72" rx="11"/><rect x="55" y="46" width="19" height="42" rx="9.5"/>
+  <rect x="71" y="53" width="18" height="40" rx="9"/><rect x="12" y="64" width="22" height="34" rx="11" transform="rotate(-32 23 81)"/>
+  <rect x="24" y="56" width="65" height="64" rx="25"/></g>
+ <path d="M58 52v18M75 58v16" stroke="#c7d2f0" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M42 14h10" stroke="#dfe6fb" stroke-width="4" stroke-linecap="round"/>
+</svg>`;
+
+/* ---------- reusable widgets ---------- */
+function makeHand(parent) {
+  const r1 = box(parent, 0, 0, null, null, 'a ring'), r2 = box(parent, 0, 0, null, null, 'a ring');
+  const h = box(parent, 0, 0, null, null, 'a hand', HAND);
+  h.style.filter = 'drop-shadow(0 14px 18px rgba(0,0,0,.45))';
+  return {
+    update(t, path, taps) {
+      const t0 = path[0][0], t1 = path[path.length - 1][0];
+      if (t < t0 || t > t1) { h.style.visibility = 'hidden'; r1.style.opacity = 0; r2.style.opacity = 0; return; }
+      let x = path[0][1], y = path[0][2];
+      for (let i = 0; i < path.length - 1; i++) { const [ta, xa, ya] = path[i], [tb, xb, yb] = path[i + 1];
+        if (t >= ta && t <= tb) { const p = eIO(pr(t, ta, tb)); x = lerp(xa, xb, p); y = lerp(ya, yb, p); break; } }
+      let press = 1, ringT = -1;
+      for (const tp of taps) { const d = t - tp; if (Math.abs(d) < .11) press = Math.min(press, 1 - .14 * (1 - Math.abs(d) / .11)); if (d >= 0 && d < .75) ringT = d; }
+      h.style.visibility = 'visible'; h.style.opacity = 1;
+      h.style.transform = `translate(${(x - 56).toFixed(1)}px,${(y - 10).toFixed(1)}px) rotate(-14deg) scale(${press.toFixed(3)})`;
+      [r1, r2].forEach((r, k) => { const d = ringT - k * .14;
+        if (ringT < 0 || d < 0) { r.style.opacity = 0; return; }
+        const p = d / .6; r.style.opacity = clamp(1 - p).toFixed(3);
+        r.style.transform = `translate(${x}px,${y}px) scale(${(.3 + 1.3 * eOut(clamp(p))).toFixed(3)})`; });
+    }
+  };
+}
+function makeTitle(parent, y, lines) {
+  const t = box(parent, 0, y, 1080, null, 'title'); const chars = [];
+  lines.forEach(L => { const ln = el('div', 'ln'); ln.style.cssText = `font-size:${L.size}px;color:${L.color};height:${L.size * 1.08}px`;
+    [...L.text].forEach(c => { const s = el('span', 'ch', c === ' ' ? '&nbsp;' : c); ln.appendChild(s); chars.push(s); }); t.appendChild(ln); });
+  chars.forEach((c, i) => c._r = (rnd(i, 7) - .5) * 30);
+  return {
+    el: t,
+    update(t, start, stagger = .03, starts) {
+      chars.forEach((c, i) => {
+        const st = starts ? starts(i) : start + i * stagger, p = pr(t, st, st + .5);
+        if (p <= 0) { c.style.opacity = 0; return; }
+        const yb = -230 * (1 - bounce(p)), rot = c._r * (1 - eOut(clamp(p * 1.4)));
+        const fall = p < .36 ? (1 - p / .36) : 0;
+        c.style.opacity = clamp(p * 5).toFixed(3);
+        c.style.transform = `translateY(${yb.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${(1 - .1 * fall).toFixed(3)},${(1 + .22 * fall).toFixed(3)})`;
+        c.style.filter = fall > .05 ? `blur(${(fall * 5).toFixed(1)}px)` : '';
+      });
+    }
+  };
+}
+function makePill(parent, text, y = 156) { const p = box(parent, 0, y, 1080, null, 'pillwrap', `<span class="pill">${text}</span>`); return p; }
+function makeBig(parent, n) { return box(parent, 0, 250, 1080, null, 'bignum', n); }
+function makePost(parent, x, y, wd, ht, preview) {
+  const c = box(parent, x, y, wd, ht, 'card');
+  c.innerHTML = `
+   <div class="a" style="left:26px;top:26px;width:${ht - 52}px;height:${ht - 52}px;border-radius:20px;background:linear-gradient(160deg,#ffb36b,#FC670E 55%,#c44a05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)">
+     <div style="font-size:86px;color:#fff">${I.bowl}</div>
+     <div style="font-weight:900;font-size:19px;letter-spacing:.12em;line-height:1.1;text-align:center">E-BOOK<br>RESEP SEHAT</div></div>
+   <div class="a" style="left:${ht}px;top:30px;right:28px">
+     <div class="muted" style="font-size:22px;font-weight:600">@dapursehat.id · TikTok</div>
+     <div style="font-size:34px;font-weight:800;margin-top:2px">E-book Resep Sehat</div>
+     <div class="muted pv" style="font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px">${preview}</div>
+     <div class="row" style="gap:28px;margin-top:22px;font-size:27px;font-weight:700">
+       <span class="row lk" style="gap:9px"><span class="hi" style="font-size:34px">${I.heart}</span><b class="lkn">2</b></span>
+       <span class="row" style="gap:9px"><span style="font-size:34px">${I.cmt}</span><b class="cmn">0</b><span class="cml">komentar</span></span>
+       <span class="kk" style="font-style:italic;color:#8b97b8;font-weight:600"></span></div></div>`;
+  return { el: c, lkn: c.querySelector('.lkn'), cmn: c.querySelector('.cmn'), kk: c.querySelector('.kk'), hi: c.querySelector('.hi') };
+}
+function makeStrip(parent, x, y) {
+  const names = ['PERAN', 'TUGAS', 'KONTEKS', 'FORMAT'];
+  const c = box(parent, x, y, 800, 92, 'card');
+  c.innerHTML = `<div class="row" style="position:absolute;inset:0;padding:0 18px 0 22px;justify-content:space-between">
+    ${names.map((n, i) => `<div class="row chip" style="gap:10px"><div class="chk">${I.check}</div><div style="font-weight:800;font-size:23px;letter-spacing:.04em">${n}</div></div>`).join('')}
+    <div class="bmk" style="font-size:44px;color:#cfd8ff;width:50px;text-align:center">${I.bm}</div></div>`;
+  return { el: c, chips: [...c.querySelectorAll('.chip')], chks: [...c.querySelectorAll('.chk')], bmk: c.querySelector('.bmk') };
+}
+
+/* ---------- background ---------- */
+const bgc = $('#bg'), bx = bgc.getContext('2d');
+const HZ = Math.round(1920 * .83); // garis horizon
+let cloudCv, treeCv;
+function buildBG() {
+  cloudCv = document.createElement('canvas'); cloudCv.width = 2160; cloudCv.height = 1920;
+  const raw = document.createElement('canvas'); raw.width = 2160; raw.height = 1920; const c = raw.getContext('2d');
+  const blob = (x, y, rx, ry, col) => { for (const dx of [-2160, 0, 2160]) { const g = c.createRadialGradient(x + dx, y, 0, x + dx, y, rx);
+      g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.translate(x + dx, y); c.scale(1, ry / rx); c.translate(-(x + dx), -y);
+      c.fillStyle = g; c.beginPath(); c.arc(x + dx, y, rx, 0, 7); c.fill(); c.restore(); } };
+  for (let i = 0; i < 16; i++) blob(rnd(i, 1) * 2160, 120 + rnd(i, 2) * 900, 220 + rnd(i, 3) * 260, 90 + rnd(i, 4) * 90, `rgba(70,105,200,${.16 + rnd(i, 5) * .14})`);
+  for (let i = 0; i < 22; i++) blob(rnd(i, 6) * 2160, HZ - 240 + rnd(i, 7) * 220, 160 + rnd(i, 8) * 220, 60 + rnd(i, 9) * 60, `rgba(150,172,230,${.12 + rnd(i, 10) * .16})`);
+  const cc = cloudCv.getContext('2d'); cc.filter = 'blur(26px)'; cc.drawImage(raw, 0, 0);
+  treeCv = document.createElement('canvas'); treeCv.width = 2160; treeCv.height = 260; const t = treeCv.getContext('2d');
+  const pine = (x, h, a) => { t.fillStyle = `rgba(68,84,131,${a})`; const base = 252; t.beginPath();
+    for (let k = 0; k < 4; k++) { const ty = base - h + k * h * .22, wd = h * (.16 + k * .085); t.moveTo(x, ty); t.lineTo(x + wd, ty + h * .34); t.lineTo(x - wd, ty + h * .34); }
+    t.fill(); t.fillRect(x - 3, base - 14, 6, 14); };
+  for (const [row, a, hmin, hmax] of [[0, .32, 60, 120], [1, .55, 80, 190]]) {
+    let x = rnd(row, 30) * 40; let k = 0;
+    while (x < 2160 + 60) { const h = hmin + rnd(k + row * 100, 31) * (hmax - hmin); for (const dx of [0, -2160]) pine(x + dx, h, a); x += 34 + rnd(k + row * 100, 32) * 70; k++; }
+  }
+  t.fillStyle = 'rgba(68,84,131,.55)'; t.fillRect(0, 250, 2160, 10);
+}
+function drawBG(t, camS, shakeX, shakeY, whipY) {
+  const c = bx;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const g = c.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#0C2254'); g.addColorStop(.5, '#031435'); g.addColorStop(1, '#030B21');
+  c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
+  const s = 1 + (camS - 1) * .35;
+  c.setTransform(s, 0, 0, s, 540 * (1 - s) + shakeX * .3, 760 * (1 - s) + shakeY * .3 + whipY * .25);
+  const glow = c.createRadialGradient(540, 560, 0, 540, 560, 760); glow.addColorStop(0, 'rgba(59,107,255,.16)'); glow.addColorStop(1, 'rgba(59,107,255,0)');
+  c.fillStyle = glow; c.fillRect(-200, -200, 1480, 1600);
+  const cx = -((t * 16) % 2160); c.globalAlpha = 1; c.drawImage(cloudCv, cx, 0); c.drawImage(cloudCv, cx + 2160, 0);
+  // lantai grid perspektif
+  const fl = c.createLinearGradient(0, HZ, 0, 1920); fl.addColorStop(0, 'rgba(3,11,33,.55)'); fl.addColorStop(1, 'rgba(1,5,18,.92)');
+  c.fillStyle = fl; c.fillRect(-100, HZ, 1280, 1920 - HZ + 200);
+  c.strokeStyle = 'rgba(120,150,255,.13)'; c.lineWidth = 1.5; c.beginPath();
+  for (let j = -16; j <= 16; j++) { c.moveTo(540 + j * 26, HZ); c.lineTo(540 + j * 330, 1920 + 120); }
+  const ph = (t * .55) % 1;
+  for (let k = 0; k < 12; k++) { const z = (k + ph) / 12, y = HZ + (1920 + 120 - HZ) * z * z; c.moveTo(-100, y); c.lineTo(1180, y); }
+  c.stroke();
+  c.fillStyle = 'rgba(150,175,255,.28)'; c.fillRect(-100, HZ - 1, 1280, 2);
+  const tx = -((t * 7) % 2160); c.drawImage(treeCv, tx, HZ - 252); c.drawImage(treeCv, tx + 2160, HZ - 252);
+  // hujan diagonal tipis
+  c.lineWidth = 1.6; c.lineCap = 'round';
+  for (let i = 0; i < 90; i++) {
+    const sp = 1300 + rnd(i, 11) * 700, len = 40 + rnd(i, 12) * 90, a = .05 + rnd(i, 13) * .12;
+    const y = ((rnd(i, 14) * 2400 + t * sp) % 2400) - 240, x = rnd(i, 15) * 1500 - 200 - y * .26;
+    c.strokeStyle = `rgba(185,205,255,${a})`; c.beginPath(); c.moveTo(x, y); c.lineTo(x + len * .26, y - len); c.stroke();
+  }
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const v = c.createRadialGradient(540, 860, 380, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,2,12,.62)');
+  c.fillStyle = v; c.fillRect(0, 0, 1080, 1920);
+}
+
+/* =========================================================
+   METERAN "KUOTA CLAUDE" (HUD, adegan 1–5)
+   ========================================================= */
+const hud = $('#hud');
+const MW = 520, MH = 68;
+const meter = box(hud, 280, 166, MW, MH, 'card');
+meter.style.borderRadius = '24px'; meter.style.transformOrigin = '260px 34px';
+meter.innerHTML = `<div class="row" style="position:absolute;inset:0;padding:0 18px 0 16px;gap:12px">
+  <span style="font-size:30px;color:#FFD23F">${I.bolt}</span>
+  <span style="font-weight:800;font-size:21px;letter-spacing:.12em;white-space:nowrap">KUOTA CLAUDE</span>
+  <div class="batt" style="position:relative;margin-left:auto;width:128px;height:40px;border:3.5px solid rgba(255,255,255,.88);border-radius:11px;padding:3px">
+    <i class="bfill" style="display:block;height:100%;border-radius:6px;background:${BLUE};width:100%"></i>
+    <b style="position:absolute;right:-12px;top:10px;width:8px;height:14px;border-radius:0 4px 4px 0;background:rgba(255,255,255,.88)"></b></div>
+  <span class="pct" style="font-weight:900;font-size:28px;width:80px;text-align:right">100%</span></div>`;
+const bfill = meter.querySelector('.bfill'), pct = meter.querySelector('.pct');
+const awet = box(hud, 0, 0, null, null, 'a', `<div style="font-weight:900;font-size:40px;letter-spacing:.08em;color:#fff;background:${OR};border:5px solid #fff;border-radius:16px;padding:2px 20px;box-shadow:0 10px 30px rgba(252,103,14,.6)">AWET</div>`);
+const drips = Array.from({ length: 16 }, () => box(hud, 0, 0, 12, 16, 'a', '', `border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:${OR};box-shadow:0 0 8px rgba(252,103,14,.8)`));
+const deltas = Array.from({ length: 3 }, () => box(hud, 0, 0, null, null, 'a', '', `font-weight:900;font-size:30px;color:#ff8a8a;white-space:nowrap;-webkit-text-stroke:5px #071233;paint-order:stroke fill`));
+const DELTA = [...BUB.map(b => [b, '−6%']), [UP0 + .1, '−30%']];
+const LEAKS = [[S(w.ngabisin), BND[1], 2.6], [TG[0], OFF, 6]];   // [mulai, akhir, tetes/dtk]
+
+function level(t) {
+  let L = 100;
+  L -= 6 * pr(t, S(w.ngabisin), BND[1]);                                  // mulai bocor di hook
+  BUB.forEach(b => L -= 6 * eOut(pr(t, b, b + .25)));                       // 5 pesan = 5 langkah
+  L -= 30 * eIO(pr(t, UP0, UP1));                                           // dokumen utuh
+  [[TG[0], TG[1], 1.2], [TG[1], TG[2], 2.5], [TG[2], OFF, 3.6]].forEach(([a, b, r]) => L -= r * clamp(t - a, 0, b - a));
+  return lerp(L, 100, eOut(pr(t, RF0, RF1)));                               // isi ulang di payoff
+}
+const fillCol = L => L > 55 ? BLUE : L > 40 ? mixHex(OR, BLUE, (L - 40) / 15) : L > 25 ? OR : L > 18 ? mixHex(RED, OR, (L - 18) / 7) : RED;
+
+function updateHUD(t, shx, shy) {
+  // posisi: atas (y≈200) di adegan 1–4, ke tengah & membesar di payoff, hilang di CTA
+  const mv = eIO(pr(t, BND[4], BND[4] + .4)), s = 1 + .45 * mv, cy = lerp(200, 862, mv);
+  const out = pr(t, BND[5] - .05, BND[5] + .2), inn = spring(t - .1, 9, 16);
+  const L = level(t), dL = L - level(t - 1 / 30);
+  const jit = dL < -.04 ? Math.min(6, -dL * 6) : 0;
+  pose(meter, { x: shx * .4 + Math.sin(t * 70) * jit, y: shy * .4 + cy - 200 - 30 * (1 - inn), s: s * (.85 + .15 * inn) * (1 + .05 * Math.exp(-(t - RF1) * 6) * (t > RF1 ? Math.cos((t - RF1) * 20) : 0)), o: clamp((t - .1) / .12) * (1 - out) });
+  bfill.style.width = clamp(L / 100).toFixed(4) * 100 + '%';
+  bfill.style.background = fillCol(L);
+  bfill.style.boxShadow = jit > 0 ? `0 0 16px ${fillCol(L)}` : 'none';
+  setText(pct, Math.round(L) + '%'); pct.style.color = L < 25 ? '#ff8a8a' : '#fff';
+  // badge AWET
+  const da = t - S(w.awet);
+  if (da <= 0 || out >= 1) pose(awet, { o: 0 }); else { awet.style.left = '700px'; awet.style.top = (cy + 46) + 'px'; popIn(awet, da, { r: -9, o: (1 - out) * clamp(da / .06) }); }
+  // tetesan bocor dari baterai
+  const bx = 280 + 260 + (MW / 2 - 18 - 80 - 12 - 128) * s + 3 * s, by = cy + 22 * s;   // tepi kiri baterai (perkiraan)
+  let k = 0;
+  for (const [a, b, rate] of LEAKS) {
+    for (let i = 0; a + i / rate < b; i++) { const t0 = a + i / rate, p = (t - t0) / .75;
+      if (p < 0 || p > 1 || k >= drips.length) continue;
+      const fw = 120 * clamp(L / 100) * s;
+      pose(drips[k++], { x: bx + 10 + rnd(i, 41) * Math.max(10, fw - 16) + shx * .4, y: by + 4 + 110 * eIn(p), sy: 1 + .4 * p, o: (1 - p) * clamp(p * 8) * (1 - out) }); }
+  }
+  for (; k < drips.length; k++) pose(drips[k], { o: 0 });
+  // label −6% / −30% yang melayang
+  let j = 0;
+  for (const [t0, txt] of DELTA) { const p = (t - t0) / .8; if (p < 0 || p > 1 || j >= deltas.length) continue;
+    setText(deltas[j], txt); deltas[j].style.left = '812px'; deltas[j].style.top = '172px';
+    pose(deltas[j++], { y: -46 * eOut(p) + shy * .4, x: shx * .4, s: .7 + .3 * spring(p * .8, 9, 16), o: clamp(p * 10) * (1 - pr(p, .6, 1)) }); }
+  for (; j < deltas.length; j++) pose(deltas[j], { o: 0 });
+}
+
+/* =========================================================
+   BIMO — maskot pembawa acara (SVG berlapis dari bimo.js)
+   pose ikut mood VO · mulut ikut kata · kedip · antena & lengan bergerak · melompat antar posisi
+   ========================================================= */
+const bimoLayer = $('#bimo');
+const SVGNS = 'http://www.w3.org/2000/svg';
+const defsHolder = document.createElementNS(SVGNS, 'svg');
+defsHolder.setAttribute('width', 0); defsHolder.setAttribute('height', 0); defsHolder.style.position = 'absolute';
+bimoLayer.appendChild(defsHolder);
+const MOUTH = {}; let BLINK_EYES = '';
+{ const tmp = document.createElement('div');
+  for (const k of ['bicara-1-tutup', 'bicara-2-a', 'bicara-3-e', 'bicara-4-o', 'kedip']) {
+    tmp.innerHTML = window.BIMO[k]; const s = tmp.firstElementChild, defs = s.querySelector('defs');
+    if (defs) [...defs.children].forEach(c => defsHolder.appendChild(c));
+    if (k === 'kedip') BLINK_EYES = s.querySelector('[id="mata"]').innerHTML; else MOUTH[k.split('-').pop()] = s.querySelector('[id="mulut"]').innerHTML;
+  } }
+const MOUTH_SWAP = new Set(['01-senyum', '02-melambai', '03-berpikir', '07-menunjuk-kanan', '08-menunjuk-kiri', '09-menunjuk-atas', '10-jempol', '11-presentasi', '12-pinggang', '14-ide', '16-menjelaskan']);
+const BLINKABLE = new Set(['01-senyum', '02-melambai', '03-berpikir', '07-menunjuk-kanan', '08-menunjuk-kiri', '09-menunjuk-atas', '11-presentasi', '14-ide', '16-menjelaskan']);
+const shadowEl = box(bimoLayer, 0, 0, 200, 34, 'a', '', 'border-radius:50%;background:radial-gradient(closest-side,rgba(0,3,15,.55),rgba(0,3,15,0))');
+const holder = box(bimoLayer, 0, 0, 340, 340, 'a'); holder.style.transformOrigin = '170px 313px';
+const firstPt = e => { if (e.tagName === 'circle' || e.tagName === 'ellipse') return [+e.getAttribute('cx'), +e.getAttribute('cy')];
+  const m = /M\s*([-\d.]+)[\s,]+([-\d.]+)/.exec(e.getAttribute('d') || e.innerHTML); return m ? [+m[1], +m[2]] : [500, 600]; };
+const PS = {};
+Object.keys(window.BIMO).filter(k => /^\d\d-/.test(k)).forEach(k => {
+  const wrap = el('div', 'a', window.BIMO[k], 'left:0;top:0;width:340px;height:340px;display:none');
+  holder.appendChild(wrap);
+  const svg = wrap.firstElementChild; svg.setAttribute('width', 340); svg.setAttribute('height', 340); svg.style.overflow = 'visible';
+  const q = id => svg.querySelector(`[id="${id}"]`);
+  const lb = q('lengan-belakang'), L = document.createElementNS(SVGNS, 'g'), Rg = document.createElementNS(SVGNS, 'g');
+  [...lb.children].forEach(c => (firstPt(c)[0] < 500 ? L : Rg).appendChild(c));
+  lb.appendChild(L); lb.appendChild(Rg);
+  const F = q('lengan-depan'), ant = q('antena'), ball = [...ant.querySelectorAll('circle')].sort((a, b) => b.getAttribute('r') - a.getAttribute('r'))[0];
+  PS[k] = { wrap, root: q('bimo'), ant, antP: firstPt(ant.querySelector('path')), ballP: ball ? firstPt(ball) : [520, 84],
+    mulut: q('mulut'), mouthBase: q('mulut').getAttribute('transform') || '', mouthNative: q('mulut').innerHTML,
+    mata: q('mata'), eyesNative: q('mata').innerHTML, efek: q('efek'),
+    L, R: Rg, F, pL: L.firstElementChild ? firstPt(L.firstElementChild) : [292, 655], pR: Rg.firstElementChild ? firstPt(Rg.firstElementChild) : [708, 650],
+    pF: F && F.firstElementChild ? firstPt(F.firstElementChild) : [300, 668], _m: null, _e: null };
+});
+
+// pose mengikuti mood VO: [mulai, pose]
+const BPOSE = [
+  [0, '02-melambai'], [.95, '11-presentasi'], [S(w.ngabisin) - .05, '04-terkejut'], [S(w.nomor0) - .05, '07-menunjuk-kanan'], [S(w.disadari), '13-bingung'],
+  [BND[1] + .05, '09-menunjuk-atas'], [S(w.lima0) - .05, '16-menjelaskan'], [S(w.tiap) - .05, '03-berpikir'], [S(w.padahal0) - .05, '14-ide'], [S(w.satu0) - .05, '10-jempol'],
+  [BND[2] + .12, '05-marah'], [S(w.padahal1) - .05, '08-menunjuk-kiri'], [S(w.tempel) - .05, '10-jempol'],
+  [BND[3] + .1, '11-presentasi'], [S(w.connector) - .02, '04-terkejut'], [S(w.semuanya) - .05, '06-sedih'], [S(w.nyalain) - .05, '01-senyum'], [S(w.butuh1) - .05, '10-jempol'],
+  [BND[4] + .05, '15-gembira'],
+  [BND[5] + .12, '03-berpikir'], [S(w.tulis) - .05, '09-menunjuk-atas'], [S(w.follow) - .05, '07-menunjuk-kanan'], [S(w.besok) - .05, '12-pinggang'], [S(w.checklist) - .05, '02-melambai']
+];
+// gerak-gerik khas tiap pose (d = detik sejak pose dimulai)
+const PI2 = Math.PI * 2;
+const GEST = {
+  '01-senyum': d => ({ tilt: 1.5 * Math.sin(d * 2.4) }),
+  '02-melambai': d => ({ R: 15 * Math.sin(d * PI2 * 2.4), tilt: 1.5 * Math.sin(d * 3) }),
+  '03-berpikir': d => ({ tilt: -2 + 2.5 * Math.sin(d * 2.2), F: 3 * Math.sin(d * 7) }),
+  '04-terkejut': d => ({ hop: 52 * Math.exp(-d * 4.5) * Math.abs(Math.sin(d * 8.5)), L: 8 * Math.sin(d * 40) * Math.exp(-d * 2.5), R: -8 * Math.sin(d * 40) * Math.exp(-d * 2.5), jx: 3 * Math.sin(d * 60) * Math.exp(-d * 3) }),
+  '05-marah': d => ({ jx: 2.6 * Math.sin(d * 75), L: 4 * Math.sin(d * 32), R: -4 * Math.sin(d * 32 + 1), tilt: 1.2 * Math.sin(d * 9) }),
+  '06-sedih': d => ({ tilt: 2.2 * Math.sin(d * 2), droop: 1 }),
+  '07-menunjuk-kanan': d => ({ R: 6 * Math.sin(d * 12) * Math.exp(-d * 2) + 1.6 * Math.sin(d * 5), lean: 7 * eOut(clamp(d * 4)) }),
+  '08-menunjuk-kiri': d => ({ L: -6 * Math.sin(d * 12) * Math.exp(-d * 2) - 1.6 * Math.sin(d * 5), lean: -7 * eOut(clamp(d * 4)) }),
+  '09-menunjuk-atas': d => ({ R: 6 * Math.sin(d * 11) * Math.exp(-d * 2) + 1.6 * Math.sin(d * 4.5), hop: 10 * Math.exp(-d * 6) * Math.abs(Math.sin(d * 10)) }),
+  '10-jempol': d => ({ R: -9 * Math.sin(d * 14) * Math.exp(-d * 3), hop: 20 * Math.exp(-d * 5) * Math.abs(Math.sin(d * 10)), tilt: 2 * Math.sin(d * 3) }),
+  '11-presentasi': d => ({ R: 4 * Math.sin(d * 3.4), lean: 5 * eOut(clamp(d * 3)), tilt: 1.2 * Math.sin(d * 2.6) }),
+  '12-pinggang': d => ({ tilt: 2.4 * Math.sin(d * 4), hop: 5 * Math.abs(Math.sin(d * 4)) }),
+  '13-bingung': d => ({ L: 8 * Math.sin(d * 7), R: -8 * Math.sin(d * 7), tilt: 3 * Math.sin(d * 3.4) }),
+  '14-ide': d => ({ hop: 38 * Math.exp(-d * 3.6) * Math.abs(Math.sin(d * 8)), R: 6 * Math.sin(d * 10) * Math.exp(-d * 2), glow: 1 }),
+  '15-gembira': d => ({ hop: 36 * Math.abs(Math.sin(d * 7.2)), L: 10 * Math.sin(d * 14.4), R: -10 * Math.sin(d * 14.4) }),
+  '16-menjelaskan': d => ({ F: 9 * Math.sin(d * 6), R: 3 * Math.sin(d * 4), tilt: 1.5 * Math.sin(d * 3) })
+};
+// tempat berdiri (titik kaki) dan lompatan antar-adegan
+const SPOT = { L: { fx: 282, fy: 1334, s: 1 }, R: { fx: 784, fy: 1334, s: 1 }, C: { fx: 540, fy: 1338, s: 1.1 } };
+const MOVES = [[BND[2] - .22, .46, 'R'], [BND[3] - .22, .46, 'L'], [BND[4] - .18, .44, 'C'], [BND[5] - .18, .44, 'L']];
+function bimoPlace(t) {
+  let cur = SPOT.L, hop = 0, land = t - .05, air = 0;
+  for (const [t0, d, to] of MOVES) {
+    const tg = SPOT[to];
+    if (t >= t0 + d) { cur = tg; land = t - (t0 + d); continue; }
+    if (t >= t0) { const p = (t - t0) / d, e = eIO(p);
+      cur = { fx: lerp(cur.fx, tg.fx, e), fy: lerp(cur.fy, tg.fy, e), s: lerp(cur.s, tg.s, e) }; hop = 170 * Math.sin(Math.PI * p); air = Math.sin(Math.PI * p); land = 99; }
+    break;
+  }
+  return { ...cur, hop, land, air };
+}
+// mulut: bentuk dari huruf vokal pada kata yang sedang diucapkan
+function viseme(t) {
+  let wd = null; for (const x of W) { if (t >= x.start && t < x.end) { wd = x; break; } if (x.start > t) break; }
+  if (!wd) return null;
+  const s = wd.text.toLowerCase().replace(/[^a-z]/g, ''), V = [];
+  for (let i = 0; i < s.length; i++) if ('aeiou'.includes(s[i])) V.push([s[i], i > 0 && 'mbp'.includes(s[i - 1])]);
+  if (!V.length) return 'e';
+  const n = V.length, u = (t - wd.start) / (wd.end - wd.start) * n, k = Math.min(n - 1, Math.floor(u)), f = u - k;
+  const [v, closed] = V[k];
+  if (closed && f < .3) return 'tutup';
+  if (f > .78 && k === n - 1) return 'tutup';
+  return v === 'a' ? 'a' : (v === 'o' || v === 'u') ? 'o' : 'e';
+}
+const BLINKS = Array.from({ length: 14 }, (_, k) => 1.1 + k * 2.9 + rnd(k, 21) * .9);
+let bimoCur = null;
+function updateBimo(t, shx, shy) {
+  let pi = 0; for (let i = 0; i < BPOSE.length; i++) if (t >= BPOSE[i][0]) pi = i;
+  const [pt0, pk] = BPOSE[pi], P = PS[pk], d = t - pt0;
+  if (bimoCur !== pk) { if (bimoCur) PS[bimoCur].wrap.style.display = 'none'; P.wrap.style.display = 'block'; bimoCur = pk; }
+  const g = GEST[pk](d), pl = bimoPlace(t);
+  // masuk di awal video: melompat dari bawah
+  const ent = spring(t - .05, 8, 12), entY = 420 * (1 - ent), entO = clamp((t - .05) / .1);
+  // napas + squash saat ganti pose / mendarat / di udara
+  const br = Math.sin(t * 3.4);
+  let sy = 1 + .013 * br, sx = 1 - .009 * br;
+  const kc = Math.exp(-d * 9) * Math.cos(d * 22); sy *= 1 - .07 * kc; sx *= 1 + .05 * kc;
+  const kl = pl.land < 1 ? Math.exp(-pl.land * 10) * Math.cos(pl.land * 24) : 0; sy *= 1 - .14 * kl; sx *= 1 + .1 * kl;
+  sy *= 1 + .08 * pl.air; sx *= 1 - .05 * pl.air;
+  const hop = (g.hop || 0); if (hop < 6 && hop > 0) { sy *= 1 - .05 * (1 - hop / 6); sx *= 1 + .035 * (1 - hop / 6); }
+  if (g.droop) { sy *= .975; }
+  const vis = viseme(t), talking = !!vis;
+  const talkBob = talking ? 2.2 * Math.abs(Math.sin(t * 11)) : 0;
+  const s = pl.s;
+  holder.style.transform = `translate(${(pl.fx - 170 + (g.jx || 0) + (g.lean || 0) + shx * .5).toFixed(1)}px,${(pl.fy - 313 - pl.hop - hop - talkBob + entY + shy * .5).toFixed(1)}px) scale(${(s * sx).toFixed(4)},${(s * sy).toFixed(4)})`;
+  holder.style.opacity = entO.toFixed(3);
+  const tilt = (g.tilt || 0) + (talking ? .8 * Math.sin(t * 7) : 0);
+  P.root.setAttribute('transform', `rotate(${tilt.toFixed(2)} 500 900)`);
+  // bayangan di lantai
+  const lift = pl.hop + hop + entY * .3, sh = clamp(1 - lift / 260, .35, 1);
+  shadowEl.style.transform = `translate(${(pl.fx - 100 * s * sh + shx * .5).toFixed(1)}px,${(pl.fy - 16 + shy * .5).toFixed(1)}px) scale(${(s * sh).toFixed(3)},${(s * sh).toFixed(3)})`;
+  shadowEl.style.transformOrigin = '0 0'; shadowEl.style.opacity = (entO * (.5 + .5 * sh)).toFixed(3);
+  // antena bergoyang + tendangan saat ganti pose / lompat
+  const antA = 4.5 * Math.sin(t * 4.3) + 16 * Math.exp(-d * 6) * Math.sin(d * 21) + 10 * pl.air * Math.sin(t * 18) + (hop > 1 ? 4 * Math.sin(t * 16) : 0);
+  P.ant.setAttribute('transform', `rotate(${antA.toFixed(2)} ${P.antP[0]} ${P.antP[1]})`);
+  // lengan
+  P.L.setAttribute('transform', `rotate(${(g.L || 0).toFixed(2)} ${P.pL[0]} ${P.pL[1]})`);
+  P.R.setAttribute('transform', `rotate(${(g.R || 0).toFixed(2)} ${P.pR[0]} ${P.pR[1]})`);
+  if (P.F) P.F.setAttribute('transform', `rotate(${(g.F || 0).toFixed(2)} ${P.pF[0]} ${P.pF[1]})`);
+  // efek (tanda tanya, kilau, keringat…): mengambang; ide: bohlam berdenyut
+  if (P.efek) { if (g.glow) { const k = 1 + .14 * Math.sin(t * 16) * Math.exp(-d * .8) + .05;
+      P.efek.setAttribute('transform', `translate(${P.ballP[0]} ${P.ballP[1]}) scale(${k.toFixed(3)}) translate(${-P.ballP[0]} ${-P.ballP[1]})`); }
+    else P.efek.setAttribute('transform', `translate(0 ${(5 * Math.sin(t * 5)).toFixed(2)})`); }
+  // mulut: tukar bentuk (pose netral) atau buka-tutup bentuk aslinya (pose ekspresif)
+  let mKey = 'native', mT = P.mouthBase;
+  if (talking) {
+    if (MOUTH_SWAP.has(pk)) mKey = vis;
+    else { const o = vis === 'tutup' ? .55 : vis === 'a' ? 1.12 : vis === 'o' ? 1 : .8; mT = `${P.mouthBase} translate(0 20) scale(1 ${o}) translate(0 -20)`; }
+  }
+  if (P._m !== mKey) { P.mulut.innerHTML = mKey === 'native' ? P.mouthNative : MOUTH[mKey]; P._m = mKey; }
+  P.mulut.setAttribute('transform', mT);
+  // kedip
+  const blink = BLINKABLE.has(pk) && BLINKS.some(b => t >= b && t < b + .1);
+  if (P._e !== blink) { P.mata.innerHTML = blink ? BLINK_EYES : P.eyesNative; P._e = blink; }
+}
+
+/* =========================================================
+   ADEGAN
+   ========================================================= */
+const stage = $('#stage');
+const scenes = [];
+function addScene(i, build) { const e = el('div', 'scene'); stage.appendChild(e); const sc = { i, el: e, start: BND[i], end: BND[i + 1] }; sc.update = build(e, sc); scenes.push(sc); }
+const bigAt = (R, n) => { const b = makeBig(R, n); b.style.top = '300px'; return b; };
+const badgeRight = (R, y, html, right = 935) => { const b = box(R, 0, y, right, null, 'a', html, 'text-align:right'); b.style.transformOrigin = `${right - 200}px 26px`; return b; };
+const shakeX = (t, t0, dur, a = 10) => { const d = t - t0; return d > 0 && d < dur ? a * Math.sin(d * 62) * (1 - d / dur) : 0; };
+function ripple(e, t, t0, dur = .55) { const p = pr(t, t0, t0 + dur); e.style.opacity = p > 0 && p < 1 ? (.95 * (1 - p)).toFixed(3) : 0; e.style.transform = `scale(${(1 + .9 * eOut(p)).toFixed(3)})`; }
+const HOT = `background:${OR};color:#fff;font-weight:800;letter-spacing:.06em;border-radius:999px;box-shadow:0 8px 24px rgba(252,103,14,.5)`;
+const EMOJI = `<svg viewBox="0 0 36 36" width="1.1em" height="1.1em" style="vertical-align:-.2em"><circle cx="18" cy="18" r="16" fill="#FFCC4D"/><path d="M10 15q3-3 6 0M20 15q3-3 6 0" stroke="#664500" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M10 21q8 8 16 0z" fill="#664500"/><path d="M29 3c3 5 4 8 1.5 9.5S26 11 29 3z" fill="#5DADEC"/></svg>`;
+function makeMystery(R, x, y, n, wd = 240, ht = 180) {
+  const c = box(R, x, y, wd, ht, 'card');
+  c.innerHTML = `<div class="a" style="left:0;right:0;top:26px;text-align:center;font-weight:900;font-size:46px;color:${OR}">#${n}</div>
+    <div class="a q" style="left:0;right:0;top:86px;text-align:center;font-weight:900;font-size:50px;letter-spacing:.12em;color:#c7d3f7;filter:blur(4px)">???</div>`;
+  return c;
+}
+
+/* 1 · HOOK ------------------------------------------------ */
+addScene(0, (R, sc) => {
+  const three = box(R, 0, 228, 1080, null, 'giant', '3');
+  const title = makeTitle(R, 592, [{ text: 'KEBIASAAN', size: 88, color: '#fff' }, { text: 'BOROS KUOTA', size: 96, color: OR }]);
+  const cards = [150, 420, 690].map((x, i) => makeMystery(R, x, 816, i + 1));
+  const badge = badgeRight(R, 1014, `<span style="display:inline-block;${HOT};font-size:21px;padding:11px 20px">PALING SERING GAK DISADARI</span>`);
+  const tC = [S(w.kebiasaan) + .5, S(w.kebiasaan) + .62, S(w.kebiasaan) + .74], tShake = S(w.nomor0), tBadge = S(w.tiga1) + .05;
+  sfx('whoosh', 0, .45); sfx('pop', .06, .9); tC.forEach(x => sfx('pop', x, .5)); sfx('drain', S(w.ngabisin) + .05, .45);
+  sfx('pop', tShake, .5); sfx('pop', tBadge, .85); sfx('ding', tBadge + .03, .35);
+  return t => {
+    const p3 = pr(t, .06, .66);
+    pose(three, { y: -520 * (1 - bounce(p3)), s: (1 + .1 * Math.exp(-(t - S(w.tiga1)) * 6) * (t > S(w.tiga1) ? Math.cos((t - S(w.tiga1)) * 18) : 0)), r: -8 * (1 - eOut(p3)), o: clamp(p3 * 6), b: p3 < .3 ? 8 * (1 - p3 / .3) : 0 });
+    title.update(t, .2, .03);
+    cards.forEach((c, i) => enter(c, t - tC[i], 60, i === 2 ? { x: shakeX(t, tShake, .7, 11), r: shakeX(t, tShake + .02, .7, 1.6) } : {}));
+    if (t < tBadge) pose(badge, { o: 0 }); else popIn(badge, t - tBadge);
+  };
+});
+
+/* 2 · KEBIASAAN #1 — nanya satu-satu ---------------------- */
+addScene(1, (R, sc) => {
+  const big = bigAt(R, '01');
+  const pill = makePill(R, 'KEBIASAAN #1', 262);
+  const title = makeTitle(R, 330, [{ text: 'NANYA', size: 84, color: '#fff' }, { text: 'SATU-SATU', size: 104, color: OR }]);
+  const Q = ['Resep nasi goreng?', 'Bahannya apa aja?', 'Buat berapa porsi?', 'Masaknya berapa lama?', 'Biar gurih gimana?'];
+  const card = box(R, 140, 560, 800, 450, 'card');
+  card.innerHTML = `<div class="a area" style="left:0;right:0;top:0;height:356px;overflow:hidden">
+      ${Q.map((q, i) => `<div class="a bq" style="right:24px;top:${18 + i * 66}px"><div class="ubub" style="font-size:26px;padding:10px 22px;border-radius:24px 24px 8px 24px;white-space:nowrap">${q}</div></div>`).join('')}
+      <div class="a merged" style="right:24px;top:40px"><div class="ubub" style="font-size:26px;padding:18px 26px;border-radius:28px 28px 8px 28px;line-height:1.48;white-space:nowrap">
+        ${Q.map((q, i) => `<div class="row ml" style="gap:12px"><b style="width:32px;height:32px;border-radius:50%;background:#fff;color:${BLUE};font-size:19px;display:flex;align-items:center;justify-content:center;flex:none">${i + 1}</b>${q}</div>`).join('')}</div></div>
+      <div class="a beam" style="left:0;right:0;top:0;height:60px;background:linear-gradient(180deg,rgba(255,170,110,0),rgba(255,190,140,.6) 55%,rgba(255,240,220,.95) 60%,rgba(255,170,110,0));opacity:0"></div></div>
+    <div class="a field row" style="left:22px;right:22px;top:368px;height:66px;padding:0 6px 0 24px"><div style="font-size:26px;font-weight:600;flex:1;white-space:nowrap"><span class="ph muted">Tanya Claude…</span><span class="tt"></span><span class="caret"></span></div><div class="send" style="width:54px;height:54px;font-size:26px">${I.send}</div></div>`;
+  const bq = [...card.querySelectorAll('.bq')], merged = card.querySelector('.merged'), mls = [...card.querySelectorAll('.ml')], beam = card.querySelector('.beam');
+  const tt = card.querySelector('.tt'), ph = card.querySelector('.ph'), caret = card.querySelector('.caret');
+  const reread = box(R, 450, 1040, 490, 76, 'card', `<div class="row" style="position:absolute;inset:0;padding:0 22px;gap:14px;font-weight:700;font-size:25px"><span style="font-size:34px;color:#ffb27a">${I.refresh}</span><span>dibaca ulang:</span><b class="n" style="font-size:40px;color:${OR};font-weight:900">0</b><span>pesan</span></div>`);
+  const rn = reread.querySelector('.n');
+  const b51 = box(R, 450, 1040, 490, 76, 'a', `<div class="row" style="height:76px;justify-content:center;gap:14px;${HOT};font-size:30px">5 pesan <span style="font-size:34px">→</span> 1 pesan</div>`);
+  const gab = box(R, 450, 1140, 490, 90, 'a', `<div class="row" style="height:90px;justify-content:center;gap:16px;font-weight:900;font-size:40px;letter-spacing:.08em"><span class="chk on" style="width:62px;height:62px;font-size:36px;box-shadow:0 6px 20px rgba(252,103,14,.5)">${I.check}</span>GABUNG</div>`);
+  const tRe = S(w.baca) - .05, tReEnd = S(w.obrolan) + .35, M0 = S(w.padahal0) + .1, M1 = S(w.digabung) + .02, tB51 = S(w.satu0), tGab = S(w.pesan2);
+  const SW = [...BUB.map((b, i) => [b + .03, .34, 18 + i * 66 + 60]), ...[0, 1, 2].map(k => [tRe + k * .5, .46, 356])];
+  sfx('whoosh', sc.start - .12, .6); sfx('pop', sc.start + .05, .5);
+  BUB.forEach(b => { sfx('keyboard', b - .4, .38, .34); sfx('pop', b, .65); sfx('drain', b + .04, .4); });
+  [0, 1, 2].forEach(k => sfx('whoosh', tRe + k * .5, .16)); sfx('pop', tRe, .5);
+  sfx('whoosh', M0, .3); sfx('pop', M1, 1); sfx('pop', tB51, .7); sfx('pop', tGab, .8); sfx('ding', tGab + .03, .6);
+  return t => {
+    const lt = t - sc.start;
+    pose(big, { x: -lt * 10, o: .9 }); enter(pill, lt - .02, 30);
+    title.update(t, sc.start + .05, .03);
+    enter(card, lt - .08, 70);
+    // ketik → kirim
+    let typing = -1; BUB.forEach((b, i) => { if (t > b - .42 && t < b - .04) typing = i; });
+    if (typing >= 0) { const q = Q[typing], p = pr(t, BUB[typing] - .42, BUB[typing] - .08); setText(tt, q.slice(0, Math.ceil(q.length * p))); ph.style.display = 'none'; }
+    else { setText(tt, ''); ph.style.display = t > M1 ? 'none' : 'inline'; }
+    caret.style.opacity = typing >= 0 ? 1 : (Math.floor(t * 2.6) % 2 ? 0 : 1);
+    const mm = eIn(pr(t, M0, M1));
+    bq.forEach((b, i) => { const d = t - BUB[i];
+      if (d <= 0) return pose(b, { o: 0 });
+      const s = spring(d, 11, 15), ty = 18 + i * 66, toY = 150 - ty;
+      pose(b, { y: 300 * (1 - clamp(s)) + toY * mm, s: (.85 + .15 * s) * (1 - .25 * mm), o: clamp(d / .07) * (1 - pr(t, M1 - .12, M1)) }); });
+    if (t < M1) pose(merged, { o: 0 }); else { const d = t - M1; pose(merged, { s: .6 + .4 * spring(d, 9, 16), o: clamp(d / .08) }); merged.style.transformOrigin = '100% 40%'; }
+    mls.forEach((m, i) => m.style.opacity = clamp((t - M1 - .08 - i * .06) / .1).toFixed(2));
+    // berkas cahaya memindai tumpukan chat dari atas
+    let bo = 0, by = 0; for (const [a, dur, to] of SW) { const p = (t - a) / dur; if (p >= 0 && p <= 1) { bo = Math.sin(Math.PI * p) * .95 + .05; by = -40 + (to + 10) * eIO(p); } }
+    beam.style.opacity = t < M0 ? bo.toFixed(3) : 0; beam.style.transform = `translateY(${by.toFixed(1)}px)`;
+    // penghitung baca ulang
+    if (t < tRe || t > M0) pose(reread, { o: t > M0 ? 1 - pr(t, M0, M0 + .15) : 0 }); else enter(reread, t - tRe, 30);
+    setText(rn, String(Math.round(15 * eOut(pr(t, tRe, tReEnd)))));
+    if (t < tB51) pose(b51, { o: 0 }); else popIn(b51, t - tB51);
+    if (t < tGab) pose(gab, { o: 0 }); else popIn(gab, t - tGab);
+  };
+});
+
+/* 3 · KEBIASAAN #2 — upload dokumen utuh ------------------ */
+addScene(2, (R, sc) => {
+  const big = bigAt(R, '02');
+  const pill = makePill(R, 'KEBIASAAN #2', 262);
+  const title = makeTitle(R, 330, [{ text: 'UPLOAD', size: 84, color: '#fff' }, { text: 'DOKUMEN UTUH', size: 88, color: OR }]);
+  const file = box(R, 140, 560, 800, 124, 'card');
+  file.innerHTML = `<div class="row" style="position:absolute;inset:0;padding:0 26px;gap:22px">
+      <div style="width:68px;height:84px;border-radius:12px;background:linear-gradient(160deg,#ff8a5c,#e0451f);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:900;font-size:19px;letter-spacing:.04em;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)">PDF</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:31px;white-space:nowrap">Laporan_Tahunan.pdf</div>
+        <div class="muted" style="font-size:23px;font-weight:600;margin-top:2px"><b class="pg" style="color:#fff">0</b> halaman · 12,4 MB</div></div>
+      <div class="st row" style="gap:8px;font-weight:800;font-size:23px;white-space:nowrap"></div></div>
+    <div class="a bar" style="left:26px;right:26px;bottom:12px;height:8px"><i class="pf" style="background:${BLUE};width:0"></i></div>`;
+  const pg = file.querySelector('.pg'), st = file.querySelector('.st'), pf = file.querySelector('.pf');
+  const PN = [1, 12, 27, 41, 55, 70, 84], FRONT = 3;
+  const pages = PN.map((n, i) => {
+    const pp = box(R, 410, 712, 260, 326, 'paper');
+    pp.style.transformOrigin = '50% 100%'; pp.style.padding = '20px 22px';
+    const lines = k => Array.from({ length: k }, (_, j) => `<div style="height:9px;border-radius:5px;background:#c7cfe8;margin:0 0 11px;width:${70 + rnd(i * 9 + j, 3) * 30}%"></div>`).join('');
+    pp.innerHTML = i === FRONT
+      ? `<div style="font-weight:800;font-size:13px;letter-spacing:.12em;color:#7a86ad;margin-bottom:12px">LAPORAN TAHUNAN · hal. ${n}</div>${lines(4)}
+         <div class="sec" style="position:relative;margin:6px -8px 12px;padding:8px 8px 4px;border-radius:8px">
+           <i class="hl" style="position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;background:rgba(252,103,14,.42)"></i>
+           <i class="cut" style="position:absolute;inset:-4px;border:3px dashed ${OR};border-radius:10px;opacity:0"></i>
+           <div style="position:relative;font-weight:900;font-size:18px;color:#0c1d52;margin-bottom:8px">Bab 3 · Penjualan Q2</div>
+           <div style="position:relative">${lines(2)}</div></div>${lines(3)}`
+      : `<div style="font-weight:800;font-size:13px;letter-spacing:.12em;color:#7a86ad;margin-bottom:12px">LAPORAN TAHUNAN · hal. ${n}</div>${lines(11)}`;
+    return pp;
+  });
+  // urutan tumpukan: halaman depan paling atas
+  R.appendChild(pages[FRONT]);
+  const hl = pages[FRONT].querySelector('.hl'), cut = pages[FRONT].querySelector('.cut');
+  const chat = box(R, 140, 1182, 470, 146, 'card');
+  chat.innerHTML = `<div class="a field row" style="left:16px;right:16px;bottom:14px;height:56px;padding:0 6px 0 20px"><div class="muted ph" style="font-size:23px;flex:1">Tulis pesan…</div><div class="send" style="width:46px;height:46px;font-size:22px">${I.send}</div></div>`;
+  const chatPh = chat.querySelector('.ph');
+  const fly = box(R, 0, 0, 438, 64, 'a', `<div class="row" style="height:64px;gap:12px;padding:0 16px;border-radius:16px;background:rgba(252,103,14,.18);border:2.5px solid ${OR};white-space:nowrap">
+      <span style="font-size:28px;color:#ffb27a">${I.scissors}</span><div><div style="font-weight:800;font-size:21px;line-height:1.15">Bab 3 · Penjualan Q2</div><div class="muted" style="font-size:16px;font-weight:600">Penjualan naik 18% dari Q1…</div></div></div>`);
+  const badge = box(R, 140, 1090, 470, 70, 'a', `<div class="row" style="height:70px;justify-content:center;gap:12px;${HOT};font-size:28px">84 halaman <span style="font-size:32px">→</span> 1 bagian</div>`);
+  const tFile = sc.start + .06, F0 = UP0 - .02, C0 = S(w.padahal1) + .02, H0 = S(w.satu1) - .05, H1 = S(w.bagian0) + .3, X0 = S(w.tempel), X1 = S(w.bagian1) + .18, tChat = C0 + .35, tBadge = S(w.perlu);
+  sfx('whoosh', sc.start - .12, .6); sfx('pop', sc.start + .05, .5); sfx('pop', tFile, .7);
+  sfx('whoosh', F0, .35); PN.forEach((_, i) => sfx('pop', F0 + .05 + i * .06, .22)); sfx('drain', UP0 + .05, .7); sfx('drain', UP0 + .45, .5);
+  sfx('whoosh', C0, .25); sfx('pop', tChat, .45); sfx('whoosh', H0, .18); sfx('pop', X0, .55); sfx('whoosh', X0 + .1, .3); sfx('pop', X1, .95); sfx('pop', tBadge, .7); sfx('ding', tBadge + .03, .6);
+  return t => {
+    const lt = t - sc.start;
+    pose(big, { x: -lt * 10, o: .9 }); enter(pill, lt - .02, 30);
+    title.update(t, sc.start + .05, .03);
+    enter(file, t - tFile, 60);
+    const up = eOut(pr(t, tFile + .1, UP0 + .1));
+    pf.style.width = (100 * up).toFixed(1) + '%';
+    setHTML(st, up < 1 ? `<span style="color:${BLUE};font-size:26px">${I.upload}</span>${Math.round(100 * up)}%` : `<span class="chk on" style="width:34px;height:34px;font-size:20px">${I.check}</span>Terunggah`);
+    setText(pg, String(Math.round(84 * eOut(pr(t, F0, UP1)))));
+    const col = eIO(pr(t, C0, C0 + .4));
+    pages.forEach((pp, i) => {
+      const k = i - FRONT, fan = eOut(pr(t, F0 + Math.abs(k) * .05, F0 + .45 + Math.abs(k) * .05)) * (1 - col);
+      const d = t - (F0 - .25);
+      if (d <= 0) return pose(pp, { o: 0 });
+      const s = spring(d, 10, 15);
+      pose(pp, { x: k * 98 * fan, y: Math.abs(k) * 14 * fan + 60 * (1 - s), r: k * 9 * fan, s: .9 + .1 * s, o: clamp(d / .1) * (i === FRONT ? 1 : 1 - .75 * col) });
+    });
+    hl.style.width = (100 * eIO(pr(t, H0, H1))).toFixed(1) + '%';
+    cut.style.opacity = t > X0 ? (.6 + .4 * Math.sin(t * 20)).toFixed(2) : 0;
+    enter(chat, t - tChat, 50);
+    chatPh.style.opacity = t > X1 ? 0 : 1;
+    // potongan bagian terbang dari halaman ke kolom chat
+    const fp = pr(t, X0 + .1, X1), fe = eIO(fp);
+    if (t < X0 + .1) pose(fly, { o: 0 });
+    else { const x0 = 400, y0 = 850, x1 = 156, y1 = 1196;
+      pose(fly, { x: lerp(x0, x1, fe), y: lerp(y0, y1, fe) - 120 * Math.sin(Math.PI * fp), s: lerp(.62, 1, fe) * (fp >= 1 ? 1 + .06 * Math.exp(-(t - X1) * 9) * Math.cos((t - X1) * 24) : 1), r: -6 * Math.sin(Math.PI * fp), o: clamp((t - X0 - .1) / .08) }); fly.style.transformOrigin = '0 0'; }
+    if (t < tBadge) pose(badge, { o: 0 }); else popIn(badge, t - tBadge);
+  };
+});
+
+/* 4 · KEBIASAAN #3 — fitur berat nyala terus -------------- */
+addScene(3, (R, sc) => {
+  const big = bigAt(R, '03');
+  const pillRow = box(R, 0, 262, 1080, null, 'pillwrap', `<span class="pill">KEBIASAAN #3</span><span class="hotb" style="display:inline-block;margin-left:14px;vertical-align:4px;${HOT};font-size:19px;padding:12px 18px">PALING SERING GAK DISADARI</span>`);
+  const hotb = pillRow.querySelector('.hotb');
+  const title = makeTitle(R, 336, [{ text: 'FITUR BERAT', size: 84, color: '#fff' }, { text: 'NYALA TERUS', size: 96, color: OR }]);
+  const panel = box(R, 140, 566, 800, 404, 'card');
+  const ROWS = [[I.brain, 'Extended thinking', '<span class="muted">Mikir lebih panjang</span>'], [I.globe, 'Web search', '<span class="muted">Cari ke internet</span>'],
+    [I.plug, 'Connector', `<span class="row" style="gap:10px;font-size:30px">${I.drive}${I.gmail}${I.cal}</span>`]];
+  panel.innerHTML = `<div class="hdr" style="height:72px">${I.spark}<span>Fitur di chat ini</span></div>
+    ${ROWS.map(([ic, name, sub], i) => `<div class="a row frow" style="left:22px;right:22px;top:${86 + i * 104}px;height:94px;gap:20px;padding:0 20px;border-radius:22px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08)">
+      <div style="width:58px;height:58px;border-radius:16px;background:rgba(59,107,255,.2);display:flex;align-items:center;justify-content:center;font-size:34px;color:#c9d6ff;flex:none">${ic}</div>
+      <div style="flex:1"><div style="font-weight:800;font-size:30px;line-height:1.2">${name}</div><div style="font-size:21px;font-weight:600">${sub}</div></div>
+      ${i === 1 ? `<span class="pas" style="${HOT};font-size:20px;padding:7px 16px;margin-right:4px">pas butuh</span>` : ''}
+      <div class="tog a" style="position:relative;flex:none"><i></i><b class="rp" style="position:absolute;inset:-8px;border-radius:30px;border:4px solid ${OR};opacity:0"></b></div></div>`).join('')}`;
+  const togs = [...panel.querySelectorAll('.tog')], knobs = togs.map(g => g.querySelector('i')), rps = togs.map(g => g.querySelector('.rp')), rows = [...panel.querySelectorAll('.frow')];
+  const pas = panel.querySelector('.pas');
+  const usage = box(R, 450, 1004, 490, 176, 'card');
+  usage.innerHTML = `<div class="a muted" style="left:26px;top:18px;font-size:22px;font-weight:700">Pemakaian per pesan</div>
+    <div class="a v" style="left:24px;top:46px;font-weight:900;font-size:66px;line-height:1">×1,0</div>
+    <div class="a bar" style="left:26px;right:26px;top:136px;height:16px"><i class="uf" style="width:15%"></i></div>`;
+  const uv = usage.querySelector('.v'), uf = usage.querySelector('.uf');
+  const OFFS = [OFF, OFF + .08, OFF + .16], ON = [[[TG[0], OFFS[0]]], [[TG[1], OFFS[1]], [PAS0, PAS1]], [[TG[2], OFFS[2]]]], ADD = [1.4, 1.1, 1.7];
+  const isOn = (i, t) => ON[i].some(([a, b]) => t >= a && t < b);
+  sfx('whoosh', sc.start - .12, .6); sfx('pop', sc.start + .05, .5); sfx('pop', sc.start + .25, .6); sfx('pop', sc.start + .35, .45);
+  TG.forEach((x, i) => { sfx('pop', x, .85); sfx('drain', x + .06, .42 + i * .08); });
+  OFFS.forEach(x => sfx('pop', x, .45)); sfx('whoosh', OFF, .2); sfx('pop', PAS0, .75); sfx('ding', PAS0 + .04, .4); sfx('pop', PAS1, .4);
+  return t => {
+    const lt = t - sc.start;
+    pose(big, { x: -lt * 10, o: .9 }); enter(pillRow, lt - .02, 30);
+    if (lt < .22) pose(hotb, { o: 0 }); else popIn(hotb, lt - .22);
+    title.update(t, sc.start + .08, .03);
+    enter(panel, lt - .12, 70);
+    togs.forEach((g, i) => { const on = isOn(i, t);
+      let last = -9; for (const [a, b] of ON[i]) { if (t >= a) last = Math.max(last, a); if (t >= b) last = Math.max(last, b); }
+      const k = eOut(pr(t, last, last + .18)), v = on ? k : 1 - k;
+      g.style.background = mixHex('#2a3a72', OR, v); knobs[i].style.transform = `translateX(${(34 * v).toFixed(1)}px)`;
+      g.style.boxShadow = on ? '0 0 22px rgba(252,103,14,.6)' : 'none';
+      rows[i].style.borderColor = on ? 'rgba(252,103,14,.7)' : 'rgba(255,255,255,.08)';
+      rows[i].style.background = on ? 'rgba(252,103,14,.1)' : 'rgba(255,255,255,.04)';
+      ripple(rps[i], t, last); });
+    if (t < PAS0 || t > PAS1 + .2) pose(pas, { o: 0 }); else popIn(pas, t - PAS0, { o: clamp((t - PAS0) / .08) * (1 - pr(t, PAS1, PAS1 + .2)) });
+    // pemakaian per pesan
+    let u = 1; ON.forEach((win, i) => win.forEach(([a, b]) => { u += ADD[i] * (eOut(pr(t, a, a + .3)) - eOut(pr(t, b, b + .3))); }));
+    setText(uv, '×' + u.toFixed(1).replace('.', ','));
+    uv.style.color = u > 3.6 ? '#ff8a8a' : u > 2 ? OR : '#fff';
+    uf.style.width = (15 + 85 * clamp((u - 1) / 4.2)).toFixed(1) + '%'; uf.style.background = u > 3.6 ? RED : u > 2 ? OR : BLUE;
+    enter(usage, lt - .3, 50, { x: shakeX(t, TG[2], .5, 6) });
+  };
+});
+
+/* 5 · PAYOFF ---------------------------------------------- */
+addScene(4, (R, sc) => {
+  const pill = makePill(R, 'HASIL', 262);
+  const title = makeTitle(R, 330, [{ text: 'BENERIN 3 INI', size: 78, color: '#fff' }, { text: 'KUOTA AWET', size: 100, color: OR }]);
+  const TXT = ['Gabung pertanyaan', 'Tempel bagian perlu', 'Fitur pas butuh'];
+  const cards = [150, 420, 690].map((x, i) => {
+    const c = box(R, x, 566, 240, 214, 'card flat');
+    c.innerHTML = `<div class="a fr" style="inset:0;transform-origin:50% 50%">
+        <div class="a cl" style="inset:0"><div class="a" style="left:0;right:0;top:26px;text-align:center;font-weight:900;font-size:46px;color:${OR}">#${i + 1}</div>
+          <div class="a" style="left:0;right:0;top:88px;text-align:center;font-weight:900;font-size:50px;letter-spacing:.12em;color:#c7d3f7;filter:blur(4px)">???</div></div>
+        <div class="a op" style="inset:0;opacity:0"><div class="num on" style="position:absolute;left:20px;top:20px;width:52px;height:52px;font-size:26px">${i + 1}</div>
+          <div class="a" style="left:20px;right:16px;top:86px;font-weight:800;font-size:27px;line-height:1.22">${TXT[i]}</div></div></div>
+      <div class="a ck" style="right:-14px;top:-16px"><span class="chk on" style="width:56px;height:56px;font-size:32px;box-shadow:0 6px 20px rgba(252,103,14,.55)">${I.check}</span></div>`;
+    return { el: c, fr: c.querySelector('.fr'), cl: c.querySelector('.cl'), op: c.querySelector('.op'), ck: c.querySelector('.ck') };
+  });
+  const RV = [0, 1, 2].map(i => S(w.tiga2) - .05 + i * .1), CK = [0, 1, 2].map(i => S(w.ini) + i * .17);
+  sfx('whoosh', sc.start - .12, .6); sfx('pop', sc.start + .05, .5); cards.forEach((_, i) => sfx('pop', sc.start + .12 + i * .06, .4));
+  RV.forEach(x => sfx('whoosh', x, .15)); CK.forEach(x => { sfx('pop', x, .6); sfx('ding', x + .02, .45); });
+  sfx('ding', RF1 - .1, .5); sfx('stamp', S(w.awet), .8);
+  return t => {
+    const lt = t - sc.start;
+    enter(pill, lt - .02, 30);
+    title.update(t, sc.start + .05, .025);
+    cards.forEach((c, i) => {
+      enter(c.el, lt - (.12 + i * .06), 60);
+      const f = pr(t, RV[i], RV[i] + .3), sx = Math.abs(Math.cos(Math.PI * f));
+      c.fr.style.transform = `scaleX(${Math.max(.02, sx).toFixed(3)})`;
+      c.cl.style.opacity = f < .5 ? 1 : 0; c.op.style.opacity = f < .5 ? 0 : 1;
+      c.el.style.borderColor = t > CK[i] ? 'rgba(252,103,14,.8)' : '';
+      if (t < CK[i]) pose(c.ck, { o: 0 }); else popIn(c.ck, t - CK[i]);
+    });
+  };
+});
+
+/* 6 · CTA ------------------------------------------------- */
+addScene(5, (R, sc) => {
+  const cm = box(R, 140, 196, 800, 690, 'card');
+  const CM = [['R', '#ff8a5c', '@rara.ngonten', `nomor 3 banget ${EMOJI}`, 2], ['B', '#3B6BFF', '@budi.kerja', 'aku nomor 1', 0], ['N', '#1FB5A8', '@nina_belajar', '2 sih', 1]];
+  cm.innerHTML = `<div class="hdr">${I.cmt}<span>Komentar</span><span class="muted cnt" style="margin-left:auto;font-size:24px">0</span></div>
+    <div class="a" style="left:30px;right:30px;top:100px;font-weight:800;font-size:33px">Kamu paling sering nomor berapa?</div>
+    <div class="a row" style="left:30px;top:162px;gap:18px">${[1, 2, 3].map(n => `<div class="chip" style="width:84px;height:84px;border-radius:50%;border:4px solid ${OR};color:${OR};font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center">${n}</div>`).join('')}</div>
+    ${CM.map(([ini, c, name, txt], i) => `<div class="a row cmr" style="left:30px;right:30px;top:${282 + i * 132}px;height:116px;gap:18px;padding:0 22px;border-radius:24px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1)">
+      <div style="width:66px;height:66px;border-radius:50%;background:${c};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;flex:none">${ini}</div>
+      <div style="flex:1"><div class="muted" style="font-size:21px;font-weight:700">${name}</div><div style="font-size:31px;font-weight:700;line-height:1.25">${txt}</div></div>
+      <span class="muted" style="font-size:34px">${I.heart}</span></div>`).join('')}`;
+  const chips = [...cm.querySelectorAll('.chip')], cmr = [...cm.querySelectorAll('.cmr')], cnt = cm.querySelector('.cnt');
+  const fol = box(R, 450, 914, 490, 150, 'card');
+  fol.innerHTML = `<div class="a" style="left:22px;top:30px;width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,${OR} 60%,#c44a05);display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff">${I.sparkw}</div>
+    <div class="a" style="left:126px;top:40px;font-weight:800;font-size:25px">Tips Claude</div>
+    <div class="a muted" style="left:126px;top:80px;font-size:18px;font-weight:600">@tipsclaude.id</div>
+    <div class="a btn" style="left:${490 - 20 - 176}px;top:43px;width:176px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:24px"></div>`;
+  const btn = fol.querySelector('.btn');
+  const BX = 450 + 490 - 20 - 88, BY = 914 + 43 + 32;
+  const rings = [0, 1].map(() => box(R, BX - 88, BY - 32, 176, 64, 'a', '', `border-radius:32px;border:4px solid ${OR};opacity:0`));
+  const chk = box(R, 450, 1090, 490, 176, 'card');
+  chk.innerHTML = `<div class="a" style="inset:0;filter:blur(5px)"><div class="a" style="left:26px;top:24px;font-weight:900;font-size:30px;letter-spacing:.04em">CHECKLIST HEMAT KUOTA</div>
+      ${[0, 1, 2].map(i => `<div class="a row" style="left:26px;top:${78 + i * 30}px;gap:10px"><i style="width:20px;height:20px;border-radius:6px;border:3px solid #9fb3e8"></i><i style="height:10px;border-radius:5px;background:#9fb3e8;width:${200 + i * 60}px"></i></div>`).join('')}</div>
+    <div class="a" style="right:24px;top:58px;font-size:52px;color:#cfd8ff">${I.lock}</div>`;
+  const tag = box(R, 790, 1070, null, null, 'a', `<span style="display:inline-block;${HOT};font-size:22px;padding:8px 18px;letter-spacing:.14em">BESOK</span>`);
+  const hand = makeHand(R);
+  const tChip = S(w.sering1) - .1, tC = [S(w.tulis) - .02, S(w.komentar), S(w.komentar) + .42], tFol = S(w.komentar) + .25, tTap = S(w.follow) + .28, tChk = S(w.besok) - .05, tTag = S(w.besok) + .25;
+  sfx('whoosh', sc.start - .12, .6); sfx('pop', sc.start + .05, .6); chips.forEach((_, i) => sfx('pop', tChip + i * .09, .4));
+  tC.forEach(x => sfx('pop', x, .6)); sfx('pop', tFol, .5); sfx('pop', tTap, 1); sfx('ding', tTap + .05, .7); sfx('pop', tChk, .45); sfx('pop', tTag, .6);
+  return t => {
+    const lt = t - sc.start, on = t >= tTap;
+    enter(cm, lt - .05, 80);
+    chips.forEach((c, i) => { if (t < tChip + i * .09) pose(c, { o: 0 }); else popIn(c, t - tChip - i * .09); });
+    let n = 0; const hit = [0, 0, 0];
+    cmr.forEach((r, i) => { const d = t - tC[i]; if (d > 0) { n++; hit[CM[i][4]] = Math.max(hit[CM[i][4]], Math.exp(-d * 5)); }
+      enter(r, d, 40); });
+    setText(cnt, `${n}`);
+    chips.forEach((c, i) => { const voted = cmr.some((_, j) => CM[j][4] === i && t > tC[j]);
+      c.style.background = voted ? OR : 'transparent'; c.style.color = voted ? '#fff' : OR;
+      if (t > tChip + i * .09 + .3) c.style.transform = `scale(${(1 + .18 * hit[i]).toFixed(3)})`; });
+    enter(fol, t - tFol, 50);
+    setHTML(btn, on ? `<span>Following</span><span style="font-size:26px">${I.check}</span>` : `<span>Follow</span><span style="font-size:30px">${I.plus}</span>`);
+    btn.style.background = on ? 'rgba(252,103,14,.12)' : `linear-gradient(180deg,#ff8a3d,${OR} 60%,#d9540a)`;
+    btn.style.border = on ? `4px solid ${OR}` : '4px solid transparent'; btn.style.color = on ? OR : '#fff';
+    const dd = t - tTap; btn.style.transform = `scale(${(dd > -.1 && dd < .1 ? .93 : (on ? 1 + .07 * Math.exp(-dd * 7) * Math.cos(dd * 20) : 1)).toFixed(3)})`;
+    rings.forEach((r, k) => { const q = ((dd - .15 - k * .33) % .66 + .66) % .66, act = dd > .15 + k * .33;
+      r.style.opacity = act ? (.9 * (1 - q / .66)).toFixed(3) : 0; r.style.transform = `scale(${(1 + .14 * eOut(q / .66)).toFixed(3)},${(1 + .5 * eOut(q / .66)).toFixed(3)})`; });
+    enter(chk, t - tChk, 50, { o: clamp((t - tChk) / .12) * .85 });
+    if (t < tTag) pose(tag, { o: 0 }); else popIn(tag, t - tTag, { r: 6 });
+    hand.update(t, [[tTap - .55, 900, 1990], [tTap - .07, BX, BY], [tTap + .4, BX, BY], [tTap + .8, 940, 1990]], [tTap]);
+  };
+});
+
+/* =========================================================
+   CAPTION satu kata (ejaan naskah: "Claude", angka "3")
+   ========================================================= */
+const capw = $('#capw'), capB = capw.querySelector('.b'), capF = capw.querySelector('.f');
+const KEYI = new Set([w.diamdiam, w.kuota, w.nomor0, w.tiga1, w.satu0, w.pesan2, w.utuh, wi('butuh', 0), w.bagian0, w.bagian1, wi('nyala'), wi('terus'), w.butuh1, w.kuotamu, w.komentar, w.checklist]);
+const DIGIT = new Set([w.tiga0, w.tiga1]);
+const CAPW = W.map((x, i) => {
+  let txt = x.text.replace(/Klod/g, 'Claude');
+  if (DIGIT.has(i)) txt = txt.replace(/tiga/i, '3');
+  const next = W[i + 1], gapOK = next && next.start - x.end < .7;
+  return { txt, key: KEYI.has(i), s: x.start - .03, e: gapOK ? next.start - .03 : x.end + .35 };
+});
+let capIdx = -2;
+function updateCaption(t) {
+  let idx = -1; for (let i = 0; i < CAPW.length; i++) if (t >= CAPW[i].s && t < CAPW[i].e) { idx = i; break; }
+  if (idx < 0) { capw.style.opacity = 0; capIdx = -1; return; }
+  const c = CAPW[idx];
+  if (idx !== capIdx) { capB.textContent = c.txt; capF.textContent = c.txt; capF.style.color = c.key ? OR : '#fff'; capIdx = idx; capw._fit = null; }
+  if (capw._fit == null) { const wdt = capF.offsetWidth; capw._fit = wdt > 790 ? 790 / wdt : 1; }
+  const a = t - c.s, s = (1 - .3 * Math.exp(-a * 14) * Math.cos(a * 24)) * capw._fit;
+  capw.style.opacity = clamp(a / .05).toFixed(3);
+  capw.style.transform = `translate(-50%,-50%) translateY(${(14 * Math.exp(-a * 16)).toFixed(1)}px) scale(${s.toFixed(4)})`;
+}
+
+/* =========================================================
+   RENDER(t)
+   ========================================================= */
+const flash = $('#flash');
+const SHAKES = [[S(w.ngabisin), 5], [UP0 + .05, 11], [S(w.connector), 8]];
+function render(t) {
+  t = clamp(t, 0, DUR - 1e-4);
+  let cur = scenes.find(s => t >= s.start && t < s.end) || scenes[scenes.length - 1];
+  let shx = 0, shy = 0;
+  for (const [ts, a] of SHAKES) { const d = t - ts; if (d >= 0 && d < .35) { const k = a * (1 - d / .35); shx += Math.sin(d * 90) * k; shy += Math.cos(d * 77) * k * .7; } }
+  const push = 1 + .03 * eIO(pr(t, cur.start, cur.end));
+  let wy = 0, ws = 1, wb = 0, fl = 0;
+  if (cur.i < scenes.length - 1 && t > cur.end - TW) { const p = pr(t, cur.end - TW, cur.end); wy = -190 * p * p; ws = 1 + .32 * p * p; wb = 22 * p * p; fl = p; }
+  if (cur.i > 0 && t < cur.start + TW) { const q = 1 - pr(t, cur.start, cur.start + TW); wy = 230 * q * q; ws = 1 - .12 * q; wb = 22 * q * q; fl = Math.max(fl, q); }
+  drawBG(t, push * ws, shx, shy, wy);
+  scenes.forEach(s => { if (s !== cur) { if (s._vis) { s.el.style.display = 'none'; s._vis = false; } } });
+  if (!cur._vis) { cur.el.style.display = 'block'; cur._vis = true; }
+  cur.update(t);
+  cur.el.style.transform = `translate(${shx.toFixed(2)}px,${(shy + wy).toFixed(2)}px) scale(${(push * ws).toFixed(4)})`;
+  cur.el.style.filter = wb > .1 ? `blur(${wb.toFixed(1)}px)` : '';
+  updateHUD(t, shx, shy);
+  updateBimo(t, shx, shy);
+  flash.style.opacity = (.16 * fl * fl).toFixed(3);
+  updateCaption(t);
+}
+
+/* ---------- init ---------- */
+window.render = render;
+window.DURATION = DUR;
+window.SFX_EVENTS = SFX.sort((a, b) => a.t - b.t);
+window.SCENE_BOUNDS = BND;
+window.SCENE_MIDS = BND.slice(0, -1).map((b, i) => (b + BND[i + 1]) / 2);
+buildBG();
+const RENDER_MODE = /[?&]render/.test(location.search);
+Promise.all([400, 500, 600, 700, 800, 900].map(f => document.fonts.load(`${f} 40px Poppins`))).then(() => document.fonts.ready).then(() => {
+  render(0); window.READY = true;
+  if (RENDER_MODE) return;
+  const root = $('#root');
+  const fit = () => { const s = Math.min(innerWidth / 1080, innerHeight / 1920); root.style.transform = `translate(${(innerWidth - 1080 * s) / 2}px,${(innerHeight - 1920 * s) / 2}px) scale(${s})`; };
+  fit(); addEventListener('resize', fit);
+  const hint = el('div', '', 'klik untuk putar dengan suara'); hint.id = 'hint'; document.body.appendChild(hint);
+  const vo = new Audio('audio/vo.mp3'), mu = new Audio('audio/music.mp3'); mu.volume = .1;
+  let t0 = performance.now(), playing = false;
+  addEventListener('click', () => { vo.currentTime = 0; mu.currentTime = 0; vo.play(); mu.play(); playing = true; t0 = performance.now(); hint.remove(); });
+  const loop = () => { let t = (performance.now() - t0) / 1000;
+    if (t >= DUR) { t0 = performance.now(); t = 0; if (playing) { vo.currentTime = 0; mu.currentTime = 0; vo.play(); mu.play(); } }
+    render(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
