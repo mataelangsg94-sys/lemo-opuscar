@@ -1,0 +1,375 @@
+{
+ "note": "Dirender per frasa oleh tools/vo_qwen.py. say = teks yang diucapkan (ejaan disesuaikan supaya dibaca benar). w = [kata di layar, ejaan yang diucapkan]. pause = jeda sesudah frasa (detik, sesudah tempo).",
+ "tempo": 0.86,
+ "semitones": 1,
+ "phrases": [
+  {
+   "say": "Widget di layar hape-ku ini nggak aku download.",
+   "w": [
+    [
+     "Widget",
+     "widget"
+    ],
+    [
+     "di",
+     "di"
+    ],
+    [
+     "layar",
+     "layar"
+    ],
+    [
+     "HP-ku",
+     "hape-ku"
+    ],
+    [
+     "ini",
+     "ini"
+    ],
+    [
+     "nggak",
+     "nggak"
+    ],
+    [
+     "aku",
+     "aku"
+    ],
+    [
+     "download.",
+     "download"
+    ]
+   ],
+   "pause": 0.28,
+   "seed": 337
+  },
+  {
+   "say": "Aku minta Klaud bikinin.",
+   "w": [
+    [
+     "Aku",
+     "aku"
+    ],
+    [
+     "minta",
+     "minta"
+    ],
+    [
+     "Claude",
+     "klod"
+    ],
+    [
+     "bikinin.",
+     "bikinin"
+    ]
+   ],
+   "pause": 0.5,
+   "seed": 31
+  },
+  {
+   "say": "Caranya, di aplikasi Klaud, ketik: bikinin widget home screen,",
+   "w": [
+    [
+     "Caranya,",
+     "caranya"
+    ],
+    [
+     "di",
+     "di"
+    ],
+    [
+     "aplikasi",
+     "aplikasi"
+    ],
+    [
+     "Claude,",
+     "klod"
+    ],
+    [
+     "ketik:",
+     "ketik"
+    ],
+    [
+     "Bikinin",
+     "bikinin"
+    ],
+    [
+     "widget",
+     "wijet"
+    ],
+    [
+     "home",
+     "home"
+    ],
+    [
+     "screen",
+     "screen"
+    ]
+   ],
+   "pause": 0.1,
+   "seed": 31
+  },
+  {
+   "say": "hitung mundur ke tanggal gajian,",
+   "w": [
+    [
+     "hitung",
+     "hitung"
+    ],
+    [
+     "mundur",
+     "mundur"
+    ],
+    [
+     "ke",
+     "ke"
+    ],
+    [
+     "tanggal",
+     "tanggal"
+    ],
+    [
+     "gajian",
+     "gajian"
+    ]
+   ],
+   "pause": 0.1,
+   "seed": 1074
+  },
+  {
+   "say": "tanggal dua puluh lima,",
+   "w": [
+    [
+     "tanggal",
+     "tanggal"
+    ],
+    [
+     "25,",
+     "dua puluh lima"
+    ]
+   ],
+   "pause": 0.16,
+   "seed": 21
+  },
+  {
+   "say": "warna gelap, angka besar.",
+   "w": [
+    [
+     "warna",
+     "warna"
+    ],
+    [
+     "gelap,",
+     "gelap"
+    ],
+    [
+     "angka",
+     "angka"
+    ],
+    [
+     "besar.",
+     "besar"
+    ]
+   ],
+   "pause": 0.5,
+   "seed": 13
+  },
+  {
+   "say": "Terus ketuk Allow, pilih ukuran, lalu Add to home screen.",
+   "w": [
+    [
+     "Terus",
+     "terus"
+    ],
+    [
+     "ketuk",
+     "ketuk"
+    ],
+    [
+     "Allow,",
+     "allow"
+    ],
+    [
+     "pilih",
+     "pilih"
+    ],
+    [
+     "ukuran,",
+     "ukuran"
+    ],
+    [
+     "lalu",
+     "lalu"
+    ],
+    [
+     "Add",
+     "add"
+    ],
+    [
+     "to",
+     "to"
+    ],
+    [
+     "home",
+     "home"
+    ],
+    [
+     "screen.",
+     "screen"
+    ]
+   ],
+   "pause": 0.48
+  },
+  {
+   "say": "Mau ganti warna? Tinggal minta lagi di chat yang sama.",
+   "w": [
+    [
+     "Mau",
+     "mau"
+    ],
+    [
+     "ganti",
+     "ganti"
+    ],
+    [
+     "warna?",
+     "warna"
+    ],
+    [
+     "Tinggal",
+     "tinggal"
+    ],
+    [
+     "minta",
+     "minta"
+    ],
+    [
+     "lagi",
+     "lagi"
+    ],
+    [
+     "di",
+     "di"
+    ],
+    [
+     "chat",
+     "chat"
+    ],
+    [
+     "yang",
+     "yang"
+    ],
+    [
+     "sama.",
+     "sama"
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "say": "Widget ini cuma bisa dibuat di paket Pro ke atas.",
+   "w": [
+    [
+     "Widget",
+     "wijet"
+    ],
+    [
+     "ini",
+     "ini"
+    ],
+    [
+     "cuma",
+     "cuma"
+    ],
+    [
+     "bisa",
+     "bisa"
+    ],
+    [
+     "dibuat",
+     "dibuat"
+    ],
+    [
+     "di",
+     "di"
+    ],
+    [
+     "paket",
+     "paket"
+    ],
+    [
+     "Pro",
+     "pro"
+    ],
+    [
+     "ke",
+     "ke"
+    ],
+    [
+     "atas.",
+     "atas"
+    ]
+   ],
+   "pause": 0.4,
+   "seed": 31
+  },
+  {
+   "say": "Kalau mau mulai pakai Klaud Pro, tanpa bingung, ambil panduannya di link bio.",
+   "w": [
+    [
+     "Kalau",
+     "kalau"
+    ],
+    [
+     "mau",
+     "mau"
+    ],
+    [
+     "mulai",
+     "mulai"
+    ],
+    [
+     "pakai",
+     "pakai"
+    ],
+    [
+     "Claude",
+     "klod"
+    ],
+    [
+     "Pro",
+     "pro"
+    ],
+    [
+     "tanpa",
+     "tanpa"
+    ],
+    [
+     "bingung,",
+     "bingung"
+    ],
+    [
+     "ambil",
+     "ambil"
+    ],
+    [
+     "panduannya",
+     "panduannya"
+    ],
+    [
+     "di",
+     "di"
+    ],
+    [
+     "link",
+     "link"
+    ],
+    [
+     "bio.",
+     "bio"
+    ]
+   ],
+   "pause": 0.0,
+   "seed": 31
+  }
+ ]
+}

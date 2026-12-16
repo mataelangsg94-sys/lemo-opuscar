@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Widget HP bikinan sendiri pakai Claude · hari 6 · TikTok 9:16 · 33,2 dtk</title>
+<style>
+/*FONTS*/
+:root{--bg:#FAF9F5;--ink:#141413;--acc:#D97757;--ok:#2E9E5B;--mut:#8A877E;--ink2:#55534D;--line:#E8E5DC;--tint:#FBEDE6}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#1c1c1a;overflow:hidden}
+#wrap{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);
+  font-family:Inter,sans-serif;font-weight:700;color:var(--ink);letter-spacing:-0.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}
+.bgL{position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.camw{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.mfade{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 1092px,transparent 1138px);mask-image:linear-gradient(to bottom,#000 0,#000 1092px,transparent 1138px)}
+.ov{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.card{position:absolute;background:#fff;border-radius:24px;
+  box-shadow:0 1px 2px rgba(20,20,19,.05),0 8px 24px rgba(20,20,19,.07),0 28px 60px -18px rgba(20,20,19,.16)}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.row{display:flex;align-items:center}
+.ctr{display:flex;align-items:center;justify-content:center}
+.x8{font-weight:800}
+.nw{white-space:nowrap}
+.nun{font-family:Nunito,Inter,sans-serif;font-weight:900;letter-spacing:0}
+.t32{font-size:32px}.t34{font-size:34px}.t36{font-size:36px}.t38{font-size:38px}.t40{font-size:40px}
+svg{display:block}
+/* HP 3D */
+.ph3{position:absolute;transform-style:preserve-3d;transform-origin:50% 50%}
+.phl{position:absolute;inset:0}
+.phf{position:absolute;inset:0;background:#0E0E0D;box-shadow:inset 0 0 0 3px #3B3936,inset 0 0 0 5px #0E0E0D}
+.phs{position:absolute;overflow:hidden}
+.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%}
+.notch{position:absolute;left:50%;top:14px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#0E0E0D;z-index:5}
+/* home screen */
+.wall{position:absolute;inset:0;background:linear-gradient(165deg,#F6D2B8 0%,#EBA07F 46%,#C9643F 100%)}
+.app{position:absolute;width:80px;height:80px;border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(80,30,10,.18)}
+/* widget */
+.wdg{position:absolute;width:392px;height:200px;border-radius:30px;overflow:hidden;box-shadow:0 14px 30px rgba(20,20,19,.28)}
+.wdg .wl{position:absolute;left:24px;top:18px;display:flex;align-items:center;gap:10px;font-size:34px;font-weight:800;white-space:nowrap}
+.wdg .wd{position:absolute;right:24px;top:22px;font-size:32px;white-space:nowrap}
+.wdg .wn{position:absolute;left:22px;top:56px;display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.wdg .wnum{font-family:Nunito,Inter,sans-serif;font-weight:900;font-size:112px;line-height:1;letter-spacing:-0.02em}
+.wdg .wbar{position:absolute;left:24px;right:24px;bottom:20px;height:12px;border-radius:6px;overflow:hidden}
+.wdg .wfill{position:absolute;left:0;top:0;bottom:0;width:64%;border-radius:6px}
+/* kursor */
+.cur{position:absolute;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+.cur svg{position:absolute;left:-5px;top:-4px;filter:drop-shadow(0 6px 10px rgba(20,20,19,.28))}
+.curlbl{position:absolute;left:44px;top:66px;background:var(--acc);color:#fff;font-size:32px;font-weight:800;
+  padding:3px 16px 6px;border-radius:14px;white-space:nowrap;box-shadow:0 6px 16px rgba(217,119,87,.35)}
+.rip{position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+  border:5px solid var(--acc);background:rgba(217,119,87,.16);opacity:0;z-index:59;pointer-events:none}
+.caret{position:absolute;width:4px;height:36px;background:var(--acc);border-radius:2px}
+/* aplikasi Claude di HP */
+.ptx{position:absolute;left:22px;top:20px;width:396px;font-size:32px;line-height:44px;color:var(--ink2)}
+.ptx .b{color:var(--ink);font-weight:800}
+.ptx .kw,.ptx .kg{border-radius:8px;padding:0 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:800}
+.ptx .kw{color:#B9583A}
+.ptx .kg{color:#22784A}
+.ubub{position:absolute;right:16px;width:372px;padding:16px 22px 18px;border-radius:26px 26px 8px 26px;background:#EFECE3;font-size:32px;line-height:44px;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;font-size:32px;font-weight:800;border-radius:18px}
+.bub{position:absolute;display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:36px;font-weight:800;padding:0 30px 2px;height:92px}
+/* penutup */
+.plan{position:absolute;top:0;height:80px;border-radius:40px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:38px;font-weight:800;white-space:nowrap;border:3px solid rgba(250,249,245,.18)}
+.grow{position:absolute;left:28px;height:46px;display:flex;align-items:center;gap:16px}
+.pb{height:14px;border-radius:7px;background:#E7E4DB;transform-origin:0 50%}
+.btnA{position:absolute;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  box-shadow:0 10px 22px rgba(217,119,87,.32)}
+.shine{position:absolute;top:-20px;left:0;width:120px;height:200px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg)}
+/* caption */
+#cap{position:absolute;left:60px;top:1150px;width:860px;height:350px;z-index:80;pointer-events:none}
+.cpage{position:absolute;left:0;top:0;width:860px;height:350px;display:none;flex-wrap:wrap;justify-content:center;align-content:center;
+  column-gap:.24em;row-gap:0;font-weight:800;line-height:1.16;letter-spacing:-0.025em;text-align:center;color:var(--ink)}
+.cpage .w{display:inline-block;white-space:nowrap}
+.cpage .wi{display:inline-block;transform-origin:50% 75%}
+.cpage .k{color:var(--acc)}
+.cpage.dk{color:#FAF9F5}
+.cpage.dk .k{color:#F0936F}
+.cpage .pl{display:inline-block;background:var(--acc);color:#fff;padding:0 .24em .06em;border-radius:.3em;box-shadow:0 10px 24px rgba(217,119,87,.32)}
+/* lapisan atas */
+#strip{position:absolute;top:-10px;height:1940px;width:700px;z-index:75;display:none;pointer-events:none}
+#guides{position:absolute;inset:0;z-index:99;pointer-events:none;display:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<script>
+(() => {
+'use strict';
+// =====================================================================
+//  "Widget HP bikinan sendiri pakai Claude" · hari 6 · 33,2 dtk · 1080×1920
+//  Semua gerakan dihitung dari window.render(t). Tidak ada CSS animation,
+//  setTimeout, atau angka acak: setiap t selalu menghasilkan frame yang sama.
+//  Timing mengikuti voice over (vo/vo.wav, kata per kata di WD dari vo/words.json).
+// =====================================================================
+const W = 1080, HGT = 1920, DUR = 33.2;
+const QS = new URLSearchParams(location.search);
+const RENDER = QS.get('render') === '1';
+const GUIDES = QS.get('guides') === '1';
+const stage = document.getElementById('stage');
+
+// ---------- voice over: waktu tiap kata (detik di vo/vo.wav), dari vo/words.json ----------
+const VO_AT = 0.45;     // VO mulai di detik ke-0,45: detik pertama hanya hasil jadi (widget di HP), tanpa teks
+const WD = [
+  [0.04, 0.98], [0.98, 1.12], [1.12, 1.44], [1.44, 1.88], [1.88, 2.07], [2.07, 2.23], [2.23, 2.44], [2.44, 2.65],   // 0–7   Widget … download.
+  [3.20, 3.86], [3.86, 4.14], [4.14, 4.37], [4.37, 4.82], [5.78, 6.42], [6.42, 6.57], [6.57, 6.94], [6.94, 7.15],   // 8–15  Aku minta Claude bikinin. Caranya, di aplikasi Claude,
+  [7.15, 7.71], [8.20, 8.52], [8.52, 8.75], [8.75, 9.03], [9.03, 9.31], [10.49, 10.72], [10.72, 11.03], [11.03, 11.12],   // 16–23 ketik: Bikinin widget home screen hitung mundur ke
+  [11.12, 11.37], [11.37, 11.72], [11.97, 12.43], [12.43, 12.78], [13.31, 14.16], [14.16, 14.46], [14.76, 14.98], [14.98, 15.16],   // 24–31 tanggal gajian tanggal 25, warna gelap, angka besar.
+  [16.35, 16.98], [16.98, 17.22], [17.22, 17.52], [17.52, 17.84], [17.84, 18.19], [18.52, 18.70], [18.70, 18.87], [18.87, 18.98],   // 32–39 Terus ketuk Allow, pilih ukuran, lalu Add to
+  [18.98, 19.15], [19.15, 19.36], [20.07, 20.39], [20.39, 20.65], [20.65, 21.14], [21.67, 21.90], [21.90, 22.16], [22.16, 22.34],   // 40–47 home screen. Mau ganti warna? Tinggal minta lagi
+  [22.34, 22.48], [22.48, 22.60], [22.60, 22.69], [22.69, 22.86], [24.26, 24.54], [24.54, 24.71], [24.71, 24.89], [24.89, 25.12],   // 48–55 di chat yang sama. Widget ini cuma bisa
+  [25.12, 25.54], [25.54, 25.68], [25.68, 25.99], [25.99, 26.12], [26.12, 26.24], [26.24, 26.54], [27.34, 28.11], [28.11, 28.27],   // 56–63 dibuat di paket Pro ke atas. Kalau mau
+  [28.27, 28.53], [28.53, 28.67], [28.67, 28.90], [28.90, 29.18], [29.59, 29.81], [29.81, 30.20], [30.20, 30.58], [30.58, 30.93],   // 64–71 mulai pakai Claude Pro tanpa bingung, ambil panduannya
+  [30.93, 31.09], [31.09, 31.23], [31.23, 31.46],   // 72–74 di link bio.
+];
+const ws = i => WD[i][0] + VO_AT, we = i => WD[i][1] + VO_AT;
+
+// ---------- matematika gerak ----------
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const P = (t, a, d) => clamp((t - a) / d);
+const frac = x => x - Math.floor(x);
+const E = {
+  o2: x => 1 - (1 - x) * (1 - x),
+  o3: x => 1 - Math.pow(1 - x, 3),
+  o4: x => 1 - Math.pow(1 - x, 4),
+  i2: x => x * x,
+  i3: x => x * x * x,
+  io2: x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2,
+  io3: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+};
+// pegas teredam (0 → 1, sedikit overshoot). dt = detik sejak mulai
+function spr(dt, f = 2.2, z = 0.55) {
+  if (dt <= 0) return 0;
+  const w = 2 * Math.PI * f, wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * dt) * (Math.cos(wd * dt) + (z * w / wd) * Math.sin(wd * dt));
+}
+const bump = (x, d) => (x > 0 && x < d) ? Math.sin(Math.PI * x / d) : 0;
+const nz = (t, s = 0) => Math.sin(t * 23.1 + s * 12.7) * .5 + Math.sin(t * 37.7 + s * 5.3) * .3 + Math.sin(t * 61.3 + s * 9.1) * .2;
+const hash = i => frac(Math.sin(i * 127.1 + 311.7) * 43758.5453);
+const mixHex = (a, b, k) => { const pa = [1,3,5].map(i => parseInt(a.substr(i,2),16)), pb = [1,3,5].map(i => parseInt(b.substr(i,2),16));
+  return `rgb(${pa.map((v,i)=>Math.round(lerp(v,pb[i],k))).join(',')})`; };
+
+// ---------- DOM ----------
+function H(parent, html) { const tp = document.createElement('template'); tp.innerHTML = html.trim(); const el = tp.content.firstElementChild; parent.appendChild(el); return el; }
+const Q = (root, sel) => root.querySelector(sel);
+const QA = (root, sel) => [...root.querySelectorAll(sel)];
+function tf(el, o = {}) {
+  const { x = 0, y = 0, s = 1, r = 0, rx = 0, ry = 0, per = 1600 } = o;
+  const sx = o.sx ?? s, sy = o.sy ?? s;
+  let tr = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;
+  if (rx || ry) tr = `perspective(${per}px) ` + tr + ` rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
+  if (r) tr += ` rotate(${r.toFixed(3)}deg)`;
+  tr += ` scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+  el.style.transform = tr;
+  if (o.o !== undefined) el.style.opacity = o.o < 0.002 ? 0 : o.o > 0.998 ? 1 : o.o.toFixed(3);
+  if (o.b !== undefined) el.style.filter = o.b > 0.15 ? `blur(${o.b.toFixed(2)}px)` : 'none';
+}
+// kamera: titik fokus (fx,fy) tetap di tempat saat zoom/rotasi; dx,dy = geser layar
+function cam(el, { fx = 540, fy = 960, s = 1, r = 0, dx = 0, dy = 0 } = {}) {
+  el.style.transform = `translate(${(fx + dx).toFixed(2)}px,${(fy + dy).toFixed(2)}px) rotate(${r.toFixed(3)}deg) scale(${s.toFixed(4)}) translate(${-fx}px,${-fy}px)`;
+}
+
+// ---------- ikon ----------
+const SPARK = (sz, c = '#D97757') => { const L = [40, 33, 42, 35, 39, 32];
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><g stroke="${c}" stroke-width="11" stroke-linecap="round">${
+  [0, 30, 60, 90, 120, 150].map((a, i) => { const q = (a + 8) * Math.PI / 180, x = Math.cos(q) * L[i], y = Math.sin(q) * L[i];
+  return `<line x1="${(50 - x).toFixed(1)}" y1="${(50 - y).toFixed(1)}" x2="${(50 + x).toFixed(1)}" y2="${(50 + y).toFixed(1)}"/>`; }).join('')}</g></svg>`; };
+const CHECK = (sz, c = '#2E9E5B', k = '#fff') => `<svg width="${sz}" height="${sz}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="${c}"/><path d="M11.5 20.5l6 6 11-12" fill="none" stroke="${k}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const IP = {
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  arrowUp: '<path d="M12 19V5.5M6 11l6-6 6 6"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  lock: '<rect x="5" y="11" width="14" height="9.5" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  bag: '<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 11v5.5M9.6 14.2 12 16.6l2.4-2.4"/>',
+  home: '<path d="M4 11 12 4.5 20 11"/><path d="M6.5 9.5V19.5h11V9.5"/>',
+  phone: '<path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/>',
+  chat: '<path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V15a2.5 2.5 0 0 1-2-2.5z"/>',
+  camera: '<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><circle cx="12" cy="13" r="3.2"/><path d="M9 7l1.3-2.2h3.4L15 7"/>',
+  image: '<rect x="4" y="4.5" width="16" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M5 17l4.5-4.5 3 3 2-2 4.5 4.5"/>',
+  music: '<path d="M9 18V6.5l10-2V16"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/>',
+  map: '<path d="M12 20.5s-6-5.6-6-10.2a6 6 0 0 1 12 0c0 4.6-6 10.2-6 10.2z"/><circle cx="12" cy="10.3" r="2.2"/>',
+  clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+  mail: '<rect x="3.5" y="6" width="17" height="12.5" rx="2.4"/><path d="M4.5 7.5l7.5 6 7.5-6"/>',
+  cart: '<path d="M4 5h2.2l2 10h9.3l1.8-7H7.2"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>',
+  note: '<path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 14.5h6M9 8h3"/>',
+  calc: '<rect x="5.5" y="3.5" width="13" height="17" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"/>',
+  search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  mic: '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3"/>',
+  doc: '<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/>',
+  user: '<circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/>',
+};
+const ICON = (n, sz, c = '#141413', sw = 2.2) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${IP[n]}</svg>`;
+const ARROW = `<svg width="56" height="74" viewBox="0 0 42 56"><path d="M4 3 L4 45 L14.5 35 L22 52 L30.5 48.2 L23 31.5 L37.5 31.5 Z" fill="#D97757" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg>`;
+const STATUS = `<svg width="118" height="30" viewBox="0 0 118 30" fill="#fff"><rect x="2" y="18" width="6" height="9" rx="1.5"/><rect x="11" y="13" width="6" height="14" rx="1.5"/><rect x="20" y="8" width="6" height="19" rx="1.5"/>
+  <path d="M44 12a17 17 0 0 1 22 0M48 17a11 11 0 0 1 14 0M52.5 22a4.5 4.5 0 0 1 5 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+  <rect x="76" y="7" width="34" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="80" y="11" width="22" height="10" rx="2"/><rect x="112" y="12" width="3" height="8" rx="1.5"/></svg>`;
+
+// ---------- kursor (per adegan, ikut kamera) ----------
+// pos label: '' = kanan bawah, 'atas' = kanan atas, 'kiri' = kiri bawah (supaya label tidak menutupi teks / keluar safe-zone)
+function makeCursor(parent, label = true, pos = '') {
+  const rip = [H(parent, '<div class="rip"></div>'), H(parent, '<div class="rip"></div>')];
+  const st = pos === 'atas' ? ' style="top:-58px"' : pos === 'kiri' ? ' style="left:auto;right:24px"' : '';
+  const el = H(parent, `<div class="cur">${ARROW}${label ? `<div class="curlbl"${st}>Kamu</div>` : ''}</div>`);
+  return { el, rip };
+}
+function curPos(keys, t) {
+  if (t <= keys[0][0]) return { x: keys[0][1], y: keys[0][2] };
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i], b = keys[i + 1];
+    if (t < b[0]) {
+      const k = E.io3((t - a[0]) / (b[0] - a[0]));
+      const dx = b[1] - a[1], dy = b[2] - a[2], len = Math.hypot(dx, dy) || 1;
+      const arc = b[3] ? 0 : Math.sin(Math.PI * k) * Math.min(46, len * 0.12);
+      return { x: lerp(a[1], b[1], k) - dy / len * arc, y: lerp(a[2], b[2], k) + dx / len * arc };
+    }
+  }
+  const z = keys[keys.length - 1]; return { x: z[1], y: z[2] };
+}
+function updCursor(c, keys, clicks, t, o) {
+  const p = curPos(keys, t);
+  let s = 1; for (const ct of clicks) s -= 0.16 * bump(t - ct + 0.04, 0.24);
+  tf(c.el, { x: p.x, y: p.y, s, o });
+  c.el.style.display = o > 0.002 ? 'block' : 'none';
+  c.rip.forEach(r => r.style.opacity = 0);
+  let ri = 0;
+  for (const ct of clicks) {
+    const d = t - ct;
+    if (d >= 0 && d < 0.45 && ri < 2) {
+      const cp = curPos(keys, ct), k = d / 0.45;
+      tf(c.rip[ri], { x: cp.x, y: cp.y, s: 0.15 + 0.95 * E.o3(k), o: 0.95 * (1 - E.i2(k)) * clamp(o * 1.5) });
+      ri++;
+    }
+  }
+  return p;
+}
+
+// ---------- adegan ----------
+function mkScene(id, kind, fade = false) {
+  const root = H(stage, `<div class="scene" id="${id}"><div class="bgL"></div><div class="camw${fade ? ' mfade' : ''}"><div class="cam"></div></div><div class="ov"></div></div>`);
+  const bg = root.children[0], cm = root.children[1].children[0], ov = root.children[2];
+  let blobs;
+  if (kind === 'dark') {
+    bg.style.background = '#141413';
+    H(bg, '<div class="abs" style="inset:0;background-image:radial-gradient(circle,rgba(250,249,245,.075) 2px,transparent 2.6px);background-size:40px 40px"></div>');
+    blobs = [H(bg, '<div class="blob" style="left:-60px;top:-240px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(217,119,87,.34),rgba(217,119,87,0) 62%)"></div>'),
+             H(bg, '<div class="blob" style="left:200px;top:620px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(46,158,91,.26),rgba(46,158,91,0) 62%);opacity:0"></div>')];
+  } else {
+    bg.style.background = '#FAF9F5';
+    blobs = [H(bg, '<div class="blob" style="left:-320px;top:-200px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(217,119,87,.16),rgba(217,119,87,0) 64%)"></div>'),
+             H(bg, '<div class="blob" style="left:420px;top:520px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(226,205,178,.42),rgba(226,205,178,0) 64%)"></div>')];
+  }
+  return { root, bg, cam: cm, ov, blobs };
+}
+function driftBg(sc, t) {
+  tf(sc.blobs[0], { x: 70 * Math.sin(t * 0.31), y: 60 * Math.cos(t * 0.27) });
+  if (sc.blobs[1].style.opacity !== '0') tf(sc.blobs[1], { x: -60 * Math.sin(t * 0.23 + 1), y: 50 * Math.sin(t * 0.29) });
+}
+
+// ---------- HP 3D (satu objek 3D yang dipakai di hook dan di home screen) ----------
+const PH = { x: 225, y: 165, w: 460, h: 940, r: 70, in: 14 };        // layar: 432×912
+function mkPhone(parent, P, inner) {
+  const root = H(parent, `<div class="ph3" style="left:${P.x}px;top:${P.y}px;width:${P.w}px;height:${P.h}px"></div>`);
+  for (let k = 8; k >= 1; k--) H(root, `<div class="phl" style="border-radius:${P.r}px;transform:translateZ(${(-k * 2.4).toFixed(1)}px);background:${k === 8 ? '#121211' : k > 4 ? '#2E2D2A' : '#4A4843'}"></div>`);
+  const f = H(root, `<div class="phf" style="border-radius:${P.r}px"><div class="phs" style="left:${P.in}px;top:${P.in}px;right:${P.in}px;bottom:${P.in}px;border-radius:${P.r - 12}px">${inner}</div><div class="glare" style="border-radius:${P.r}px"></div></div>`);
+  return { root, scr: f.children[0], glare: f.children[1] };
+}
+const APPS = [['phone', '#2E9E5B'], ['chat', '#4C7BF4'], ['camera', '#55534D'], ['image', '#E5534B'], ['music', '#8E6AD8'], ['map', '#3BA7B8'], ['clock', '#141413'], ['mail', '#D97757'],
+  ['cart', '#F2B544'], ['gear', '#7A776F'], ['note', '#E8875F'], ['calc', '#2E6BF0']];
+const DOCK = [['phone', '#2E9E5B'], ['chat', '#4C7BF4'], ['camera', '#55534D'], ['image', '#E5534B']];
+function homeHTML(slot) {
+  return `<div class="wall"></div>
+  <div class="abs" style="left:-120px;top:420px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 64%)"></div>
+  <div class="abs x8 nw" style="left:34px;top:22px;font-size:32px;color:#fff">9.41</div>
+  <div class="abs" style="right:30px;top:26px">${STATUS}</div>
+  ${slot ? '<div class="abs slot" style="left:20px;top:92px;width:392px;height:200px;border-radius:30px;border:4px dashed rgba(255,255,255,.85);background:rgba(255,255,255,.14)"></div>' : ''}
+  ${APPS.map(([n, c], i) => `<div class="app" style="left:${28 + (i % 4) * 100}px;top:${330 + Math.floor(i / 4) * 110}px;background:${c}">${ICON(n, 44, '#fff', 2.2)}</div>`).join('')}
+  <div class="abs row" style="left:28px;top:680px;width:376px;height:66px;border-radius:33px;background:rgba(255,255,255,.9);padding:0 22px;justify-content:space-between">${ICON('search', 34, '#55534D', 2.6)}${ICON('mic', 34, '#55534D', 2.4)}</div>
+  <div class="abs" style="left:18px;top:774px;width:396px;height:112px;border-radius:38px;background:rgba(255,255,255,.26)"></div>
+  ${DOCK.map(([n, c], i) => `<div class="app" style="left:${28 + i * 100}px;top:790px;background:${c}">${ICON(n, 44, '#fff', 2.2)}</div>`).join('')}`;
+}
+// widget hitung mundur gajian (gelap, angka besar), bisa diganti warnanya
+const WG = { bg: ['#1E1D1B', '#2E9E5B'], tx: ['#FAF9F5', '#FFFFFF'], sub: ['#A8A59C', '#DDF1E4'], num: ['#F0936F', '#FFFFFF'], fill: ['#F0936F', '#FFFFFF'] };
+function mkWidget(parent, x, y) {
+  const el = H(parent, `<div class="wdg" style="left:${x}px;top:${y}px">
+    <div class="wl"><span class="wci">${ICON('cal', 34, WG.num[0], 2.4)}</span><span>Gajian</span></div>
+    <div class="wd">25 Des</div>
+    <div class="wn"><span class="wnum">9</span><span class="x8" style="font-size:36px">hari lagi</span></div>
+    <div class="wbar"><div class="wfill"></div></div></div>`);
+  const w = { el, l: Q(el, '.wl'), d: Q(el, '.wd'), n: Q(el, '.wnum'), nl: Q(el, '.wn').children[1], ci: Q(el, '.wci svg'), bar: Q(el, '.wbar'), fill: Q(el, '.wfill') };
+  setWidget(w, 0);
+  return w;
+}
+function setWidget(w, g) {
+  w.el.style.background = mixHex(WG.bg[0], WG.bg[1], g);
+  w.l.style.color = w.nl.style.color = mixHex(WG.tx[0], WG.tx[1], g);
+  w.d.style.color = mixHex(WG.sub[0], WG.sub[1], g);
+  w.n.style.color = mixHex(WG.num[0], WG.num[1], g);
+  w.ci.setAttribute('stroke', mixHex(WG.num[0], WG.num[1], g));
+  w.bar.style.background = `rgba(255,255,255,${(0.12 + 0.14 * g).toFixed(3)})`;
+  w.fill.style.background = mixHex(WG.fill[0], WG.fill[1], g);
+}
+
+// =====================================================================
+// ADEGAN A (0–5,75): hook — hasil jadi dulu: widget di home screen, lalu "nggak ada di Play Store", "Claude yang bikin"
+// =====================================================================
+const sA = mkScene('sA', 'dark', true);
+const A = {};
+A.glow = H(sA.cam, '<div class="blob" style="left:60px;top:120px;width:800px;height:800px;background:radial-gradient(circle,rgba(217,119,87,.45),rgba(217,119,87,.08) 45%,rgba(217,119,87,0) 66%)"></div>');
+A.sh = H(sA.cam, `<div class="blob" style="left:${PH.x - 30}px;top:${PH.y + PH.h - 40}px;width:${PH.w + 60}px;height:90px;background:radial-gradient(ellipse,rgba(0,0,0,.55),rgba(0,0,0,0) 68%)"></div>`);
+A.ph = mkPhone(sA.cam, PH, homeHTML(false));
+A.wg = mkWidget(A.ph.scr, 20, 92);
+A.ring = H(A.ph.scr, '<div class="abs" style="left:12px;top:84px;width:408px;height:216px;border-radius:36px;border:6px solid #F0936F;opacity:0"></div>');
+A.store = H(sA.cam, `<div class="card" style="left:470px;top:650px;width:450px;height:236px;border-radius:30px">
+  <div class="abs ctr" style="left:28px;top:30px;width:112px;height:112px;border-radius:30px;background:#F1EEE6">${ICON('bag', 72, '#55534D', 1.9)}</div>
+  <svg class="abs xx" style="left:18px;top:20px" width="132" height="132" viewBox="0 0 132 132"><path d="M18 18L114 114M114 18L18 114" stroke="#E5534B" stroke-width="15" stroke-linecap="round" stroke-dasharray="136" stroke-dashoffset="136"/></svg>
+  <div class="abs x8 nw" style="left:162px;top:38px;font-size:40px;line-height:48px;letter-spacing:-0.02em">Nggak ada<br>di Play Store</div>
+  <div class="abs row x8 nw t32" style="left:28px;top:170px;gap:10px;color:#E5534B">${ICON('bag', 32, '#E5534B', 2.4)}<span>Bukan download</span></div></div>`);
+A.xx = Q(A.store, '.xx path');
+A.spark = H(sA.cam, `<div class="abs" style="left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;filter:drop-shadow(0 0 30px rgba(240,147,111,.9))">${SPARK(120, '#F0936F')}</div>`);
+A.made = H(sA.cam, `<div class="abs row nw" style="left:120px;top:186px;height:84px;padding:0 30px 2px 18px;border-radius:42px;background:#fff;gap:12px;font-size:38px;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.35)">${SPARK(52)}<span>Dibuat Claude</span></div>`);
+A.stars = Array.from({ length: 6 }, (_, j) => H(sA.cam, `<div class="abs" style="left:0;top:0;opacity:0">${SPARK(34 + 16 * hash(j + 3), j % 2 ? '#FAF9F5' : '#F0936F')}</div>`));
+A.cur = makeCursor(sA.cam, false);
+const TAP0 = 0.34;                                   // jari mengetuk widget (sebelum ada teks)
+const KA = [[0.0, 900, 900], [TAP0 - 0.04, 470, 300], [1.4, 700, 560]];
+const STAMP = ws(5) - 0.04;                          // "nggak"
+const MADE = ws(10);                                 // "Claude"
+const STAR = [[170, 330], [690, 300], [720, 470], [160, 470], [450, 250], [600, 520]];
+function phoneLook(ph, t, rx, ry, s = 1, x = 0, y = 0) {
+  tf(ph.root, { x, y, s, rx, ry, per: 1800 });
+  ph.glare.style.backgroundPosition = `${(50 + ry * 4).toFixed(1)}% 0`;
+}
+
+function uA(t) {
+  driftBg(sA, t);
+  const k = spr(t + 0.32, 1.8, 0.62);
+  phoneLook(A.ph, t, 9 * (1 - k) + 4 + 1.2 * Math.sin(t * 1.3), -16 + 5 * Math.sin(t * 0.9) + 4 * E.io2(P(t, MADE - 0.3, 1)), 0.92 + 0.08 * k);
+  tf(A.sh, { s: 0.95 + 0.05 * k, o: 0.9 });
+  // jari mengetuk widget → widget memantul + garis bercahaya
+  const tp = bump(t - TAP0, 0.3);
+  tf(A.wg.el, { s: 1 - 0.05 * tp + 0.03 * bump(t - TAP0 - 0.25, 0.3) });
+  const rg = clamp(P(t, TAP0, 0.2)) * (1 - P(t, STAMP - 0.2, 0.4));
+  tf(A.ring, { s: 1 + 0.02 * Math.sin(t * 6), o: rg * (0.75 + 0.25 * Math.sin(t * 7)) });
+  updCursor(A.cur, KA, [TAP0], t, P(t, 0.0, 0.08) * (1 - P(t, 1.3, 0.2)));
+  // "nggak aku download": kartu toko dicoret
+  const ks = E.o4(P(t, STAMP, 0.18)), kout = E.i2(P(t, ws(8) + 0.1, 0.35));
+  tf(A.store, { s: lerp(2.0, 1, ks) * (1 + 0.06 * bump(t - STAMP - 0.18, 0.25)), r: lerp(-14, -6, ks) + 10 * kout, x: 260 * kout, y: 80 * kout, o: P(t, STAMP, 0.05) * (1 - kout), b: 14 * (1 - ks) });
+  A.xx.setAttribute('stroke-dashoffset', (136 * (1 - E.o3(P(t, STAMP + 0.2, 0.25)))).toFixed(1));
+  // "Claude bikinin": percikan terbang ke widget, label "Dibuat Claude"
+  const kf = E.io3(P(t, MADE - 0.35, 0.45));
+  const sx = lerp(860, 300, kf), sy = lerp(160, 250, kf) - 120 * Math.sin(Math.PI * kf);
+  tf(A.spark, { x: sx, y: sy, s: (0.4 + 0.6 * E.o3(P(t, MADE - 0.35, 0.2))) * (1 - 0.6 * P(t, MADE + 0.1, 0.2)), r: 200 * kf, o: P(t, MADE - 0.35, 0.06) * (1 - P(t, MADE + 0.12, 0.15)) });
+  const km = spr(t - MADE - 0.08, 2.8, 0.5);
+  tf(A.made, { s: 0.5 + 0.5 * km, y: (1 - km) * 30, o: P(t, MADE + 0.08, 0.06) });
+  A.stars.forEach((el, j) => { const a = MADE + 0.1 + j * 0.06, d = t - a;
+    tf(el, { x: STAR[j][0], y: STAR[j][1] - 30 * E.o2(P(d, 0, 0.8)), s: spr(d, 3, 0.45) * (1 - P(d, 0.6, 0.4)), r: 90 * d, o: P(d, 0, 0.05) * (1 - P(d, 0.7, 0.3)) }); });
+  tf(A.glow, { s: 0.9 + 0.1 * E.o3(P(t, 0, 1)) + 0.04 * Math.sin(t * 4), o: 0.9 });
+  sA.blobs[1].style.opacity = 0;
+  // kamera: dorong ke widget saat "Widget", sedikit guncang saat cap toko
+  const sh = bump(t - STAMP, 0.35);
+  const s = 1.04 + 0.08 * E.io2(P(t, ws(0), 1.6)) - 0.05 * E.io2(P(t, STAMP - 0.3, 0.6)) + 0.06 * E.io2(P(t, MADE - 0.3, 1.2));
+  cam(sA.cam, { fx: lerp(455, 520, E.io2(P(t, STAMP - 0.3, 0.6))) , fy: lerp(380, 520, E.io2(P(t, STAMP - 0.3, 0.6))) - 140 * E.io2(P(t, MADE - 0.3, 1.2)), s,
+    dx: nz(t * 3, 1) * 14 * sh, dy: nz(t * 3 + 5, 2) * 10 * sh, r: lerp(-0.8, 0.6, E.io2(P(t, 0, 5))) });
+}
+
+// =====================================================================
+// ADEGAN B (5,25–20,3): aplikasi Claude di HP — ketik prompt, kirim, kartu widget: Allow → ukuran → Add to home screen
+// =====================================================================
+const sB = mkScene('sB', 'cream', true);
+const B = {};
+const PB = { x: 210, y: 136, w: 500, h: 990, r: 74, in: 14 };       // layar 472×962
+const SX = PB.x + PB.in, SY = PB.y + PB.in, SW = PB.w - 2 * PB.in, SH = PB.h - 2 * PB.in;
+B.sh = H(sB.cam, `<div class="blob" style="left:${PB.x - 40}px;top:${PB.y + PB.h - 50}px;width:${PB.w + 80}px;height:100px;background:radial-gradient(ellipse,rgba(20,20,19,.28),rgba(20,20,19,0) 68%)"></div>`);
+B.ph = mkPhone(sB.cam, PB, `<div class="abs" style="inset:0;background:#FAF9F5"></div>`);
+B.ph.root.style.transformStyle = 'flat';
+const scr = B.ph.scr;
+B.chat = H(scr, '<div class="abs" style="left:0;top:84px;width:472px;height:1400px"></div>');
+B.top = H(scr, `<div class="abs" style="left:0;top:0;width:472px;height:84px;background:#FAF9F5;border-bottom:2px solid var(--line)">
+  <div class="abs row" style="left:24px;top:20px;gap:12px">${SPARK(42)}<span class="x8 nw" style="font-size:36px">Claude</span></div>
+  <div class="abs ctr" style="right:22px;top:16px;width:52px;height:52px;border-radius:50%;background:var(--tint)">${ICON('user', 32, '#D97757', 2.4)}</div></div>`);
+B.topTxt = Q(B.top, 'span');
+B.hi = H(B.chat, `<div class="abs ctr" style="left:0;top:210px;width:472px;flex-direction:column;gap:22px">${SPARK(76)}<div class="x8" style="font-size:40px;line-height:50px;text-align:center;letter-spacing:-0.02em">Mau bikin apa<br>hari ini?</div></div>`);
+// pesanmu sesudah dikirim
+B.ub = H(B.chat, '<div class="ubub" style="top:20px"></div>');
+// jawaban Claude: kartu widget
+B.resp = H(B.chat, `<div class="abs row nw" style="left:16px;gap:12px;font-size:34px;font-weight:800">${SPARK(42)}<span>Siap! Ini widgetnya:</span></div>`);
+B.wc = H(B.chat, `<div class="abs" style="left:16px;width:440px;border-radius:26px;background:#fff;border:2px solid var(--line);box-shadow:0 10px 26px rgba(20,20,19,.08)">
+  <div class="abs row x8 nw" style="left:24px;top:18px;gap:10px;font-size:34px">${ICON('home', 34, '#141413', 2.4)}<span>Widget gajian</span></div>
+  <div class="abs pill x8" style="right:20px;top:20px;height:44px;padding:0 16px 2px;background:var(--tint);color:#B9583A;font-size:32px">Beta</div>
+  <div class="perm abs" style="left:24px;top:300px;width:392px;border-radius:20px;background:#F4F2EC;overflow:hidden">
+    <div class="pq abs x8" style="left:22px;top:16px;width:350px;font-size:32px;line-height:42px">Izinkan Claude menambah widget?</div>
+    <div class="btn pno" style="left:22px;top:112px;width:160px;height:64px;border:2px solid #CFCBC0;color:var(--ink2)">Tolak</div>
+    <div class="btn pok" style="left:198px;top:112px;width:172px;height:64px;background:var(--acc);color:#fff">Allow</div>
+    <div class="pdone abs row x8 nw" style="left:22px;top:10px;gap:10px;font-size:32px;color:#22784A;opacity:0">${CHECK(36)}<span>Diizinkan</span></div></div>
+  <div class="size abs" style="left:24px;width:392px;height:64px">
+    <div class="abs x8 nw" style="left:0;top:10px;font-size:32px">Ukuran</div>
+    <div class="btn s22" style="left:148px;top:0;width:112px;height:64px;border:2px solid #CFCBC0;color:var(--ink2)">2×2</div>
+    <div class="btn s42" style="left:276px;top:0;width:116px;height:64px;border:2px solid #CFCBC0;color:var(--ink2)">4×2</div></div>
+  <div class="btn add" style="left:24px;width:392px;height:76px;background:#D9D5CB;color:#fff">${ICON('plus', 34, '#fff', 3)}<span>Add to home screen</span></div></div>`);
+B.wcw = mkWidget(B.wc, 24, 78);
+B.perm = Q(B.wc, '.perm'); B.pq = Q(B.wc, '.pq'); B.pno = Q(B.wc, '.pno'); B.pok = Q(B.wc, '.pok'); B.pdone = Q(B.wc, '.pdone');
+B.size = Q(B.wc, '.size'); B.s22 = Q(B.wc, '.s22'); B.s42 = Q(B.wc, '.s42'); B.add = Q(B.wc, '.add');
+B.think = H(B.chat, `<div class="abs" style="left:16px;width:56px;height:56px">${SPARK(56)}</div>`);
+// kolom ketik
+B.cmp = H(scr, `<div class="abs" style="left:16px;width:440px;border-radius:30px;background:#fff;border:2px solid var(--line);box-shadow:0 6px 20px rgba(20,20,19,.07)">
+  <div class="abs t32 nw" style="left:22px;top:22px;color:#B5B2A9">Ketik pesan…</div>
+  <div class="ptx"></div>
+  <div class="abs ctr" style="left:14px;bottom:12px;width:58px;height:58px;border-radius:50%;border:2px solid var(--line)">${ICON('plus', 30, '#55534D', 2.4)}</div>
+  <div class="abs ctr" style="right:14px;bottom:12px;width:62px;height:62px;border-radius:20px;background:var(--acc);box-shadow:0 8px 18px rgba(217,119,87,.35)">${ICON('arrowUp', 34, '#fff', 3)}</div></div>`);
+B.phd = B.cmp.children[0]; B.ptx = B.cmp.children[1]; B.send = B.cmp.children[3];
+B.car = H(B.ptx, '<div class="caret"></div>');
+// prompt: [teks, kelas, indeks kata VO]. Tiap kata diketik selama kata itu diucapkan.
+const PRW = [['Bikinin', 'b', 17], ['widget', 'kw', 18], ['home', 'kw', 19], ['screen', 'kw', 20], ['hitung', '', 21], ['mundur', '', 22], ['ke', '', 23], ['tanggal', '', 24], ['gajian', '', 25],
+  ['tanggal', 'kw', 26], ['25', 'kw', 27], [',', '', 27], ['warna', 'kg', 28], ['gelap', 'kg', 29], [',', '', 29], ['angka', 'kg', 30], ['besar', 'kg', 31], ['.', '', 31]];
+B.ub.textContent = PRW.map(([w], i) => (i && !/^[.,]$/.test(w) ? ' ' : '') + w).join('');
+B.chars = []; B.kws = [];
+{
+  const mkc = ch => { const sp = document.createElement('span'); sp.textContent = ch; sp.style.opacity = 0; return sp; };
+  let host = null, hcls = null;
+  PRW.forEach(([txt, cls, wi], k) => {
+    const punct = /^[.,:]$/.test(txt), cont = cls && cls === hcls;
+    if (!cont) { host = null; hcls = null; }
+    if (k > 0 && !punct) { const sp = mkc(' '); (cont ? host : B.ptx).appendChild(sp); B.chars.push({ el: sp, t: ws(wi) - 0.03 }); }
+    if (cls && !cont) { host = H(B.ptx, `<span class="${cls}"></span>`); hcls = cls; if (cls === 'kw' || cls === 'kg') B.kws.push({ el: host, g: cls === 'kg', last: null }); }
+    const tgt = host || B.ptx;
+    const a = punct ? we(wi) - 0.03 : ws(wi), d = punct ? 0 : (we(wi) - ws(wi)) * 0.85;
+    for (let q = 0; q < txt.length; q++) { const sp = mkc(txt[q]); tgt.appendChild(sp); B.chars.push({ el: sp, t: a + d * q / txt.length }); }
+    if (cls === 'kw' || cls === 'kg') B.kws[B.kws.length - 1].last = B.chars[B.chars.length - 1];
+  });
+}
+B.cur = makeCursor(sB.cam, true, 'atas');
+B.curL = Q(B.cur.el, '.curlbl');
+const TAPC = ws(16) + 0.08;                      // "ketik:" → ketuk kolom
+const SEND = we(31) + 0.3;                       // sesudah "besar." → kirim
+const RESP = SEND + 0.5;                         // jawaban muncul
+const PERM = ws(32) + 0.04, ALLOW = ws(34) + 0.06;   // "Terus ketuk Allow"
+const SIZE = ws(35), PICK = we(36) - 0.02;       // "pilih ukuran"
+const ADDON = ws(37), ADD = ws(41) + 0.08;       // "lalu Add to home screen"
+const IRIS = { t: ADD + 0.12, x: 460, y: 1013 };          // titik tombol Add di layar (bingkai F2)
+let geo = null;                                   // ukuran yang bergantung pada tata letak teks (dihitung sekali)
+function layoutB() {
+  const ubH = B.ub.offsetHeight, respY = 20 + ubH + 26;
+  geo = { ubH, respY, cardY: respY + 60, scroll: 22 - respY };
+  B.resp.style.top = respY + 'px'; B.think.style.top = (respY - 6) + 'px';
+  B.wc.style.top = geo.cardY + 'px';
+}
+// posisi (kamera) tombol di kartu widget sesudah digulir: dipakai kursor
+const cardPt = (x, y) => ({ x: SX + 16 + x, y: SY + 84 + geo.cardY + geo.scroll + y });
+
+function uB(t) {
+  driftBg(sB, t);
+  const xr = stripX(t) + 700;
+  sB.root.style.clipPath = t < 5.75 ? `inset(0 0 0 ${Math.max(0, xr).toFixed(1)}px)` : 'none';
+  const kp = spr(t - 5.38, 2.0, 0.62);
+  tf(B.ph.root, { y: (1 - kp) * 200, s: 0.94 + 0.06 * kp, o: P(t, 5.38, 0.1) });
+  tf(B.sh, { o: P(t, 5.38, 0.2) });
+  // kolom ketik: tumbuh mengikuti teks
+  const typedAny = t >= B.chars[0].t, sent = t >= SEND + 0.06;
+  const ptxH = sent ? 44 : (typedAny ? B.ptx.offsetHeight : 44);
+  const cH = Math.max(156, ptxH + 20 + 88);
+  B.cmp.style.height = cH + 'px'; B.cmp.style.top = (SH - 18 - cH) + 'px';
+  const fk = E.o3(P(t, TAPC, 0.2)) * (1 - P(t, SEND + 0.05, 0.2));
+  B.cmp.style.borderColor = fk > 0.5 ? '#D97757' : '#E8E5DC';
+  B.cmp.style.boxShadow = `0 0 0 ${(6 * fk).toFixed(1)}px rgba(217,119,87,${(0.14 * fk).toFixed(3)}),0 6px 20px rgba(20,20,19,.07)`;
+  let last = null, next = null;
+  for (const o of B.chars) { const on = t >= o.t && !sent; o.el.style.opacity = on ? 1 : 0; if (t >= o.t) last = o; else if (!next) next = o; }
+  B.phd.style.opacity = (!typedAny || sent) ? 1 : 0;
+  B.ptx.style.visibility = sent ? 'hidden' : 'visible';
+  B.kws.forEach(k => { const a = P(t, k.last.t + 0.03, 0.16); k.el.style.background = `rgba(${k.g ? '46,158,91' : '217,119,87'},${(0.16 * a).toFixed(3)})`; });
+  let cx, cy;
+  if (last) { cx = last.el.offsetLeft + last.el.offsetWidth; cy = last.el.offsetTop; } else { cx = B.chars[0].el.offsetLeft; cy = B.chars[0].el.offsetTop; }
+  B.car.style.left = (cx + 1).toFixed(1) + 'px'; B.car.style.top = (cy + 4).toFixed(1) + 'px';
+  const typing = last && next && t - last.t < 0.35;
+  B.car.style.opacity = t > TAPC + 0.05 && t < SEND && (typing || Math.floor(t * 2.4) % 2 === 0) ? 1 : 0;
+  tf(B.send, { s: (1 + 0.06 * P(t, we(31) - 0.3, 0.2) * Math.sin(t * 9) * (1 - P(t, SEND, 0.05))) * (1 - 0.14 * bump(t - SEND, 0.22)) });
+  // obrolan: sapaan → pesanmu → jawaban, lalu digulir
+  if (!geo) layoutB();
+  tf(B.hi, { y: (1 - spr(t - 5.6, 3, 0.6)) * 24, o: P(t, 5.6, 0.15) * (1 - P(t, SEND, 0.15)) });
+  const ku = spr(t - SEND - 0.04, 3, 0.62);
+  B.ub.style.transformOrigin = '100% 100%';
+  tf(B.ub, { y: (1 - ku) * 260, s: 0.7 + 0.3 * ku, o: P(t, SEND + 0.04, 0.08) * (1 - P(t, RESP + 0.3, 0.25)) });
+  const thinking = P(t, SEND + 0.15, 0.05) * (1 - P(t, RESP, 0.08));
+  tf(B.think, { r: (t - SEND) * 360, s: 0.8 + 0.2 * Math.sin(t * 12), o: thinking });
+  tf(B.resp, { x: (1 - E.o3(P(t, RESP, 0.3))) * -24, o: P(t, RESP, 0.1) });
+  const kc = spr(t - RESP - 0.12, 2.4, 0.62);
+  B.wc.style.transformOrigin = '0 0';
+  tf(B.wc, { y: (1 - kc) * 60, s: 0.92 + 0.08 * kc, o: P(t, RESP + 0.12, 0.1) });
+  const sc = geo.scroll * E.io3(P(t, RESP + 0.1, 0.5));
+  B.chat.style.transform = `translateY(${sc.toFixed(1)}px)`;
+  // langkah di kartu: izin → ukuran → tombol tambah
+  const kq = spr(t - PERM, 2.8, 0.6), col = E.io3(P(t, ALLOW + 0.18, 0.3));
+  const permH = lerp(196, 60, col);
+  B.perm.style.height = permH.toFixed(1) + 'px';
+  B.perm.style.transformOrigin = '50% 0';
+  tf(B.perm, { s: 0.8 + 0.2 * kq, o: P(t, PERM, 0.06) });
+  B.perm.style.background = col > 0.5 ? '#E8F4EC' : '#F4F2EC';
+  [B.pq, B.pno].forEach(el => tf(el, { o: 1 - P(t, ALLOW + 0.15, 0.12) }));
+  tf(B.pok, { s: (1 + 0.04 * Math.sin(t * 9) * P(t, PERM + 0.3, 0.2)) * (1 - 0.14 * bump(t - ALLOW, 0.22)), o: 1 - P(t, ALLOW + 0.15, 0.12) });
+  tf(B.pdone, { s: spr(t - ALLOW - 0.3, 3, 0.5), o: P(t, ALLOW + 0.3, 0.06) });
+  const sizeY = 300 + (t < PERM ? 0 : permH) + 20;
+  B.size.style.top = sizeY.toFixed(1) + 'px';
+  const ks = spr(t - SIZE, 2.8, 0.6);
+  tf(B.size, { y: (1 - ks) * 24, o: P(t, SIZE, 0.08) });
+  const pk = E.o3(P(t, PICK, 0.12));
+  B.s42.style.background = mixHex('#FFFFFF', '#D97757', pk); B.s42.style.color = pk > 0.5 ? '#fff' : '#55534D'; B.s42.style.borderColor = pk > 0.5 ? '#D97757' : '#CFCBC0';
+  tf(B.s42, { s: 1 - 0.12 * bump(t - PICK, 0.22) + 0.06 * bump(t - PICK - 0.2, 0.3) });
+  const addY = sizeY + 64 + 22;
+  B.add.style.top = addY.toFixed(1) + 'px';
+  const ka = spr(t - ADDON, 2.8, 0.6), live = E.o3(P(t, ADDON, 0.2));
+  B.add.style.background = mixHex('#D9D5CB', '#D97757', live);
+  B.add.style.boxShadow = live > 0.5 ? `0 0 0 ${(8 * bump(t - ADDON - 0.1, 0.6)).toFixed(1)}px rgba(217,119,87,.25),0 10px 22px rgba(217,119,87,.32)` : 'none';
+  tf(B.add, { y: (1 - ka) * 24, s: (1 + 0.035 * Math.sin(t * 9) * P(t, ADDON + 0.3, 0.2)) * (1 - 0.1 * bump(t - ADD, 0.22)), o: P(t, SIZE + 0.15, 0.08) });
+  const cardH = t < SIZE ? 300 + (t < PERM ? 0 : permH) + 24 : addY + 76 + 24;
+  B.wc.style.height = Math.max(300, cardH).toFixed(1) + 'px';
+  // kursor (label di atas saat mengetik, di bawah saat menekan tombol kartu)
+  const pAllow = cardPt(24 + 198 + 86, 300 + 112 + 52), pPick = cardPt(24 + 276 + 58, 300 + 60 + 20 + 52), pAdd = cardPt(24 + 196, 300 + 60 + 20 + 64 + 22 + 62);
+  const KB = [[5.9, 820, 1060], [TAPC - 0.45, 420, 1066], [TAPC + 0.25, 420, 1066], [9.2, 640, 960], [SEND - 0.55, 640, 960], [SEND - 0.05, SX + 456 - 14 - 31 + 6, SY + SH - 18 - 12 - 31 + 8],
+    [SEND + 0.45, 640, 700], [ALLOW - 0.5, 660, 660], [ALLOW - 0.04, pAllow.x, pAllow.y], [ALLOW + 0.35, pAllow.x + 30, pAllow.y + 40], [PICK - 0.04, pPick.x, pPick.y], [PICK + 0.3, pPick.x - 40, pPick.y + 40],
+    [ADD - 0.04, pAdd.x, pAdd.y]];
+  B.curL.style.top = t < SEND + 0.3 ? '-58px' : '66px';
+  B.curL.style.opacity = (1 - P(t, PICK + 0.3, 0.2)).toFixed(3);
+  updCursor(B.cur, KB, [TAPC, SEND, ALLOW, PICK, ADD], t, P(t, 5.9, 0.12) * (1 - P(t, ADD + 0.25, 0.1)));
+  // kamera: 3 bingkai. F0 HP utuh → F1 dorong ke kolom ketik → F2 kartu widget → dorong ke tombol (iris)
+  // tiap bingkai = titik y kamera yang ditaruh di y layar tertentu, dengan skala s
+  const zt = E.io3(P(t, TAPC - 0.25, 0.9)), zc = E.io3(P(t, SEND + 0.05, 0.55));
+  const s0 = lerp(1.04, 0.95, E.o4(P(t, 5.3, 0.8))) * (1 + 0.02 * E.io2(P(t, 6, 3)));
+  const s1 = 1.45 + 0.03 * E.io2(P(t, TAPC, 8)), s2 = 1.4 + 0.025 * E.io2(P(t, RESP, 3.5));
+  const F0 = { s: s0, a: 630 - 630 * s0, dx: 0 };
+  const F1 = { s: s1, a: 1100 - (SY + SH - 18) * s1, dx: -40 };
+  const F2 = { s: s2, a: 175 - (SY + 84 + 22) * s2, dx: 0 };
+  const mixF = (p, q, k) => ({ s: lerp(p.s, q.s, k), a: lerp(p.a, q.a, k), dx: lerp(p.dx, q.dx, k) });
+  let F = mixF(mixF(F0, F1, zt), F2, zc);
+  const zi = 1 + 0.6 * E.i3(P(t, IRIS.t - 0.08, 0.42));
+  if (zi > 1) { const Y = F.a + pAdd.y * F.s; F = { s: F.s * zi, a: Y - pAdd.y * F.s * zi, dx: F.dx }; }
+  B.topTxt.style.opacity = (1 - P(t, TAPC, 0.3)).toFixed(3);
+  sB.cam.style.transform = `translate(${(460 + F.dx).toFixed(2)}px,${F.a.toFixed(2)}px) rotate(${lerp(0.4, -0.4, E.io2(P(t, 5.3, 14))).toFixed(3)}deg) scale(${F.s.toFixed(4)}) translate(-460px,0px)`;
+}
+const stripX = t => lerp(1080, -760, E.io3(P(t, 5.25, 0.5)));
+
+// =====================================================================
+// ADEGAN D (19,8–24,4): home screen — widget meluncur dari luar frame, menempel (magnet), lalu ganti warna lewat chat
+// =====================================================================
+const sD = mkScene('sD', 'dark', true);
+const D = {};
+D.glow = H(sD.cam, '<div class="blob" style="left:20px;top:0px;width:880px;height:880px;background:radial-gradient(circle,rgba(217,119,87,.42),rgba(217,119,87,.08) 45%,rgba(217,119,87,0) 66%)"></div>');
+D.sh = H(sD.cam, `<div class="blob" style="left:${PH.x - 30}px;top:${PH.y + PH.h - 40}px;width:${PH.w + 60}px;height:90px;background:radial-gradient(ellipse,rgba(0,0,0,.55),rgba(0,0,0,0) 68%)"></div>`);
+D.ph = mkPhone(sD.cam, PH, homeHTML(true));
+D.slot = Q(D.ph.scr, '.slot');
+D.wg = mkWidget(D.ph.scr, 20, 92);
+D.updW = H(D.ph.root, `<div class="abs" style="left:${PH.in + 386}px;top:${PH.in + 62}px;width:60px;height:60px;transform:translateZ(3px)"></div>`);
+D.upd = H(D.updW, `<div class="abs" style="left:0;top:0;width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 5px #fff,0 8px 18px rgba(0,0,0,.3);opacity:0">${CHECK(60)}</div>`);
+D.fly = mkWidget(sD.cam, PH.x + PH.in + 20, PH.y + PH.in + 92);
+D.ring = H(sD.cam, `<div class="abs" style="left:${PH.x + PH.in + 4}px;top:${PH.y + PH.in + 76}px;width:424px;height:232px;border-radius:44px;border:8px solid #F0936F;opacity:0"></div>`);
+D.dim = H(sD.ov, '<div class="abs" style="left:0;top:640px;width:1080px;height:1280px;background:linear-gradient(to bottom,rgba(20,20,19,0) 0,rgba(20,20,19,.82) 200px,#141413 480px);opacity:0"></div>');
+D.ub = H(sD.ov, `<div class="bub" style="right:170px;top:812px;height:100px;font-size:40px;border-radius:50px 50px 12px 50px;background:#EFECE3;color:var(--ink);opacity:0">Ganti jadi hijau, ya</div>`);
+D.cb = H(sD.ov, `<div class="bub" style="left:100px;top:946px;height:100px;font-size:40px;border-radius:50px 50px 50px 12px;background:#fff;color:var(--ink);padding-left:18px;opacity:0">${SPARK(52)}<span>Siap, sudah hijau!</span></div>`);
+const SNAP = IRIS.t + 0.62;                         // widget menempel
+const ZIN = SNAP + 0.12;                            // kamera mendorong ke widget
+const ASK = ws(43) - 0.05;                          // "ganti warna" → pesanmu
+const REPLY = ws(47) - 0.02;                        // "minta lagi" → jawaban Claude
+const RECOL = REPLY + 0.1;                          // widget berubah hijau bersamaan
+const WHIP = ws(52) - 0.68;                        // whip-pan sebelum "Widget ini"
+const WGC = { x: PH.x + PH.in + 20 + 196, y: PH.y + PH.in + 92 + 100 };   // pusat widget (kamera)
+
+function uD(t) {
+  driftBg(sD, t);
+  const R = 2400 * E.io3(P(t, IRIS.t, 0.5));
+  sD.root.style.clipPath = t < IRIS.t + 0.5 ? `circle(${R.toFixed(1)}px at ${IRIS.x}px ${IRIS.y}px)` : 'none';
+  // HP: masuk agak miring, lurus saat widget menempel, lalu bergoyang pelan
+  const lv = E.io3(P(t, IRIS.t, SNAP - IRIS.t));
+  const sw = P(t, SNAP + 0.2, 0.6);
+  phoneLook(D.ph, t, lerp(10, 0, lv) + 2.2 * sw * Math.sin((t - SNAP) * 1.6), lerp(-20, 0, lv) + 3.5 * sw * Math.sin((t - SNAP) * 1.1), lerp(0.92, 1, lv));
+  // magnet: slot berdenyut, widget dari luar frame dipercepat masuk, lalu menempel (squash + cincin)
+  const kf = P(t, IRIS.t + 0.08, SNAP - IRIS.t - 0.08), e = E.i3(kf);
+  const flying = t < SNAP;
+  D.fly.el.style.display = flying ? 'block' : 'none';
+  if (flying) tf(D.fly.el, { x: lerp(820, 0, e) + 40 * Math.sin(Math.PI * kf), y: lerp(-520, 0, e), r: lerp(32, 0, e), s: lerp(1.35, 1, e), o: P(t, IRIS.t + 0.08, 0.05), b: 10 * (1 - e) * (kf > 0.05 ? 1 : 0) });
+  const sq = bump(t - SNAP, 0.22);
+  tf(D.wg.el, { sx: 1 + 0.06 * sq, sy: 1 - 0.08 * sq, s: 1, o: t >= SNAP ? 1 : 0 });
+  D.slot.style.opacity = (t < SNAP ? 0.55 + 0.45 * Math.sin(t * 16) * P(t, IRIS.t + 0.2, 0.2) : 0).toFixed(3);
+  const kr = P(t, SNAP, 0.5);
+  tf(D.ring, { s: 1 + 0.25 * E.o3(kr), o: kr > 0 && kr < 1 ? 0.9 * (1 - kr) : 0 });
+  // ganti warna lewat chat
+  const kU = spr(t - ASK, 2.8, 0.55), kC = spr(t - REPLY, 2.8, 0.55);
+  D.ub.style.transformOrigin = '100% 100%'; D.cb.style.transformOrigin = '0 100%';
+  tf(D.ub, { s: 0.5 + 0.5 * kU, y: (1 - kU) * 30, o: P(t, ASK, 0.06) });
+  D.dim.style.opacity = (E.o2(P(t, ASK - 0.15, 0.4))).toFixed(3);
+  tf(D.cb, { s: 0.5 + 0.5 * kC, y: (1 - kC) * 30, o: P(t, REPLY, 0.06) });
+  const g = E.io2(P(t, RECOL, 0.4));
+  setWidget(D.wg, g);
+  D.wg.el.style.backgroundImage = g > 0 && g < 1 ? `linear-gradient(100deg,rgba(255,255,255,0) ${(g * 100 - 20).toFixed(1)}%,rgba(255,255,255,.35) ${(g * 100).toFixed(1)}%,rgba(255,255,255,0) ${(g * 100 + 20).toFixed(1)}%)` : 'none';
+  const ku = spr(t - RECOL - 0.36, 3.2, 0.45);
+  tf(D.upd, { s: ku, r: -40 * (1 - ku), o: P(t, RECOL + 0.36, 0.05) });
+  sD.blobs[1].style.opacity = (0.8 * E.o2(P(t, RECOL, 0.6))).toFixed(3);
+  D.glow.style.opacity = (1 - 0.5 * g).toFixed(3);
+  // kamera: dari HP utuh, dorong masuk ke widget (close-up); guncang kecil saat menempel; whip-pan keluar
+  const z = E.io3(P(t, ZIN, 0.95));
+  const shk = bump(t - SNAP, 0.3);
+  const wp = E.i3(P(t, WHIP, 0.28));
+  cam(sD.cam, { fx: WGC.x, fy: lerp(560, WGC.y, z), s: lerp(1, 1.78, z) * (1 + 0.02 * E.io2(P(t, ZIN + 1, 3))), dx: 460 - WGC.x + nz(t * 3, 1) * 12 * shk - 1150 * wp, dy: lerp(0, 560 - WGC.y, z) + nz(t * 3 + 4, 2) * 9 * shk,
+    r: lerp(0.8, -0.6, E.io2(P(t, IRIS.t, 4))) });
+  sD.ov.style.transform = `translateX(${(-1150 * wp).toFixed(1)}px)`;
+  const hb = 60 * Math.sin(Math.PI * P(t, WHIP, 0.3));
+  HBD.setAttribute('stdDeviation', `${hb.toFixed(1)} 0`); sD.root.style.filter = hb > 0.5 ? 'url(#hbD)' : 'none';
+}
+const HB = H(stage, '<svg width="0" height="0" style="position:absolute"><filter id="hbD" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation="0 0"/></filter><filter id="hbE" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation="0 0"/></filter></svg>');
+const HBD = Q(HB, '#hbD feGaussianBlur'), HBE = Q(HB, '#hbE feGaussianBlur');
+
+// =====================================================================
+// ADEGAN E (24,0–33,2): fitur Pro (beta) → panduan Claude Pro → link di bio
+// =====================================================================
+const sE = mkScene('sE', 'dark');
+const X = {};
+X.top = H(sE.cam, '<div class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>');
+X.wg = mkWidget(X.top, 264, 262);
+setWidget(X.wg, 1);
+X.beta = H(X.top, '<div class="abs pill x8" style="left:624px;top:164px;height:66px;padding:0 26px 3px;background:#fff;color:#B9583A;font-size:40px;box-shadow:0 8px 20px rgba(0,0,0,.3)">Beta</div>');
+X.stamp = H(X.top, '<div class="abs nun nw" style="left:292px;top:748px;height:100px;padding:0 38px 5px;border-radius:26px;background:var(--acc);color:#fff;font-size:64px;display:flex;align-items:center;box-shadow:0 12px 28px rgba(217,119,87,.45)">Fitur Pro</div>');
+const PLANS = [['Free', 196], ['Pro', 150], ['Max', 164], ['Ultra', 192]];
+const PLX = (() => { const gap = 20, tot = PLANS.reduce((a, [, w]) => a + w, 0) + gap * 3; let x = 460 - tot / 2; return PLANS.map(([, w]) => { const v = x; x += w + gap; return v; }); })();
+X.plans = H(sE.cam, '<div class="abs" style="left:0;top:590px;width:1080px;height:100px"></div>');
+X.pl = PLANS.map(([n, w], i) => H(X.plans, `<div class="plan" style="left:${PLX[i]}px;width:${w}px;height:96px;border-radius:48px;font-size:44px;color:${i ? '#FAF9F5' : '#8A877E'};background:${i ? 'rgba(250,249,245,.08)' : 'rgba(250,249,245,.04)'}">${i ? '' : ICON('lock', 38, '#8A877E', 2.4)}<span>${n}</span></div>`));
+X.cross = H(X.plans, `<div class="abs" style="left:${PLX[0] + 14}px;top:46px;width:${PLANS[0][1] - 28}px;height:6px;border-radius:3px;background:#8A877E;transform-origin:0 50%"></div>`);
+// panduan
+const GX = 200, GY = 300;
+X.guide = H(sE.cam, `<div class="card" style="left:${GX}px;top:${GY}px;width:520px;height:600px;border-radius:30px">
+  <div class="abs ctr x8" style="left:34px;top:34px;height:54px;padding:0 20px 3px;border-radius:14px;background:#E5534B;color:#fff;font-size:36px">PDF</div>
+  <div class="abs row" style="right:34px;top:30px">${SPARK(60)}</div>
+  <div class="abs nun" style="left:34px;top:112px;font-size:70px;line-height:1.02">Panduan<br>Claude Pro</div>
+  <div class="abs x8 nw t38" style="left:34px;top:266px;color:var(--mut)">dari nol, tanpa bingung</div>
+  ${[290, 220, 310, 250].map((w, j) => `<div class="grow" style="left:34px;top:${346 + j * 62}px;height:50px">${CHECK(46)}<div class="pb" style="width:${w}px;height:16px;border-radius:8px"></div></div>`).join('')}</div>`);
+X.grows = QA(X.guide, '.grow'); X.gpbs = QA(X.guide, '.pb');
+X.q = [[136, 560], [800, 420], [804, 800]].map(([x, y], j) => H(sE.cam, `<div class="abs ctr nun" style="left:${x - 44}px;top:${y - 44}px;width:88px;height:88px;border-radius:50%;background:#F0936F;color:#fff;font-size:52px;box-shadow:0 10px 24px rgba(0,0,0,.35)"><span class="qm">?</span><span class="qc" style="position:absolute;opacity:0">${CHECK(88, '#2E9E5B')}</span></div>`));
+X.btn = H(sE.cam, `<div class="btnA" style="left:215px;top:928px;width:490px;height:110px;border-radius:55px;gap:16px;overflow:hidden;font-family:Nunito,Inter,sans-serif;font-weight:900;font-size:54px">${ICON('link', 50, '#fff', 2.6)}<span>Link di bio</span><div class="shine" style="height:160px"></div></div>`);
+X.bsh = Q(X.btn, '.shine');
+X.stars = Array.from({ length: 7 }, (_, j) => H(sE.cam, `<div class="abs" style="left:0;top:0;opacity:0">${SPARK(30 + 18 * hash(j + 1), j % 2 ? '#FAF9F5' : '#F0936F')}</div>`));
+X.cur = makeCursor(sE.cam, true);
+const BETA = ws(52) + 0.04;                          // "Widget ini"
+const PRO = ws(59) - 0.02, MAXT = ws(60) + 0.02, ULT = ws(61) + 0.08;   // "Pro ke atas"
+const SWAP = ws(62) - 0.12;                          // "Kalau …" → panduan
+const QT = ws(68) - 0.06, QOK = ws(69) + 0.16;       // "tanpa bingung"
+const GB = ws(71);                                   // "panduannya"
+const BTNT = ws(73) - 0.12;                          // "link"
+const CE = [we(74) + 0.3], KE = [[CE[0] - 0.68, 860, 1090], [CE[0] - 0.04, 560, 975], [CE[0] + 0.8, 640, 955]];
+const ST = [[170, 290], [760, 280], [800, 620], [130, 760], [240, 1060], [700, 1070], [470, 230]];
+
+function uE(t) {
+  driftBg(sE, t);
+  const enter = E.o3(P(t, WHIP + 0.05, 0.32));
+  sE.root.style.clipPath = t < WHIP + 0.4 ? `inset(0 0 0 ${(1080 * (1 - enter)).toFixed(1)}px)` : 'none';
+  const hb = 50 * Math.sin(Math.PI * P(t, WHIP + 0.03, 0.34));
+  HBE.setAttribute('stdDeviation', `${hb.toFixed(1)} 0`); sE.cam.style.filter = hb > 0.5 ? 'url(#hbE)' : 'none';
+  // widget (sudah hijau) + Beta + paket
+  const kw = spr(t - WHIP - 0.1, 2.4, 0.6);
+  const out = E.io3(P(t, SWAP, 0.45));
+  tf(X.top, { y: -620 * out, o: 1 - P(t, SWAP + 0.1, 0.3) });
+  tf(X.wg.el, { s: (0.85 + 0.15 * kw) * 1.35, r: 3 * Math.sin(t * 1.4) * kw, o: P(t, WHIP + 0.1, 0.1) });
+  const kb = spr(t - BETA, 3, 0.45);
+  tf(X.beta, { s: kb, r: 8 * kb, o: P(t, BETA, 0.05) });
+  const kst = E.o4(P(t, PRO, 0.18));
+  tf(X.stamp, { s: lerp(2.3, 1, kst) * (1 + 0.07 * bump(t - PRO - 0.18, 0.25)), r: -7 * kst, o: P(t, PRO, 0.05), b: 14 * (1 - kst) });
+  tf(X.plans, { y: lerp(0, -420, out), s: 1 });
+  const LT = [null, PRO, MAXT, ULT];
+  X.pl.forEach((el, i) => {
+    const a = WHIP + 0.25 + i * 0.07, k = spr(t - a, 3, 0.5);
+    if (i === 0) { tf(el, { s: k, y: (1 - k) * 30, o: P(t, a, 0.05) * (1 - 0.35 * P(t, PRO, 0.2)) }); return; }
+    const lit = E.o3(P(t, LT[i], 0.15));
+    el.style.background = mixHex('#2A2926', '#D97757', lit); el.style.borderColor = lit > 0.5 ? '#D97757' : 'rgba(250,249,245,.18)';
+    el.style.boxShadow = `0 0 0 ${(8 * lit).toFixed(1)}px rgba(217,119,87,${(0.2 * lit).toFixed(3)}),0 10px 26px rgba(217,119,87,${(0.45 * lit).toFixed(3)})`;
+    tf(el, { s: k * (1 + 0.14 * bump(t - LT[i], 0.3)), y: (1 - k) * 30, o: P(t, a, 0.05) });
+  });
+  tf(X.cross, { sx: E.o3(P(t, PRO + 0.1, 0.25)), sy: 1 });
+  // panduan
+  const kg = spr(t - SWAP - 0.2, 2.2, 0.55);
+  tf(X.guide, { y: (1 - kg) * 520, r: (1 - kg) * -8 + 1 * Math.sin((t - 28) * 1.1) * kg, s: (0.9 + 0.1 * kg) * (1 + 0.035 * bump(t - GB, 0.35)), o: P(t, SWAP + 0.2, 0.1) });
+  X.grows.forEach((el, j) => { const a = SWAP + 0.55 + j * 0.14, k = spr(t - a, 3, 0.5); tf(el, { s: 0.6 + 0.4 * k, o: P(t, a, 0.05) }); tf(X.gpbs[j], { sx: E.o3(P(t, a + 0.05, 0.3)), sy: 1 }); });
+  X.q.forEach((el, j) => {
+    const a = QT + j * 0.08, k = spr(t - a, 3, 0.45), d = P(t, QOK + j * 0.06, 0.12), go = P(t, QOK + 0.5 + j * 0.05, 0.25);
+    tf(el, { s: k * (1 + 0.15 * bump(t - QOK - j * 0.06, 0.3)) * (1 - 0.6 * go), r: 12 * Math.sin(t * 6 + j) * (1 - d), y: -40 * go, o: P(t, a, 0.05) * (1 - go) });
+    el.style.background = d > 0.5 ? '#2E9E5B' : '#F0936F';
+    el.children[0].style.opacity = (1 - d).toFixed(3); el.children[1].style.opacity = d.toFixed(3);
+  });
+  const kbt = spr(t - BTNT, 2.4, 0.5);
+  tf(X.btn, { s: (0.5 + 0.5 * kbt) * (1 - 0.08 * bump(t - CE[0] + 0.02, 0.22)), o: P(t, BTNT, 0.06) });
+  X.bsh.style.transform = `translateX(${lerp(-200, 640, E.io2(P(t, CE[0] + 0.15, 0.5)))}px) skewX(-20deg)`;
+  X.stars.forEach((el, j) => { const a = CE[0] + 0.04 + j * 0.04, d = t - a;
+    tf(el, { x: ST[j][0], y: ST[j][1] - 40 * E.o2(P(d, 0, 0.9)), s: spr(d, 3, 0.45) * (1 - P(d, 0.7, 0.3)), r: 120 * d, o: P(d, 0, 0.05) * (1 - P(d, 0.75, 0.25)) }); });
+  updCursor(X.cur, KE, CE, t, P(t, KE[0][0], 0.1));
+  sE.blobs[1].style.opacity = (0.75 * E.o2(P(t, CE[0], 0.5)) + 0.35 * E.o2(P(t, WHIP, 0.5)) * (1 - P(t, SWAP, 0.5))).toFixed(3);
+  cam(sE.cam, { fx: 460, fy: 620, s: 1 + 0.04 * E.io2(P(t, WHIP, 9)), dx: 1080 * (1 - enter), r: lerp(-0.5, 0.5, E.io2(P(t, WHIP, 9))) });
+}
+
+// =====================================================================
+// LAPISAN ATAS: pita sapu, caption
+// =====================================================================
+const strip = H(stage, '<div id="strip" style="background:linear-gradient(90deg,#C9643F 0 50%,#D97757 50% 100%)"></div>');
+function uFx(t) {
+  const on = t >= 5.25 && t <= 5.75;
+  strip.style.display = on ? 'block' : 'none';
+  if (on) strip.style.transform = `translateX(${stripX(t).toFixed(1)}px)`;
+}
+
+const capL = H(stage, '<div id="cap"></div>');
+// [teks] = kata kunci warna aksen · {teks} = kata kunci dalam pil · ~ = spasi yang tidak boleh dipisah
+// angka ke-4 = 1 → caption terang untuk adegan gelap
+const CAPS = [
+  [ws(0) - 0.08, ws(5) - 0.08, '[Widget] di layar HP-ku ini', 1],
+  [ws(5) - 0.08, ws(8) - 0.08, '{nggak} aku download.', 1],
+  [ws(8) - 0.08, 5.36, 'Aku minta [Claude] bikinin.', 1],
+  [ws(12) - 0.08, ws(17) - 0.08, 'Caranya, di aplikasi [Claude], ketik:'],
+  [ws(17) - 0.08, ws(21) - 0.08, '“Bikinin [widget] home screen'],
+  [ws(21) - 0.08, ws(26) - 0.08, '[hitung~mundur] ke tanggal gajian'],
+  [ws(26) - 0.08, ws(28) - 0.08, 'tanggal {25},'],
+  [ws(28) - 0.08, ws(32) - 0.08, '[warna~gelap], [angka~besar].”'],
+  [ws(32) - 0.08, ws(35) - 0.08, 'Terus ketuk {Allow},'],
+  [ws(35) - 0.08, ws(37) - 0.08, 'pilih [ukuran],'],
+  [ws(37) - 0.08, IRIS.t + 0.22, 'lalu {Add~to} {home~screen}.'],
+  [ws(42) - 0.1, ws(45) - 0.08, 'Mau ganti [warna]?', 1],
+  [ws(45) - 0.08, ws(52) - 0.08, 'Tinggal minta lagi di {chat~yang~sama}.', 1],
+  [ws(52) - 0.08, ws(57) - 0.08, '[Widget] ini cuma bisa dibuat', 1],
+  [ws(57) - 0.08, ws(62) - 0.08, 'di paket {Pro} ke atas.', 1],
+  [ws(62) - 0.08, ws(68) - 0.08, 'Kalau mau mulai pakai [Claude~Pro]', 1],
+  [ws(68) - 0.08, ws(70) - 0.08, '{tanpa~bingung},', 1],
+  [ws(70) - 0.08, DUR + 0.5, 'ambil panduannya di {link~bio}.', 1],
+];
+const PAGES = CAPS.map(([t0, t1, txt, dark]) => {
+  const el = H(capL, `<div class="cpage${dark ? ' dk' : ''}"></div>`);
+  const words = txt.split(' ').map(tok => {
+    const html = tok.replace(/\[([^\]]+)\]/g, '<span class="k">$1</span>').replace(/\{([^}]+)\}/g, '<span class="pl">$1</span>').replace(/~/g, '&nbsp;');
+    const w = H(el, `<span class="w"><span class="wi">${html}</span></span>`);
+    return { el: w.firstChild, pill: tok.includes('{') };
+  });
+  return { el, t0, t1, words, last: t1 >= DUR };
+});
+function layoutCaps() {
+  for (const pg of PAGES) {
+    pg.el.style.display = 'flex';
+    let fs = 82;
+    const lines = () => new Set([...pg.el.children].map(c => Math.round(c.offsetTop))).size;
+    pg.el.style.fontSize = fs + 'px';
+    while ((lines() > 2 || pg.el.scrollWidth > 862) && fs > 64) { fs -= 2; pg.el.style.fontSize = fs + 'px'; }
+    pg.fs = fs; pg.lines = lines();
+    pg.el.style.display = 'none';
+  }
+}
+function uCaps(t) {
+  for (const pg of PAGES) {
+    const on = t >= pg.t0 && t < pg.t1;
+    pg.el.style.display = on ? 'flex' : 'none';
+    if (!on) continue;
+    const n = pg.words.length, st = clamp((pg.t1 - pg.t0) * 0.42 / n, 0.08, 0.17);
+    const ex = pg.last ? 0 : E.i3(P(t, pg.t1 - 0.13, 0.13));
+    pg.words.forEach((w, i) => {
+      const d = t - (pg.t0 + 0.03 + i * st), k = spr(d, 3.4, 0.5);
+      tf(w.el, { y: (1 - k) * 44 - 22 * ex, s: (0.7 + 0.3 * k) * (w.pill ? 1 + 0.08 * bump(d - 0.05, 0.3) : 1), r: w.pill ? -2 * k : 0,
+        o: E.o2(P(d, 0, 0.1)) * (1 - ex), b: 9 * (1 - E.o3(P(d, 0, 0.2))) + 7 * ex });
+    });
+  }
+}
+
+// ---------- panduan safe-zone (?guides=1) ----------
+const guides = H(stage, `<div id="guides">
+  <div class="abs" style="left:0;top:140px;width:920px;height:980px;outline:4px dashed #19A15F;outline-offset:-4px"></div>
+  <div class="abs" style="left:0;top:1150px;width:920px;height:350px;outline:4px dashed #2E6BF0;outline-offset:-4px"></div>
+  <div class="abs" style="left:920px;top:0;width:160px;height:1920px;background:rgba(229,62,62,.22)"></div>
+  <div class="abs" style="left:0;top:1500px;width:920px;height:420px;background:rgba(229,62,62,.22)"></div></div>`);
+if (GUIDES) guides.style.display = 'block';
+
+// ---------- render(t) ----------
+const SCN = [[sA, 0, 5.75, uA], [sB, 5.25, IRIS.t + 0.5, uB], [sD, IRIS.t, WHIP + 0.4, uD], [sE, WHIP, 99, uE]];
+window.render = function (t) {
+  t = clamp(+t || 0, 0, DUR);
+  for (const [sc, a, b, u] of SCN) { const on = t >= a && t < b; sc.root.style.display = on ? 'block' : 'none'; if (on) u(t); }
+  uFx(t); uCaps(t);
+  window.__t = t;
+};
+window.__dur = DUR;
+window.__vo = { file: 'vo/vo.wav', at: VO_AT };
+
+// ---------- cue SFX (dibaca sfx.mjs) ----------
+// Waktu diambil dari konstanta animasi yang sama, jadi bunyi ikut bergeser kalau timing diubah.
+// { t: detik, s: file di sfx/, g: dB, r: laju putar (>1 = nada naik), p: pan -1..1, pk: true = puncak bunyi jatuh tepat di t }
+window.__cues = function () {
+  const L = [], c = (t, s, g = 0, o = {}) => L.push({ t: +t.toFixed(3), s, g, r: 1, p: 0, pk: false, ...o });
+  const TAPS = ['tap1', 'tap2', 'tap3', 'tap4', 'tap5'];
+  const tap = (t, i, g, r = 1) => c(t, TAPS[Math.floor(i) % 5], g, { r: +(r * (0.94 + 0.12 * hash(i + 11))).toFixed(3), p: +((hash(i + 7) - 0.5) * 0.3).toFixed(2) });
+  // A · hook
+  c(0, 'blip', -6);
+  c(TAP0, 'click1', -4); c(TAP0 + 0.02, 'pop_bubble', -10, { r: 1.1 });
+  c(STAMP - 0.1, 'whoosh_b', -8, { pk: true });
+  c(STAMP, 'impact_a', -2); c(STAMP + 0.21, 'click2', -6, { r: 0.85 });
+  c(MADE - 0.3, 'whoosh_d', -11, { pk: true }); c(MADE + 0.08, 'pop_bubble', -5, { r: 1.05 }); c(MADE + 0.1, 'sparkle', -9);
+  c(5.37, 'whoosh_c', -4, { pk: true, p: -0.2 });
+  // B · ketik prompt
+  c(5.42, 'pop_plus', -12, { r: 0.9 });
+  c(TAPC, 'click1', -4);
+  B.chars.forEach((o, i) => { if (i % 2 === 0 && o.el.textContent.trim()) tap(o.t, 60 + i, -10); });
+  B.kws.forEach((k, i) => c(k.last.t + 0.04, 'pop_plus', -12, { r: 1 + i * 0.07 }));
+  c(SEND, 'click1', -3); c(SEND + 0.06, 'whoosh_d', -12, { pk: true, r: 1.2 });
+  c(RESP, 'pop_bubble', -7); c(RESP + 0.14, 'pop_plus', -9); c(RESP + 0.16, 'sparkle', -13);
+  c(PERM, 'pop_bubble', -8, { r: 1.08 });
+  c(ALLOW, 'click3', -4); c(ALLOW + 0.3, 'ding_ok', -10, { r: 1.15 });
+  c(SIZE, 'pop_plus', -10); c(PICK, 'click2', -5, { r: 1.1 });
+  c(ADDON, 'pop_plus', -9, { r: 1.12 }); c(ADD, 'click1', -2);
+  c(IRIS.t + 0.18, 'whoosh_b', -5, { pk: true });
+  // D · widget menempel, ganti warna
+  c(SNAP - 0.12, 'whoosh_a', -5, { pk: true, p: 0.3 });
+  c(SNAP, 'click3', -1, { r: 0.8 }); c(SNAP + 0.005, 'impact_a', -8, { r: 1.25 }); c(SNAP + 0.02, 'click2', -6, { r: 0.7 });
+  c(ZIN + 0.2, 'whoosh_e', -14, { pk: true });
+  c(ASK, 'pop_bubble', -6); c(REPLY, 'pop_bubble', -6, { r: 1.1 });
+  c(RECOL, 'sparkle', -9); c(RECOL + 0.36, 'ding_ok', -5); c(RECOL + 0.38, 'pop_plus', -10);
+  c(WHIP + 0.15, 'whoosh_a', -3, { pk: true });
+  // E · ajakan
+  X.pl.forEach((_, i) => tap(WHIP + 0.25 + i * 0.07, 300 + i, -10, 1 + i * 0.05));
+  c(BETA, 'pop_plus', -9);
+  c(PRO, 'impact_a', -4); c(PRO + 0.01, 'chime_chip', -8);
+  c(MAXT, 'pop_plus', -10, { r: 1.08 }); c(ULT, 'pop_plus', -10, { r: 1.16 });
+  c(SWAP + 0.1, 'whoosh_d', -9, { pk: true }); c(SWAP + 0.25, 'pop_bubble', -9, { r: 0.9 });
+  X.grows.forEach((_, j) => c(SWAP + 0.55 + j * 0.14, 'pop_plus', -12, { r: 1 + j * 0.06 }));
+  X.q.forEach((_, j) => c(QT + j * 0.08, 'pop_bubble', -9, { r: 1.15 + j * 0.06 }));
+  c(QOK, 'ding_ok', -8, { r: 1.1 });
+  c(BTNT, 'pop_plus', -7); c(CE[0], 'click1', -2); c(CE[0] + 0.05, 'sparkle', -8); c(CE[0] + 0.1, 'chime_chip', -10, { r: 1.12 });
+  return L.filter(q => q.t < DUR).sort((a, b) => a.t - b.t);
+};
+
+// ---------- audit safe-zone (dipakai check.mjs) ----------
+window.__audit = function () {
+  const bad = [], seen = [];
+  const vis = el => { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
+  const tw = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    if (!n.textContent.trim()) continue;
+    const el = n.parentElement; if (el.closest('svg') || el.closest('#guides')) continue;
+    const o = vis(el); if (o < 0.5) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    const rc = [...rg.getClientRects()].filter(r => r.width > 1);
+    if (!rc.length) continue;
+    const r = { l: Math.min(...rc.map(q => q.left)), t: Math.min(...rc.map(q => q.top)), r: Math.max(...rc.map(q => q.right)), b: Math.max(...rc.map(q => q.bottom)) };
+    if (el.closest('.mfade') && r.t > 1132) continue;
+    const txt = n.textContent.trim(), fs = parseFloat(getComputedStyle(el).fontSize), cap = !!el.closest('#cap');
+    seen.push({ txt, fs, cap, r });
+    const why = [];
+    if (r.r > 921 || r.l < -1) why.push('keluar kiri/kanan safe-zone');
+    if (r.b > 1501 || r.t < -1) why.push('masuk area bawah TikTok');
+    if (cap && (r.t < 1149 || r.b > 1501 || r.l < 59)) why.push('caption di luar y 1150–1500');
+    if (!cap && (r.t < 139 || r.b > 1121)) why.push('visual di luar y 140–1120');
+    if (cap && fs < 64) why.push('caption < 64px');
+    if (!cap && fs < 32) why.push('teks UI < 32px');
+    for (let e = el.parentElement; e && e !== stage; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.overflow === 'hidden' && !e.classList.contains('scene')) { const b = e.getBoundingClientRect();
+        if (r.l < b.left - 1 || r.r > b.right + 1 || r.t < b.top - 1 || r.b > b.bottom + 1) why.push('terpotong oleh kotak induk'); break; }
+    }
+    if (why.length) bad.push({ txt, why: why.join(', '), r: Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v)])) });
+  }
+  const pages = PAGES.filter(p => p.el.style.display !== 'none').map(p => ({ lines: p.lines, fs: p.fs }));
+  pages.forEach(p => { if (p.lines > 2) bad.push({ txt: 'caption', why: `caption ${p.lines} baris` }); });
+  return { t: window.__t, bad, pages, count: seen.length };
+};
+
+// ---------- siap & putar ----------
+const wrap = document.getElementById('wrap');
+function fit() { const k = Math.min(innerWidth / W, innerHeight / HGT); wrap.style.transform = `translate(${(innerWidth - W * k) / 2}px,${(innerHeight - HGT * k) / 2}px) scale(${k})`; }
+window.__ready = (async () => {
+  await Promise.all(['700 40px Inter', '800 40px Inter', '900 40px Nunito'].map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  layoutCaps();
+  sB.root.style.display = 'block'; layoutB(); sB.root.style.display = 'none';
+  window.render(0);
+  return true;
+})();
+if (!RENDER) {
+  fit(); addEventListener('resize', fit);
+  window.__ready.then(() => {
+    if (QS.has('t')) { window.render(parseFloat(QS.get('t'))); return; }
+    let t0 = performance.now(), paused = false, at = 0;
+    addEventListener('keydown', e => { if (e.code === 'Space') { paused = !paused; if (!paused) t0 = performance.now() - at * 1000; } });
+    const loop = now => { if (!paused) { at = ((now - t0) / 1000) % DUR; window.render(at); } requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+}
+})();
+</script>
+</body>
+</html>
