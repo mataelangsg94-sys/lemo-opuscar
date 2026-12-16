@@ -7,6 +7,10 @@ Permintaan (verbatim):
 
 > Limit eleven labs ku sudah habis jadi pakai voice over lain yang mirip
 
+Lalu (dengan file `lv_0_20261217073858.mp4` berisi voice over):
+
+> Render ulang voice over nya ganti dengan yang ini
+
 Lampiran: PDF rencana konten TikTok 7 hari dan video referensi yang sama dengan video pertama (md5 sama).
 
 ## Hari 6 dari PDF (yang dipakai)
@@ -26,5 +30,5 @@ Lampiran: PDF rencana konten TikTok 7 hari dan video referensi yang sama dengan 
 - Referensi gaya: `../video-claude-projects/REFERENSI.md`. SFX dari video referensi (`sfx/`, `sfx.mjs`), `mix.mjs` dari video 3.
 
 ## Yang baru di video ini
-- Voice over pengganti ElevenLabs (kredit habis): Qwen3-TTS 0.6B fine-tune Indonesia, offline, lisensi Apache-2.0, suara pria. Detail di NASKAH.md.
+- Voice over dari pengguna (menggantikan versi Qwen3-TTS yang dibuat saat kredit ElevenLabs habis). Timing animasi dan caption mengikuti VO ini. Detail di NASKAH.md.
 - Yang dikirim ke pengguna hanya `out_vo.mp4`.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Widget HP bikinan sendiri pakai Claude · hari 6 · TikTok 9:16 · 33,2 dtk</title>
+<title>Widget HP bikinan sendiri pakai Claude · hari 6 · TikTok 9:16 · 29,3 dtk</title>
 <style>
 /*FONTS*/
 :root{--bg:#FAF9F5;--ink:#141413;--acc:#D97757;--ok:#2E9E5B;--mut:#8A877E;--ink2:#55534D;--line:#E8E5DC;--tint:#FBEDE6}
@@ -94,32 +94,33 @@ svg{display:block}
 (() => {
 'use strict';
 // =====================================================================
-//  "Widget HP bikinan sendiri pakai Claude" · hari 6 · 33,2 dtk · 1080×1920
+//  "Widget HP bikinan sendiri pakai Claude" · hari 6 · 29,3 dtk · 1080×1920
 //  Semua gerakan dihitung dari window.render(t). Tidak ada CSS animation,
 //  setTimeout, atau angka acak: setiap t selalu menghasilkan frame yang sama.
 //  Timing mengikuti voice over (vo/vo.wav, kata per kata di WD dari vo/words.json).
 // =====================================================================
-const W = 1080, HGT = 1920, DUR = 33.2;
+const W = 1080, HGT = 1920, DUR = 29.3;
 const QS = new URLSearchParams(location.search);
 const RENDER = QS.get('render') === '1';
 const GUIDES = QS.get('guides') === '1';
 const stage = document.getElementById('stage');
 
-// ---------- voice over: waktu tiap kata (detik di vo/vo.wav), dari vo/words.json ----------
-const VO_AT = 0.45;     // VO mulai di detik ke-0,45: detik pertama hanya hasil jadi (widget di HP), tanpa teks
+// ---------- voice over (VO pengguna): waktu tiap kata (detik di vo/vo.wav), dari vo/words.json ----------
+const VO_AT = 0.35;     // file VO diputar mulai detik ke-0,35 (suara mulai 0,49): detik pertama hanya hasil jadi (widget di HP), tanpa teks
 const WD = [
-  [0.04, 0.98], [0.98, 1.12], [1.12, 1.44], [1.44, 1.88], [1.88, 2.07], [2.07, 2.23], [2.23, 2.44], [2.44, 2.65],   // 0–7   Widget … download.
-  [3.20, 3.86], [3.86, 4.14], [4.14, 4.37], [4.37, 4.82], [5.78, 6.42], [6.42, 6.57], [6.57, 6.94], [6.94, 7.15],   // 8–15  Aku minta Claude bikinin. Caranya, di aplikasi Claude,
-  [7.15, 7.71], [8.20, 8.52], [8.52, 8.75], [8.75, 9.03], [9.03, 9.31], [10.49, 10.72], [10.72, 11.03], [11.03, 11.12],   // 16–23 ketik: Bikinin widget home screen hitung mundur ke
-  [11.12, 11.37], [11.37, 11.72], [11.97, 12.43], [12.43, 12.78], [13.31, 14.16], [14.16, 14.46], [14.76, 14.98], [14.98, 15.16],   // 24–31 tanggal gajian tanggal 25, warna gelap, angka besar.
-  [16.35, 16.98], [16.98, 17.22], [17.22, 17.52], [17.52, 17.84], [17.84, 18.19], [18.52, 18.70], [18.70, 18.87], [18.87, 18.98],   // 32–39 Terus ketuk Allow, pilih ukuran, lalu Add to
-  [18.98, 19.15], [19.15, 19.36], [20.07, 20.39], [20.39, 20.65], [20.65, 21.14], [21.67, 21.90], [21.90, 22.16], [22.16, 22.34],   // 40–47 home screen. Mau ganti warna? Tinggal minta lagi
-  [22.34, 22.48], [22.48, 22.60], [22.60, 22.69], [22.69, 22.86], [24.26, 24.54], [24.54, 24.71], [24.71, 24.89], [24.89, 25.12],   // 48–55 di chat yang sama. Widget ini cuma bisa
-  [25.12, 25.54], [25.54, 25.68], [25.68, 25.99], [25.99, 26.12], [26.12, 26.24], [26.24, 26.54], [27.34, 28.11], [28.11, 28.27],   // 56–63 dibuat di paket Pro ke atas. Kalau mau
-  [28.27, 28.53], [28.53, 28.67], [28.67, 28.90], [28.90, 29.18], [29.59, 29.81], [29.81, 30.20], [30.20, 30.58], [30.58, 30.93],   // 64–71 mulai pakai Claude Pro tanpa bingung, ambil panduannya
-  [30.93, 31.09], [31.09, 31.23], [31.23, 31.46],   // 72–74 di link bio.
+  [0.14, 0.56], [0.56, 0.72], [0.72, 0.96], [0.96, 1.42], [1.42, 1.66], [1.66, 1.94], [1.94, 2.18], [2.18, 2.62],   // 0–7   Widget … download.
+  [3.06, 3.20], [3.20, 3.46], [3.46, 3.68], [3.68, 4.14], [4.64, 5.00], [5.00, 5.22], [5.22, 5.68], [5.68, 6.04],   // 8–15  Aku minta Claude bikinin. Caranya, di aplikasi Claude,
+  [6.20, 6.62], [6.80, 7.06], [7.06, 7.42], [7.42, 7.63], [7.63, 7.94], [7.94, 8.28], [8.28, 8.68], [8.68, 8.86],   // 16–23 ketik: Bikinin widget home screen hitung mundur ke
+  [8.86, 9.16], [9.16, 9.62], [9.62, 10.04], [10.04, 10.68], [11.16, 11.48], [11.48, 11.80], [11.80, 12.10], [12.10, 12.54],   // 24–31 tanggal gajian tanggal 25, warna gelap, angka besar.
+  [13.36, 13.54], [13.54, 13.90], [13.90, 14.22], [14.36, 14.58], [14.58, 15.06], [15.22, 15.38], [15.38, 15.64], [15.64, 15.74],   // 32–39 Terus ketuk Allow, pilih ukuran, lalu Add to
+  [15.74, 16.02], [16.02, 16.34], [17.32, 17.44], [17.44, 17.76], [17.76, 18.15], [18.50, 18.78], [18.78, 19.06], [19.06, 19.32],   // 40–47 home screen. Mau ganti warna? Tinggal minta lagi
+  [19.32, 19.54], [19.54, 19.68], [19.68, 19.94], [19.94, 20.21], [20.76, 21.10], [21.10, 21.28], [21.28, 21.50], [21.50, 21.76],   // 48–55 di chat yang sama. Widget ini cuma bisa
+  [21.76, 22.10], [22.10, 22.30], [22.30, 22.56], [22.56, 22.78], [22.78, 23.04], [23.04, 23.33], [23.66, 23.88], [23.88, 24.06],   // 56–63 dibuat di paket Pro ke atas. Kalau mau
+  [24.06, 24.36], [24.36, 24.60], [24.60, 24.88], [24.88, 25.12], [25.12, 25.54], [25.54, 25.90], [26.20, 26.42], [26.42, 26.96],   // 64–71 mulai pakai Claude Pro tanpa bingung, ambil panduannya
+  [26.96, 27.18], [27.18, 27.32], [27.32, 27.60],   // 72–74 di link bio.
 ];
 const ws = i => WD[i][0] + VO_AT, we = i => WD[i][1] + VO_AT;
+const TA = we(11) - 0.05;   // pita sapu A → B, sesudah "bikinin."
 
 // ---------- matematika gerak ----------
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
@@ -310,7 +311,7 @@ function setWidget(w, g) {
 }
 
 // =====================================================================
-// ADEGAN A (0–5,75): hook — hasil jadi dulu: widget di home screen, lalu "nggak ada di Play Store", "Claude yang bikin"
+// ADEGAN A (0–4,9): hook — hasil jadi dulu: widget di home screen, lalu "nggak ada di Play Store", "Claude yang bikin"
 // =====================================================================
 const sA = mkScene('sA', 'dark', true);
 const A = {};
@@ -372,7 +373,7 @@ function uA(t) {
 }
 
 // =====================================================================
-// ADEGAN B (5,25–20,3): aplikasi Claude di HP — ketik prompt, kirim, kartu widget: Allow → ukuran → Add to home screen
+// ADEGAN B (4,4–17,1): aplikasi Claude di HP — ketik prompt, kirim, kartu widget: Allow → ukuran → Add to home screen
 // =====================================================================
 const sB = mkScene('sB', 'cream', true);
 const B = {};
@@ -440,7 +441,7 @@ B.cur = makeCursor(sB.cam, true, 'atas');
 B.curL = Q(B.cur.el, '.curlbl');
 const TAPC = ws(16) + 0.08;                      // "ketik:" → ketuk kolom
 const SEND = we(31) + 0.3;                       // sesudah "besar." → kirim
-const RESP = SEND + 0.5;                         // jawaban muncul
+const RESP = SEND + 0.35;                        // jawaban muncul
 const PERM = ws(32) + 0.04, ALLOW = ws(34) + 0.06;   // "Terus ketuk Allow"
 const SIZE = ws(35), PICK = we(36) - 0.02;       // "pilih ukuran"
 const ADDON = ws(37), ADD = ws(41) + 0.08;       // "lalu Add to home screen"
@@ -458,10 +459,10 @@ const cardPt = (x, y) => ({ x: SX + 16 + x, y: SY + 84 + geo.cardY + geo.scroll 
 function uB(t) {
   driftBg(sB, t);
   const xr = stripX(t) + 700;
-  sB.root.style.clipPath = t < 5.75 ? `inset(0 0 0 ${Math.max(0, xr).toFixed(1)}px)` : 'none';
-  const kp = spr(t - 5.38, 2.0, 0.62);
-  tf(B.ph.root, { y: (1 - kp) * 200, s: 0.94 + 0.06 * kp, o: P(t, 5.38, 0.1) });
-  tf(B.sh, { o: P(t, 5.38, 0.2) });
+  sB.root.style.clipPath = t < TA + 0.5 ? `inset(0 0 0 ${Math.max(0, xr).toFixed(1)}px)` : 'none';
+  const kp = spr(t - TA - 0.13, 2.0, 0.62);
+  tf(B.ph.root, { y: (1 - kp) * 200, s: 0.94 + 0.06 * kp, o: P(t, TA + 0.13, 0.1) });
+  tf(B.sh, { o: P(t, TA + 0.13, 0.2) });
   // kolom ketik: tumbuh mengikuti teks
   const typedAny = t >= B.chars[0].t, sent = t >= SEND + 0.06;
   const ptxH = sent ? 44 : (typedAny ? B.ptx.offsetHeight : 44);
@@ -483,10 +484,10 @@ function uB(t) {
   tf(B.send, { s: (1 + 0.06 * P(t, we(31) - 0.3, 0.2) * Math.sin(t * 9) * (1 - P(t, SEND, 0.05))) * (1 - 0.14 * bump(t - SEND, 0.22)) });
   // obrolan: sapaan → pesanmu → jawaban, lalu digulir
   if (!geo) layoutB();
-  tf(B.hi, { y: (1 - spr(t - 5.6, 3, 0.6)) * 24, o: P(t, 5.6, 0.15) * (1 - P(t, SEND, 0.15)) });
+  tf(B.hi, { y: (1 - spr(t - TA - 0.35, 3, 0.6)) * 24, o: P(t, TA + 0.35, 0.15) * (1 - P(t, SEND, 0.15)) });
   const ku = spr(t - SEND - 0.04, 3, 0.62);
   B.ub.style.transformOrigin = '100% 100%';
-  tf(B.ub, { y: (1 - ku) * 260, s: 0.7 + 0.3 * ku, o: P(t, SEND + 0.04, 0.08) * (1 - P(t, RESP + 0.3, 0.25)) });
+  tf(B.ub, { y: (1 - ku) * 260, s: 0.7 + 0.3 * ku, o: P(t, SEND + 0.04, 0.08) * (1 - P(t, RESP + 0.15, 0.2)) });
   const thinking = P(t, SEND + 0.15, 0.05) * (1 - P(t, RESP, 0.08));
   tf(B.think, { r: (t - SEND) * 360, s: 0.8 + 0.2 * Math.sin(t * 12), o: thinking });
   tf(B.resp, { x: (1 - E.o3(P(t, RESP, 0.3))) * -24, o: P(t, RESP, 0.1) });
@@ -522,16 +523,16 @@ function uB(t) {
   B.wc.style.height = Math.max(300, cardH).toFixed(1) + 'px';
   // kursor (label di atas saat mengetik, di bawah saat menekan tombol kartu)
   const pAllow = cardPt(24 + 198 + 86, 300 + 112 + 52), pPick = cardPt(24 + 276 + 58, 300 + 60 + 20 + 52), pAdd = cardPt(24 + 196, 300 + 60 + 20 + 64 + 22 + 62);
-  const KB = [[5.9, 820, 1060], [TAPC - 0.45, 420, 1066], [TAPC + 0.25, 420, 1066], [9.2, 640, 960], [SEND - 0.55, 640, 960], [SEND - 0.05, SX + 456 - 14 - 31 + 6, SY + SH - 18 - 12 - 31 + 8],
-    [SEND + 0.45, 640, 700], [ALLOW - 0.5, 660, 660], [ALLOW - 0.04, pAllow.x, pAllow.y], [ALLOW + 0.35, pAllow.x + 30, pAllow.y + 40], [PICK - 0.04, pPick.x, pPick.y], [PICK + 0.3, pPick.x - 40, pPick.y + 40],
+  const KB = [[TA + 0.65, 820, 1060], [TAPC - 0.45, 420, 1066], [TAPC + 0.25, 420, 1066], [TAPC + 1.0, 640, 960], [SEND - 0.55, 640, 960], [SEND - 0.05, SX + 456 - 14 - 31 + 6, SY + SH - 18 - 12 - 31 + 8],
+    [SEND + 0.45, 590, 700], [ALLOW - 0.5, 600, 650], [ALLOW - 0.04, pAllow.x, pAllow.y], [ALLOW + 0.35, pAllow.x + 30, pAllow.y + 40], [PICK - 0.04, pPick.x, pPick.y], [PICK + 0.3, pPick.x - 40, pPick.y + 40],
     [ADD - 0.04, pAdd.x, pAdd.y]];
   B.curL.style.top = t < SEND + 0.3 ? '-58px' : '66px';
   B.curL.style.opacity = (1 - P(t, PICK + 0.3, 0.2)).toFixed(3);
-  updCursor(B.cur, KB, [TAPC, SEND, ALLOW, PICK, ADD], t, P(t, 5.9, 0.12) * (1 - P(t, ADD + 0.25, 0.1)));
+  updCursor(B.cur, KB, [TAPC, SEND, ALLOW, PICK, ADD], t, P(t, TA + 0.65, 0.12) * (1 - P(t, ADD + 0.25, 0.1)));
   // kamera: 3 bingkai. F0 HP utuh → F1 dorong ke kolom ketik → F2 kartu widget → dorong ke tombol (iris)
   // tiap bingkai = titik y kamera yang ditaruh di y layar tertentu, dengan skala s
   const zt = E.io3(P(t, TAPC - 0.25, 0.9)), zc = E.io3(P(t, SEND + 0.05, 0.55));
-  const s0 = lerp(1.04, 0.95, E.o4(P(t, 5.3, 0.8))) * (1 + 0.02 * E.io2(P(t, 6, 3)));
+  const s0 = lerp(1.04, 0.95, E.o4(P(t, TA + 0.05, 0.8))) * (1 + 0.02 * E.io2(P(t, TA + 0.75, 3)));
   const s1 = 1.45 + 0.03 * E.io2(P(t, TAPC, 8)), s2 = 1.4 + 0.025 * E.io2(P(t, RESP, 3.5));
   const F0 = { s: s0, a: 630 - 630 * s0, dx: 0 };
   const F1 = { s: s1, a: 1100 - (SY + SH - 18) * s1, dx: -40 };
@@ -541,12 +542,12 @@ function uB(t) {
   const zi = 1 + 0.6 * E.i3(P(t, IRIS.t - 0.08, 0.42));
   if (zi > 1) { const Y = F.a + pAdd.y * F.s; F = { s: F.s * zi, a: Y - pAdd.y * F.s * zi, dx: F.dx }; }
   B.topTxt.style.opacity = (1 - P(t, TAPC, 0.3)).toFixed(3);
-  sB.cam.style.transform = `translate(${(460 + F.dx).toFixed(2)}px,${F.a.toFixed(2)}px) rotate(${lerp(0.4, -0.4, E.io2(P(t, 5.3, 14))).toFixed(3)}deg) scale(${F.s.toFixed(4)}) translate(-460px,0px)`;
+  sB.cam.style.transform = `translate(${(460 + F.dx).toFixed(2)}px,${F.a.toFixed(2)}px) rotate(${lerp(0.4, -0.4, E.io2(P(t, TA + 0.05, 12))).toFixed(3)}deg) scale(${F.s.toFixed(4)}) translate(-460px,0px)`;
 }
-const stripX = t => lerp(1080, -760, E.io3(P(t, 5.25, 0.5)));
+const stripX = t => lerp(1080, -760, E.io3(P(t, TA, 0.5)));
 
 // =====================================================================
-// ADEGAN D (19,8–24,4): home screen — widget meluncur dari luar frame, menempel (magnet), lalu ganti warna lewat chat
+// ADEGAN D (16,6–20,9): home screen — widget meluncur dari luar frame, menempel (magnet), lalu ganti warna lewat chat
 // =====================================================================
 const sD = mkScene('sD', 'dark', true);
 const D = {};
@@ -567,7 +568,7 @@ const ZIN = SNAP + 0.12;                            // kamera mendorong ke widge
 const ASK = ws(43) - 0.05;                          // "ganti warna" → pesanmu
 const REPLY = ws(47) - 0.02;                        // "minta lagi" → jawaban Claude
 const RECOL = REPLY + 0.1;                          // widget berubah hijau bersamaan
-const WHIP = ws(52) - 0.68;                        // whip-pan sebelum "Widget ini"
+const WHIP = Math.max(we(51) - 0.05, ws(52) - 0.68);   // whip-pan sesudah "sama.", sebelum "Widget ini"
 const WGC = { x: PH.x + PH.in + 20 + 196, y: PH.y + PH.in + 92 + 100 };   // pusat widget (kamera)
 
 function uD(t) {
@@ -615,7 +616,7 @@ const HB = H(stage, '<svg width="0" height="0" style="position:absolute"><filter
 const HBD = Q(HB, '#hbD feGaussianBlur'), HBE = Q(HB, '#hbE feGaussianBlur');
 
 // =====================================================================
-// ADEGAN E (24,0–33,2): fitur Pro (beta) → panduan Claude Pro → link di bio
+// ADEGAN E (20,5–29,3): fitur Pro (beta) → panduan Claude Pro → link di bio
 // =====================================================================
 const sE = mkScene('sE', 'dark');
 const X = {};
@@ -680,7 +681,7 @@ function uE(t) {
   tf(X.cross, { sx: E.o3(P(t, PRO + 0.1, 0.25)), sy: 1 });
   // panduan
   const kg = spr(t - SWAP - 0.2, 2.2, 0.55);
-  tf(X.guide, { y: (1 - kg) * 520, r: (1 - kg) * -8 + 1 * Math.sin((t - 28) * 1.1) * kg, s: (0.9 + 0.1 * kg) * (1 + 0.035 * bump(t - GB, 0.35)), o: P(t, SWAP + 0.2, 0.1) });
+  tf(X.guide, { y: (1 - kg) * 520, r: (1 - kg) * -8 + 1 * Math.sin((t - SWAP) * 1.1) * kg, s: (0.9 + 0.1 * kg) * (1 + 0.035 * bump(t - GB, 0.35)), o: P(t, SWAP + 0.2, 0.1) });
   X.grows.forEach((el, j) => { const a = SWAP + 0.55 + j * 0.14, k = spr(t - a, 3, 0.5); tf(el, { s: 0.6 + 0.4 * k, o: P(t, a, 0.05) }); tf(X.gpbs[j], { sx: E.o3(P(t, a + 0.05, 0.3)), sy: 1 }); });
   X.q.forEach((el, j) => {
     const a = QT + j * 0.08, k = spr(t - a, 3, 0.45), d = P(t, QOK + j * 0.06, 0.12), go = P(t, QOK + 0.5 + j * 0.05, 0.25);
@@ -703,7 +704,7 @@ function uE(t) {
 // =====================================================================
 const strip = H(stage, '<div id="strip" style="background:linear-gradient(90deg,#C9643F 0 50%,#D97757 50% 100%)"></div>');
 function uFx(t) {
-  const on = t >= 5.25 && t <= 5.75;
+  const on = t >= TA && t <= TA + 0.5;
   strip.style.display = on ? 'block' : 'none';
   if (on) strip.style.transform = `translateX(${stripX(t).toFixed(1)}px)`;
 }
@@ -714,7 +715,7 @@ const capL = H(stage, '<div id="cap"></div>');
 const CAPS = [
   [ws(0) - 0.08, ws(5) - 0.08, '[Widget] di layar HP-ku ini', 1],
   [ws(5) - 0.08, ws(8) - 0.08, '{nggak} aku download.', 1],
-  [ws(8) - 0.08, 5.36, 'Aku minta [Claude] bikinin.', 1],
+  [ws(8) - 0.08, TA + 0.11, 'Aku minta [Claude] bikinin.', 1],
   [ws(12) - 0.08, ws(17) - 0.08, 'Caranya, di aplikasi [Claude], ketik:'],
   [ws(17) - 0.08, ws(21) - 0.08, '“Bikinin [widget] home screen'],
   [ws(21) - 0.08, ws(26) - 0.08, '[hitung~mundur] ke tanggal gajian'],
@@ -775,7 +776,7 @@ const guides = H(stage, `<div id="guides">
 if (GUIDES) guides.style.display = 'block';
 
 // ---------- render(t) ----------
-const SCN = [[sA, 0, 5.75, uA], [sB, 5.25, IRIS.t + 0.5, uB], [sD, IRIS.t, WHIP + 0.4, uD], [sE, WHIP, 99, uE]];
+const SCN = [[sA, 0, TA + 0.5, uA], [sB, TA, IRIS.t + 0.5, uB], [sD, IRIS.t, WHIP + 0.4, uD], [sE, WHIP, 99, uE]];
 window.render = function (t) {
   t = clamp(+t || 0, 0, DUR);
   for (const [sc, a, b, u] of SCN) { const on = t >= a && t < b; sc.root.style.display = on ? 'block' : 'none'; if (on) u(t); }
@@ -798,9 +799,9 @@ window.__cues = function () {
   c(STAMP - 0.1, 'whoosh_b', -8, { pk: true });
   c(STAMP, 'impact_a', -2); c(STAMP + 0.21, 'click2', -6, { r: 0.85 });
   c(MADE - 0.3, 'whoosh_d', -11, { pk: true }); c(MADE + 0.08, 'pop_bubble', -5, { r: 1.05 }); c(MADE + 0.1, 'sparkle', -9);
-  c(5.37, 'whoosh_c', -4, { pk: true, p: -0.2 });
+  c(TA + 0.12, 'whoosh_c', -4, { pk: true, p: -0.2 });
   // B · ketik prompt
-  c(5.42, 'pop_plus', -12, { r: 0.9 });
+  c(TA + 0.17, 'pop_plus', -12, { r: 0.9 });
   c(TAPC, 'click1', -4);
   B.chars.forEach((o, i) => { if (i % 2 === 0 && o.el.textContent.trim()) tap(o.t, 60 + i, -10); });
   B.kws.forEach((k, i) => c(k.last.t + 0.04, 'pop_plus', -12, { r: 1 + i * 0.07 }));

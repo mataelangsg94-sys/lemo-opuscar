@@ -1,4 +1,4 @@
-// Cek safe-zone: screenshot di t = 1.5, 4.5, 7, 11, 15, 17.6, 18.7, 19.6, 21.2, 23.4, 25.5, 27, 29, 30.5, 32.6 (+ versi dengan garis panduan),
+// Cek safe-zone: screenshot di t = 1.2, 3.0, 4.2, 6.0, 9.5, 12.5, 14.0, 15.0, 16.1, 18.3, 19.95, 21.8, 23.2, 24.7, 26.5, 28.0, 28.9 (+ versi dengan garis panduan),
 // lalu audit semua teks yang tampil: di dalam safe-zone, tidak terpotong, caption ≤ 2 baris & ≥ 64px.
 //   node check.mjs                 # waktu bawaan
 //   node check.mjs 3.9 12.7        # waktu lain
@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const D = path.dirname(fileURLToPath(import.meta.url));
 const times = process.argv.slice(2).map(Number).filter(n => !isNaN(n));
-const T = times.length ? times : [1.5, 4.5, 7, 11, 15, 17.6, 18.7, 19.6, 21.2, 23.4, 25.5, 27, 29, 30.5, 32.6];
+const T = times.length ? times : [1.2, 3.0, 4.2, 6.0, 9.5, 12.5, 14.0, 15.0, 16.1, 18.3, 19.95, 21.8, 23.2, 24.7, 26.5, 28.0, 28.9];
 const outDir = path.join(D, 'check');
 fs.mkdirSync(outDir, { recursive: true });
 

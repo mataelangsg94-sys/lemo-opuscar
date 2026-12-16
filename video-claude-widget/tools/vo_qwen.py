@@ -1,14 +1,14 @@
 # Voice over offline: Qwen3-TTS 0.6B fine-tune Indonesia (alkhrzmy/qwen3-tts-0.6b-indonesian, Apache-2.0), per frasa.
-#   python tools/vo_qwen.py [vo/script.json] [vo]
+#   python tools/vo_qwen.py [vo/qwen/script.json] [vo/qwen]   (VO versi lama; video sekarang memakai VO pengguna, lihat tools/vo_pakai.py)
 # Perlu: pip install qwen-tts faster-whisper (torch/torchaudio CPU), ffmpeg dengan filter rubberband.
-# Hasil: vo/raw.wav (24 kHz mentah), vo/vo.wav (48 kHz stereo, tempo + EQ), vo/words.json (waktu tiap kata di layar, sudah ikut tempo).
+# Hasil: vo/qwen/raw.wav (24 kHz mentah), vo/qwen/vo.wav (48 kHz stereo, tempo + EQ), vo/qwen/words.json (waktu tiap kata di layar, sudah ikut tempo).
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf, torch
 from qwen_tts import Qwen3TTSModel
 from faster_whisper import WhisperModel
 
-SCRIPT = sys.argv[1] if len(sys.argv) > 1 else 'vo/script.json'
-OUT = sys.argv[2] if len(sys.argv) > 2 else 'vo'
+SCRIPT = sys.argv[1] if len(sys.argv) > 1 else 'vo/qwen/script.json'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'vo/qwen'
 cfg = json.load(open(SCRIPT))
 ONLY = set(int(x) for x in os.environ.get('ONLY', '').split(',') if x)   # render ulang frasa tertentu saja
 model = Qwen3TTSModel.from_pretrained(os.environ.get('QWEN_DIR', 'alkhrzmy/qwen3-tts-0.6b-indonesian'), device_map='cpu', dtype=torch.float32)
